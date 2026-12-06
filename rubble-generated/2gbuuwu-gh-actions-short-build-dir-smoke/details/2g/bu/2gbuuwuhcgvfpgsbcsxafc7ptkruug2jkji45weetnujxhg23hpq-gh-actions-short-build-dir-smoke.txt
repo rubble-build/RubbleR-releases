@@ -1,0 +1,10 @@
+=== Brick Details: 2gbuuwu-gh-actions-short-build-dir-smoke ===
+ID:             2gbuuwuhcgvfpgsbcsxafc7ptkruug2jkji45weetnujxhg23hpq-gh-actions-short-build-dir-smoke
+Platform:       x86_64-linux
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (5 lines)
+===============================================================

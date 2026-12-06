@@ -1,0 +1,24 @@
+{ "id": "2gbuuwuhcgvfpgsbcsxafc7ptkruug2jkji45weetnujxhg23hpq-gh-actions-short-build-dir-smoke"
+, "name": "gh-actions-short-build-dir-smoke"
+, "platform": "x86_64-linux"
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "builtin printf 'RUBBLE_BUILD_DIR=%s\\n' \"${RUBBLE_BUILD_DIR:-}\"\n"
+        , "builtin printf 'BRICK_BUILD_DIR=%s\\n' \"${BRICK_BUILD_DIR:-}\"\n"
+        , "builtin printf 'RUBBLE_HOME=%s\\n' \"${RUBBLE_HOME:-}\"\n"
+        , "builtin printf 'PWD=%s\\n' \"$(builtin pwd)\"\n"
+        , "builtin printf 'smoke-ok-20261206-short-build-dir\\n' > \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}
