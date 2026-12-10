@@ -1,0 +1,29 @@
+=== Brick Details: ifikv74-rubble-web-assets ===
+ID:             ifikv74xubasicjgqzd5ksgl7fuahjs7tacd3xytvvszcdwitiia-rubble-web-assets
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque
+
+Inputs (9):
+  - bootstrap -> puuet3y-bootstrap-env  [pre-checkout]
+  - jomf52m-wasm-pack-0.15.0            [after: bootstrap, pre-build]
+  - xkpwht5-wasm-bindgen-cli-0.2.130    [after: bootstrap, pre-build]
+  - ja26s6r-binaryen-117                [after: bootstrap, pre-build]
+  - z45gnel-nodejs                      [after: bootstrap, pre-build]
+  - node_modules -> gj4ujst-rubble-web-node-modules  [install-to: ./rubble-web/ui/node_modules/]
+  - ydv56u6-rust-web-wasm-toolchain     [after: bootstrap, pre-build]
+  - deps_cache -> f44bfsi-rubble-deps-cache
+  - src -> juhb2yc-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Vars (4):
+  lightningcss_binding=lightningcss-linux-x64-gnu/lightningcss.linux-x64-gnu.node
+  lightningcss_compat_binding=lightningcss-linux-x64-gnu/lightningcss.linux-x64-gnu.node
+  rolldown_binding_platform=linux-x64-gnu
+  wasm_pack_mode=no-install
+
+Actions (2):
+  1. shell (1 line)
+  2. shell (85 lines)
+================================================

@@ -1,0 +1,15 @@
+=== Brick Details: tyqosp4-musl-install-tools ===
+ID:             tyqosp4fpdd7pjacveojot6m2g5ls3hqljfqp4qerplz2kuwcvua-musl-install-tools
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> 7gaiswv-bash  [transitive]
+
+Outputs (2):
+  install, link_commands
+
+Actions (2):
+  1. write -> $install
+  2. write -> $link_commands
+=================================================

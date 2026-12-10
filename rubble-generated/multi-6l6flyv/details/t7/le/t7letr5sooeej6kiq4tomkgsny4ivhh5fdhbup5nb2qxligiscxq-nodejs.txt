@@ -1,0 +1,18 @@
+=== Brick Details: t7letr5-nodejs ===
+ID:             t7letr5sooeej6kiq4tomkgsny4ivhh5fdhbup5nb2qxligiscxq-nodejs
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (5):
+  - bash -> 7gaiswv-bash                      [transitive]
+  - nodejs_tools -> zfdanpw-nodejs-build-tools
+  - python3 -> zjdr6gq-python3                [transitive]
+  - bootstrap -> evg2b3r-bootstrap-env        [pre-build]
+  - nodejs_runtime -> 37wnd2k-nodejs-runtime  [transitive]
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (19 lines)
+=====================================

@@ -1,0 +1,16 @@
+=== Brick Details: 4r5lciz-libffi-3.8.2-r0.apk ===
+ID:             4r5lcizlc6jpjwkaugnvgfcsclhi64ybjgcx4dipt7ndt2twge7q-libffi-3.8.2-r0.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libffi-3.8.2-r0.apk (sha256:f97a7174a318...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+==================================================

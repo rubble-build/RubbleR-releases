@@ -1,0 +1,16 @@
+=== Brick Details: zfdanpw-nodejs-build-tools ===
+ID:             zfdanpwpbs2u3ar5qijrkn7nnv3aijzahufatoxxurr4e4rru7xa-nodejs-build-tools
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> 7gaiswv-bash  [transitive]
+
+Outputs (3):
+  write_env, check_node_gyp_python, check_npm_shell
+
+Actions (3):
+  1. write -> $write_env
+  2. write -> $check_npm_shell
+  3. write -> $check_node_gyp_python
+=================================================

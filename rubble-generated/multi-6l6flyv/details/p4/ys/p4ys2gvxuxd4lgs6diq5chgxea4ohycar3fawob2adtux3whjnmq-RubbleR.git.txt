@@ -1,0 +1,25 @@
+=== Brick Details: p4ys2gv-RubbleR.git ===
+ID:             p4ys2gvxuxd4lgs6diq5chgxea4ohycar3fawob2adtux3whjnmq-RubbleR.git
+Platform:       neutral (build: aarch64-linux, inferred)
+
+Sources (1):
+  - [repo] https://github.com/chaifeng/RubbleR.git @ 221e2d331bae
+
+Inputs (4):
+  - rubble_src_checkout -> tl62xl2-rubble-src-checkout  [transitive]
+  - rubble_canonical_script -> odqbahe-rubble-canonical-script
+  - bootstrap -> evg2b3r-bootstrap-env  [transitive, pre-checkout]
+  - javoygn-git-lfs-3.8.1               [after: bootstrap, pre-checkout]
+
+Outputs (3):
+  dir, archive__impure__, script
+
+Env:
+  impure-env: RUBBLE_SRC_FETCH_MODE
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (30 lines)
+==========================================

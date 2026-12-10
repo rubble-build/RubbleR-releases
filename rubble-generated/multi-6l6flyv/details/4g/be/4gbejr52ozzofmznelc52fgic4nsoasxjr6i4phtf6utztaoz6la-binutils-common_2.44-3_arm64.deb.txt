@@ -1,0 +1,16 @@
+=== Brick Details: 4gbejr5-binutils-common_2.44-3_arm64.deb ===
+ID:             4gbejr52ozzofmznelc52fgic4nsoasxjr6i4phtf6utztaoz6la-binutils-common_2.44-3_arm64.deb
+Platform:       neutral
+
+Sources (1):
+  - [url] https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/binutils-common_2.44-3_arm64.deb (sha256:f2d6b7d0b552...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===============================================================

@@ -1,0 +1,22 @@
+=== Brick Details: xkzwstv-rubble-elf-runtime ===
+ID:             xkzwstvl7zr73htfaeohkhb5nlo4vh6vhxso2nifxwgawyy3lndq-rubble-elf-runtime
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (5):
+  - cmdaozr-publish-output-directory  [pre-build]
+  - patchelf -> dhzowym-patchelf
+  - bootstrap -> evg2b3r-bootstrap-env
+  - glibc_support -> 7bdre6q-glibc-runtime-support
+  - gcc_glibc -> aixcxxn-gcc-glibc
+
+Outputs (2):
+  out, lib
+
+Vars (1):
+  ld_linux_name=ld-linux-aarch64.so.1
+
+Actions (2):
+  1. shell (96 lines)
+  2. shell (1 line)
+=================================================

@@ -1,0 +1,21 @@
+=== Brick Details: kf2pf7h-linux-native-toolchain ===
+ID:             kf2pf7hqkqn7tj5otvzkt6z6eh6fzkwvxvoiur325vcbwbhefq5q-linux-native-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - write_toolchain_env -> oca4i4i-write-native-toolchain-env
+  - perl -> bnwqa6w-perl      [transitive]
+  - gcc -> aixcxxn-gcc-glibc  [transitive]
+
+Outputs (1):
+  env
+
+Vars (3):
+  gcc_version=14
+  gnu_triple=aarch64-linux-gnu
+  ld_linux_name=ld-linux-aarch64.so.1
+
+Actions (1):
+  1. shell (1 line)
+=====================================================

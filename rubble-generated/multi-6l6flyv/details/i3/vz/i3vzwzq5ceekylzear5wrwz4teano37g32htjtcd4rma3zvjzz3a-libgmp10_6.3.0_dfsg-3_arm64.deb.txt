@@ -1,0 +1,16 @@
+=== Brick Details: i3vzwzq-libgmp10_6.3.0_dfsg-3_arm64.deb ===
+ID:             i3vzwzq5ceekylzear5wrwz4teano37g32htjtcd4rma3zvjzz3a-libgmp10_6.3.0_dfsg-3_arm64.deb
+Platform:       neutral
+
+Sources (1):
+  - [url] https://snapshot.debian.org/archive/debian/20241203T084120Z/pool/main/g/gmp/libgmp10_6.3.0+dfsg-3_arm64.deb (sha256:a27bbc27f119...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+==============================================================

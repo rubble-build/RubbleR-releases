@@ -1,0 +1,16 @@
+=== Brick Details: phkaufb-libexpat-2.11.0-r0.apk ===
+ID:             phkaufbxxi5ylylcey7t4tkcecqzhgsfzsdqp7p4pxjwgqdt3vsq-libexpat-2.11.0-r0.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libexpat-2.11.0-r0.apk (sha256:74c1fe2f0dba...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=====================================================

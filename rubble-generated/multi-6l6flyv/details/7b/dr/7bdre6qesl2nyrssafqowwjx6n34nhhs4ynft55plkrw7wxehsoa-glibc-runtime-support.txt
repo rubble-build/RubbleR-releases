@@ -1,0 +1,15 @@
+=== Brick Details: 7bdre6q-glibc-runtime-support ===
+ID:             7bdre6qesl2nyrssafqowwjx6n34nhhs4ynft55plkrw7wxehsoa-glibc-runtime-support
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (2):
+  - coreutils -> 3wm4cdh-coreutils
+  - src -> 65tk5ps-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (5 lines)
+====================================================
