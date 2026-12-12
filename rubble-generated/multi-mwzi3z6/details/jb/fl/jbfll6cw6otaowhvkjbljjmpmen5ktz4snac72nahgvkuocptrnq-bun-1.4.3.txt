@@ -1,0 +1,24 @@
+=== Brick Details: jbfll6c-bun-1.4.3 ===
+ID:             jbfll6cw6otaowhvkjbljjmpmen5ktz4snac72nahgvkuocptrnq-bun-1.4.3
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (5):
+  - cmdaozr-publish-output-directory           [pre-build]
+  - patchelf -> dhzowym-patchelf
+  - src -> 2btooo6-bun-linux-aarch64.zip
+  - bootstrap -> evg2b3r-bootstrap-env         [pre-build]
+  - elf_runtime -> xkzwstv-rubble-elf-runtime  [transitive]
+
+Outputs (2):
+  out, bin
+
+Vars (3):
+  archive_dir=bun-linux-aarch64
+  binary_name=bun
+  loader_name=ld-linux-aarch64.so.1
+
+Actions (2):
+  1. shell (87 lines)
+  2. shell (1 line)
+========================================

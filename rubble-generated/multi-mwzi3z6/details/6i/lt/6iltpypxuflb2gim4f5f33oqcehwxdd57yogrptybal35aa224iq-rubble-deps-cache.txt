@@ -1,0 +1,23 @@
+=== Brick Details: 6iltpyp-rubble-deps-cache ===
+ID:             6iltpypxuflb2gim4f5f33oqcehwxdd57yogrptybal35aa224iq-rubble-deps-cache
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+
+Inputs (4):
+  - ca_certs -> pvvzoxg-ca-certificates.pem  [pre-build]
+  - bnwqa6w-perl                             [pre-build]
+  - src -> dpe4e7e-RubbleR.git.partial       [post-checkout, install-to: dir->./]
+  - jg4clu3-rust-toolchain                   [pre-build]
+
+Outputs (1):
+  out
+
+Actions (8):
+  1. write -> build.rs
+  2. write -> src/lib.rs
+  3. write -> src/main.rs
+  4. write -> src/bin/rubble-web.rs
+  5. write -> src/bin/rubble-exec.rs
+  6. write -> rubble_derive/src/lib.rs
+  7. write -> .rubble-tools/cargo-launcher.rs
+  8. shell (94 lines)
+================================================

@@ -1,0 +1,16 @@
+=== Brick Details: rgdskue-gcc-14-base_14.2.0-19_arm64.deb ===
+ID:             rgdskue4seruek4fxopdeftkm4uf7jxa7nxjyqkhkj5yak2ebc4a-gcc-14-base_14.2.0-19_arm64.deb
+Platform:       neutral
+
+Sources (1):
+  - [url] https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/gcc-14-base_14.2.0-19_arm64.deb (sha256:34ee90679b01...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+==============================================================

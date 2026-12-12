@@ -1,0 +1,16 @@
+=== Brick Details: epzyv6m-wasm-bindgen-cli-0.2.130 ===
+ID:             epzyv6mgicbtonsvo2qvcse5bmde5l7tulxnevvwqlgmwmxrmwaq-wasm-bindgen-cli-0.2.130
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - src -> 6ofbtcd-wasm-bindgen-0.2.130-aarch64-unknown-linux-gnu.tar.gz
+  - patchelf -> dhzowym-patchelf
+  - wasm_bindgen_runtime -> xkzwstv-rubble-elf-runtime  [transitive]
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (82 lines)
+=======================================================

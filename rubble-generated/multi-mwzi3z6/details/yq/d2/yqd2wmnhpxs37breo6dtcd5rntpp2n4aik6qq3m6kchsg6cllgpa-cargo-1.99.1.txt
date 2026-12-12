@@ -1,0 +1,16 @@
+=== Brick Details: yqd2wmn-cargo-1.99.1 ===
+ID:             yqd2wmnhpxs37breo6dtcd5rntpp2n4aik6qq3m6kchsg6cllgpa-cargo-1.99.1
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (3):
+  - patchelf -> dhzowym-patchelf
+  - src -> oye2ypg-cargo-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+  - gcc_glibc -> aixcxxn-gcc-glibc  [transitive]
+
+Outputs (1):
+  bin
+
+Actions (1):
+  1. shell (12 lines)
+===========================================

@@ -1,0 +1,28 @@
+=== Brick Details: n62ddak-rubble ===
+ID:             n62ddak32cu2lxlioeh4jbumxn22i3ymvevjalfbqaeymmseurbq-rubble
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> hdqxqr4-patchelf
+  - bootstrap -> puuet3y-bootstrap-env  [transitive, pre-checkout]
+  - k2so56x-git-lfs-3.8.1               [after: bootstrap, pre-checkout]
+  - glibc_support -> uddv6kr-glibc-runtime-support  [transitive]
+  - rubble_elf_runtime -> jxadt2s-rubble-elf-runtime  [transitive]
+  - drectuk-rust-toolchain              [after: bootstrap, pre-build]
+  - deps_cache -> f44bfsi-rubble-deps-cache
+  - web_assets -> xkx6d7l-rubble-web-assets
+  - bun -> sxxjl7w-bun-1.4.3            [transitive]
+  - src -> p52rhvz-RubbleR.git          [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (2 lines)
+  2. shell (298 lines)
+=====================================

@@ -1,0 +1,28 @@
+=== Brick Details: mm637zw-rubble ===
+ID:             mm637zwcakhguo46pglzhlpzsvtuu5hnwxcvkkipwckwduzgqpza-rubble
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> dhzowym-patchelf
+  - bootstrap -> evg2b3r-bootstrap-env  [transitive, pre-checkout]
+  - javoygn-git-lfs-3.8.1               [after: bootstrap, pre-checkout]
+  - glibc_support -> 7bdre6q-glibc-runtime-support  [transitive]
+  - rubble_elf_runtime -> xkzwstv-rubble-elf-runtime  [transitive]
+  - jg4clu3-rust-toolchain              [after: bootstrap, pre-build]
+  - deps_cache -> 6iltpyp-rubble-deps-cache
+  - web_assets -> kow5aj2-rubble-web-assets
+  - bun -> jbfll6c-bun-1.4.3            [transitive]
+  - src -> jwavorh-RubbleR.git          [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (2 lines)
+  2. shell (298 lines)
+=====================================

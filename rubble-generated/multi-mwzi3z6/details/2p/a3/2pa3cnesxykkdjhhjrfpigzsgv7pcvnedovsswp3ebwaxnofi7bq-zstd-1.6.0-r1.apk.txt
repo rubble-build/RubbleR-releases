@@ -1,0 +1,16 @@
+=== Brick Details: 2pa3cne-zstd-1.6.0-r1.apk ===
+ID:             2pa3cnesxykkdjhhjrfpigzsgv7pcvnedovsswp3ebwaxnofi7bq-zstd-1.6.0-r1.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/zstd-1.6.0-r1.apk (sha256:516d3ddb8f11...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

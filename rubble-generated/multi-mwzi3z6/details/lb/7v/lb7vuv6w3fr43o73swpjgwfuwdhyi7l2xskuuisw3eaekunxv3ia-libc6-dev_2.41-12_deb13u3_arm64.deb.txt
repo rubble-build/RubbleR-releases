@@ -1,0 +1,16 @@
+=== Brick Details: lb7vuv6-libc6-dev_2.41-12_deb13u3_arm64.deb ===
+ID:             lb7vuv6w3fr43o73swpjgwfuwdhyi7l2xskuuisw3eaekunxv3ia-libc6-dev_2.41-12_deb13u3_arm64.deb
+Platform:       neutral
+
+Sources (1):
+  - [url] https://snapshot.debian.org/archive/debian/20260504T025922Z/pool/main/g/glibc/libc6-dev_2.41-12+deb13u3_arm64.deb (sha256:b2d2660900bd...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+==================================================================

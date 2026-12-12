@@ -1,0 +1,58 @@
+{ "id": "javoygn44x5n6xgssaolh3my3q6wjibrwxlvctklwbz4i57ye6aa-git-lfs-3.8.1"
+, "name": "git-lfs-3.8.1"
+, "platform": "aarch64-linux"
+, "inputs": [
+    { "brick": "3fshyug6qhrpagplgmjair24ruoj242wthm36helxcchnv4y2cuq-git-lfs-linux-arm64-v3.8.1.tar.gz"
+    , "alias": "src"
+    , "transitive": "false"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "bin" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "mkdir -p \"$bin\"\n"
+        , "tar -xzf \"$src\" -C \"$bin\" --strip-components=1 git-lfs-3.8.1/git-lfs"
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "3fshyug6qhrpagplgmjair24ruoj242wthm36helxcchnv4y2cuq-git-lfs-linux-arm64-v3.8.1.tar.gz":
+      { "id": "3fshyug6qhrpagplgmjair24ruoj242wthm36helxcchnv4y2cuq-git-lfs-linux-arm64-v3.8.1.tar.gz"
+      , "name": "git-lfs-linux-arm64-v3.8.1.tar.gz"
+      , "src": {
+          "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-linux-arm64-v3.8.1.tar.gz"
+        , "checksum": "sha256:67895dd77b63329796bc5efdd47b57f218e1f7b98717ebaf936a8238dbcaec0f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

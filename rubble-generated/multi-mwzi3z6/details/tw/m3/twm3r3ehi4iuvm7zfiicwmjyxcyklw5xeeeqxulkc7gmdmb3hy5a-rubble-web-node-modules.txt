@@ -1,0 +1,15 @@
+=== Brick Details: twm3r3e-rubble-web-node-modules ===
+ID:             twm3r3ehi4iuvm7zfiicwmjyxcyklw5xeeeqxulkc7gmdmb3hy5a-rubble-web-node-modules
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque
+
+Inputs (2):
+  - src -> zqoabx4-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+  - t7letr5-nodejs                      [pre-build]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (33 lines)
+======================================================

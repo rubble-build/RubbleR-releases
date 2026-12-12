@@ -1,0 +1,26 @@
+=== Brick Details: 37wnd2k-nodejs-runtime ===
+ID:             37wnd2kpr2c4tayj27dfey33pszwerp25hsqzxmbr7v3z3fxo6ca-nodejs-runtime
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (8):
+  - 6o4wm66-rubble-script-shebang          [pre-build]
+  - cmdaozr-publish-output-directory       [pre-build]
+  - patchelf -> dhzowym-patchelf
+  - src -> emonumo-node-v22.22.3-linux-arm64.tar.xz
+  - bash -> 7gaiswv-bash                   [transitive]
+  - python3 -> zjdr6gq-python3             [transitive]
+  - bootstrap -> evg2b3r-bootstrap-env     [pre-build]
+  - runtime -> xkzwstv-rubble-elf-runtime  [transitive]
+
+Outputs (5):
+  out, bin, include, lib, share
+
+Vars (2):
+  ld_linux_name=ld-linux-aarch64.so.1
+  node_arch=arm64
+
+Actions (2):
+  1. shell (44 lines)
+  2. shell (4 lines)
+=============================================

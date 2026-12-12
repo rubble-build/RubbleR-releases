@@ -1,0 +1,15 @@
+=== Brick Details: macey2a-rust-std-1.99.1-wasm32-unknown-unknown ===
+ID:             macey2arela2oh55r33f2l5eana2whlqb3bzvi5vlkzpmqumk5ea-rust-std-1.99.1-wasm32-unknown-unknown
+Platform:       aarch64-linux
+
+Inputs (2):
+  - src -> j7ndjrq-rust-std-1.99.1-wasm32-unknown-unknown.tar.xz
+  - cmdaozr-publish-output-directory  [pre-build]
+
+Outputs (2):
+  out, lib
+
+Actions (2):
+  1. shell (3 lines)
+  2. shell (1 line)
+=====================================================================

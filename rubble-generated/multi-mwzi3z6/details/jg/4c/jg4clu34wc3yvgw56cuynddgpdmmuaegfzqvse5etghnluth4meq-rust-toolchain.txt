@@ -1,0 +1,18 @@
+=== Brick Details: jg4clu3-rust-toolchain ===
+ID:             jg4clu34wc3yvgw56cuynddgpdmmuaegfzqvse5etghnluth4meq-rust-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+
+Inputs (6):
+  - odqbahe-rubble-canonical-script  [pre-build]
+  - w664xv3-rust-std-1.99.1
+  - l6yljor-rustc-1.99.1             [transitive, pre-build]
+  - ro5ztnm-llvm-tools-1.99.1        [transitive, pre-build]
+  - kf2pf7h-linux-native-toolchain   [transitive, pre-build]
+  - yqd2wmn-cargo-1.99.1             [transitive, pre-build]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (24 lines)
+=============================================

@@ -1,0 +1,28 @@
+{ "id": "4r5lcizlc6jpjwkaugnvgfcsclhi64ybjgcx4dipt7ndt2twge7q-libffi-3.8.2-r0.apk"
+, "name": "libffi-3.8.2-r0.apk"
+, "src": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libffi-3.8.2-r0.apk"
+  , "checksum": "sha256:f97a7174a3189e14759bde01dd489cb6f28b68f2e539b27b9a9f23dfdff1f48f"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

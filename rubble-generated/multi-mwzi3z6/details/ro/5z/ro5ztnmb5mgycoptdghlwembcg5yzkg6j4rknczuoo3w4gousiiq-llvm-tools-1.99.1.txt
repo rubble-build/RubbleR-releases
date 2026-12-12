@@ -1,0 +1,17 @@
+=== Brick Details: ro5ztnm-llvm-tools-1.99.1 ===
+ID:             ro5ztnmb5mgycoptdghlwembcg5yzkg6j4rknczuoo3w4gousiiq-llvm-tools-1.99.1
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> dhzowym-patchelf
+  - src -> elli4da-llvm-tools-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+  - gcc_glibc -> aixcxxn-gcc-glibc  [transitive]
+  - rustc -> l6yljor-rustc-1.99.1   [transitive]
+
+Outputs (1):
+  bin
+
+Actions (1):
+  1. shell (17 lines)
+================================================

@@ -1,0 +1,29 @@
+=== Brick Details: kow5aj2-rubble-web-assets ===
+ID:             kow5aj2qc3fffbmh4onpullwpjygmoevxjdz7oka2zxzzv6zodla-rubble-web-assets
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque
+
+Inputs (9):
+  - bootstrap -> evg2b3r-bootstrap-env  [pre-checkout]
+  - 76lao3b-wasm-pack-0.15.0            [after: bootstrap, pre-build]
+  - tacnuuf-binaryen-117                [after: bootstrap, pre-build]
+  - src -> 5p3pgms-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+  - epzyv6m-wasm-bindgen-cli-0.2.130    [after: bootstrap, pre-build]
+  - t7letr5-nodejs                      [after: bootstrap, pre-build]
+  - node_modules -> twm3r3e-rubble-web-node-modules  [install-to: ./rubble-web/ui/node_modules/]
+  - fnnopqz-rust-web-wasm-toolchain     [after: bootstrap, pre-build]
+  - deps_cache -> 6iltpyp-rubble-deps-cache
+
+Outputs (1):
+  out
+
+Vars (4):
+  lightningcss_binding=lightningcss-linux-arm64-gnu/lightningcss.linux-arm64-gnu.node
+  lightningcss_compat_binding=lightningcss-linux-arm64-gnu/lightningcss.linux-arm64-gnu.node
+  rolldown_binding_platform=linux-arm64-gnu
+  wasm_pack_mode=no-install
+
+Actions (2):
+  1. shell (1 line)
+  2. shell (85 lines)
+================================================

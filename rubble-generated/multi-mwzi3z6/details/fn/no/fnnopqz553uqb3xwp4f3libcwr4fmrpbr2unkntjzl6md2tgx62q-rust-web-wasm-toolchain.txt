@@ -1,0 +1,26 @@
+=== Brick Details: fnnopqz-rust-web-wasm-toolchain ===
+ID:             fnnopqz553uqb3xwp4f3libcwr4fmrpbr2unkntjzl6md2tgx62q-rust-web-wasm-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (8):
+  - 6o4wm66-rubble-script-shebang     [pre-build]
+  - cmdaozr-publish-output-directory  [pre-build]
+  - rust_std_wasm -> macey2a-rust-std-1.99.1-wasm32-unknown-unknown
+  - bash -> 7gaiswv-bash              [transitive]
+  - rustc -> l6yljor-rustc-1.99.1     [transitive]
+  - rust_llvm_tools -> ro5ztnm-llvm-tools-1.99.1  [transitive]
+  - native_toolchain -> kf2pf7h-linux-native-toolchain  [transitive, pre-build]
+  - cargo -> yqd2wmn-cargo-1.99.1     [transitive]
+
+Outputs (5):
+  out, bin, env, lib, libexec
+
+Vars (1):
+  host_triple=aarch64-unknown-linux-gnu
+
+Actions (3):
+  1. shell (2 lines)
+  2. shell (255 lines)
+  3. shell (3 lines)
+======================================================

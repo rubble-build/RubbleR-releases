@@ -1,0 +1,14 @@
+=== Brick Details: krtc32g-write-exec-wrappers ===
+ID:             krtc32gkhzcn3spc36a3ksbyjoykekcsx7bvmzj2mrxcmaxral2q-write-exec-wrappers
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> 7gaiswv-bash  [transitive]
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+==================================================
