@@ -1,0 +1,19 @@
+=== Brick Details: qclq4fv-rubble-inventory-bundle-import ===
+ID:             qclq4fvoqk3kgqnd4prxcrjdkasjejaw3nbdxeui4gup4kli7nwq-rubble-inventory-bundle-import
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - ld_musl -> x6m3rqy-ld-musl.so
+  - bash -> 7gaiswv-bash
+  - zstd -> mlm6tak-zstd
+  - gnu_tar -> 46u6btb-gnu-tar
+  - coreutils -> 3wm4cdh-coreutils
+  - src -> hsmc5hc-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (38 lines)
+=============================================================
