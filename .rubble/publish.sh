@@ -2,6 +2,8 @@
 # User-owned publication policy. Generation installs this file only when missing.
 # Edit the branch, commit message, Git commands, authorization and waiting below.
 set -euo pipefail
+# Hide the logo for every Rubble call below; progress and results stay visible.
+export RUBBLE_NO_BANNER=true
 source "${RUBBLE_PUBLISH_LIBRARY:?}" \
     "${RUBBLE_EXECUTABLE:?}" "${RUBBLE_PUBLISH_TARGET_ROOT:?}" \
     "${RUBBLE_CONFIG:-}" "${RUBBLE_CREDENTIALS:-}"
@@ -37,7 +39,7 @@ declare -a _brick_paths=()
 for root in "${rubble_roots[@]}"; do
     _brick_paths+=("${rubble_root_bricks[$root]}")
 done
-if "$rubble" -q push --depth 0 --expand-opaque \
+if "$rubble" push --depth 0 --expand-opaque \
     -r "$remote_store" "${_brick_paths[@]}"; then
     printf '[publish] Uploaded %s\n' "${rubble_roots[@]}" >&2
 else
