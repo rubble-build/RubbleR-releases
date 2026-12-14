@@ -1,0 +1,16 @@
+=== Brick Details: fzsocvq-libstdc__-dev-14.2.0-r4.apk ===
+ID:             fzsocvqoawb6atzh5tfjxgahm2yualfjxwxicd55hjyf4gfjo5da-libstdc__-dev-14.2.0-r4.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libstdc++-dev-14.2.0-r4.apk (sha256:b347c2689cb1...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+==========================================================

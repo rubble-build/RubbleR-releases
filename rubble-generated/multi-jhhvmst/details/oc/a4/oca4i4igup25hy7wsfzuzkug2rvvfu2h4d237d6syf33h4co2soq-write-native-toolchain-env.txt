@@ -1,0 +1,14 @@
+=== Brick Details: oca4i4i-write-native-toolchain-env ===
+ID:             oca4i4igup25hy7wsfzuzkug2rvvfu2h4d237d6syf33h4co2soq-write-native-toolchain-env
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> 7gaiswv-bash  [transitive]
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+=========================================================

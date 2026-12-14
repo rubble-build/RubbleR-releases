@@ -1,0 +1,16 @@
+=== Brick Details: rumcap5-cargo-1.99.1 ===
+ID:             rumcap5itogwyuhczfumz5ea5qsdas72yniwkysxrcgqo3kzr6la-cargo-1.99.1
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (3):
+  - patchelf -> dhzowym-patchelf
+  - src -> oye2ypg-cargo-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+  - gcc_glibc -> fzpqzr2-gcc-glibc  [transitive]
+
+Outputs (1):
+  bin
+
+Actions (1):
+  1. shell (12 lines)
+===========================================
