@@ -1,0 +1,19 @@
+### Brick Details: `cfv4sfw-rubble-deps-cache`
+
+| Field | Value |
+| --- | --- |
+| ID | <code>cfv4sfwwobmpe7n2ivc2kk535isglj5alpxao2bxj5awtbtohnqq-rubble-deps-cache</code> |
+| Platform | <code>aarch64-linux (build&#58; aarch64-linux, inferred)</code> |
+| Outputs (1) | <code>out</code> |
+| Actions (8) | <code>write -&gt; build.rs</code>, <code>write -&gt; src/lib.rs</code>, <code>write -&gt; src/main.rs</code>, <code>write -&gt; src/bin/rubble-web.rs</code>, <code>write -&gt; src/bin/rubble-exec.rs</code>, <code>write -&gt; rubble&#95;derive/src/lib.rs</code>, <code>write -&gt; .rubble-tools/cargo-launcher.rs</code>, <code>shell (94 lines)</code> |
+
+<details>
+<summary>Inputs (4)</summary>
+
+**Inputs**
+- `ca_certs -> pvvzoxg-ca-certificates.pem` (`pre-build`)
+- `bnwqa6w-perl` (`pre-build`)
+- `f6qwi4c-rust-toolchain` (`pre-build`)
+- `src -> dpe4e7e-RubbleR.git.partial` (`post-checkout`, `install-to: dir->./`)
+
+</details>

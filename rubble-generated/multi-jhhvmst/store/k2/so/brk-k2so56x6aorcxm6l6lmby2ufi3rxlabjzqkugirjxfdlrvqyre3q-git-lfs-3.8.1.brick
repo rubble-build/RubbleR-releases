@@ -1,0 +1,58 @@
+{ "id": "k2so56x6aorcxm6l6lmby2ufi3rxlabjzqkugirjxfdlrvqyre3q-git-lfs-3.8.1"
+, "name": "git-lfs-3.8.1"
+, "platform": "x86_64-linux"
+, "inputs": [
+    { "brick": "lwj3akxti75rjfo5t4ycjqqx3xfhhlut4sg7tzp5ts6rzudupxlq-git-lfs-linux-amd64-v3.8.1.tar.gz"
+    , "alias": "src"
+    , "transitive": "false"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "bin" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "mkdir -p \"$bin\"\n"
+        , "tar -xzf \"$src\" -C \"$bin\" --strip-components=1 git-lfs-3.8.1/git-lfs"
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "lwj3akxti75rjfo5t4ycjqqx3xfhhlut4sg7tzp5ts6rzudupxlq-git-lfs-linux-amd64-v3.8.1.tar.gz":
+      { "id": "lwj3akxti75rjfo5t4ycjqqx3xfhhlut4sg7tzp5ts6rzudupxlq-git-lfs-linux-amd64-v3.8.1.tar.gz"
+      , "name": "git-lfs-linux-amd64-v3.8.1.tar.gz"
+      , "src": {
+          "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-linux-amd64-v3.8.1.tar.gz"
+        , "checksum": "sha256:e72cf723a4a660438862282e8aecf3885fc8123e88bfcad534cf6b941a354b75"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

@@ -1,0 +1,24 @@
+=== Brick Details: bjdjog4-RubbleR.git.partial ===
+ID:             bjdjog4lo5mpxqxh3oqkmk6pmv7fqcfatlsbomz4zptpocpjziqq-RubbleR.git.partial
+Platform:       neutral (build: x86_64-linux, inferred)
+
+Sources (1):
+  - [repo] https://github.com/chaifeng/RubbleR.git @ 9ff3cd1652ae (paths: 17)
+
+Inputs (3):
+  - rubble_src_checkout -> tl62xl2-rubble-src-checkout  [transitive]
+  - rubble_canonical_script -> odqbahe-rubble-canonical-script
+  - bootstrap -> puuet3y-bootstrap-env  [pre-checkout]
+
+Outputs (3):
+  dir, archive__impure__, script
+
+Env:
+  impure-env: RUBBLE_SRC_FETCH_MODE
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (30 lines)
+==================================================

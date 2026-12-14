@@ -1,0 +1,16 @@
+=== Brick Details: sgdyuez-binutils-2.43.1-r3.apk ===
+ID:             sgdyuezwsbzpgusurjxb7bvquikinj455qz7q5c2emyrynor4f3q-binutils-2.43.1-r3.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/binutils-2.43.1-r3.apk (sha256:38be9d348884...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=====================================================

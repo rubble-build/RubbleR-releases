@@ -1,0 +1,15 @@
+=== Brick Details: 6xbeurr-rubble-web-node-modules ===
+ID:             6xbeurr4ri4bovocudtfe7wcjt73pritbsdgdfs33nujl6zyrxyq-rubble-web-node-modules
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque
+
+Inputs (2):
+  - 7jeg5ym-nodejs                      [pre-build]
+  - src -> zqoabx4-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (33 lines)
+======================================================
