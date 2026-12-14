@@ -21,10 +21,12 @@ for root_id in "${rubble_roots[@]}"; do
     --depth 1 "${rubble_root_bricks[$root_id]}"
 
   if [[ "${brick_inventory[${root_id}::short-id]}" = ???????-rubble ]]; then
-    echo '#!/bin/sh'
-    echo "RUBBLE_INSTALL_VERSION=${brick_inventory[${root_id}::short-id]}"
-    rubble-exec sed 1d "${brick_inventory[${root_id}:scripts]}/install.sh"
-  fi > "${RUBBLE_RELEASE_DIR}/assets/install-${brick_inventory[${root_id}::platform]}-${rubble_root_short_ids[$root_id]}.sh"
+    {
+      echo '#!/bin/sh'
+      echo "RUBBLE_INSTALL_VERSION=${brick_inventory[${root_id}::short-id]}"
+      rubble-exec sed 1d "${brick_inventory[${root_id}:scripts]}/install.sh"
+    } > "${RUBBLE_RELEASE_DIR}/assets/install-${brick_inventory[${root_id}::platform]}-${rubble_root_short_ids[$root_id]}.sh"
+  fi
 done
 
 cd "${RUBBLE_RELEASE_DIR}/assets"
