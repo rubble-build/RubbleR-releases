@@ -1,0 +1,16 @@
+=== Brick Details: fu4gjf2-g__-14.2.0-r4.apk ===
+ID:             fu4gjf2vujnnxzbws5i2w57yneqm7tmgiqzxodte6s6rf74vchrq-g__-14.2.0-r4.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/g++-14.2.0-r4.apk (sha256:3a522e24b025...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

@@ -1,0 +1,16 @@
+=== Brick Details: z3pc6g4-wasm-bindgen-cli-0.2.130 ===
+ID:             z3pc6g4loluhzj6ueda5v7gp37eyjdt7bu2p4j5oya6mrxwgde5q-wasm-bindgen-cli-0.2.130
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - src -> 6ofbtcd-wasm-bindgen-0.2.130-aarch64-unknown-linux-gnu.tar.gz
+  - patchelf -> dhzowym-patchelf
+  - wasm_bindgen_runtime -> prtvjdm-rubble-elf-runtime  [transitive]
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (82 lines)
+=======================================================

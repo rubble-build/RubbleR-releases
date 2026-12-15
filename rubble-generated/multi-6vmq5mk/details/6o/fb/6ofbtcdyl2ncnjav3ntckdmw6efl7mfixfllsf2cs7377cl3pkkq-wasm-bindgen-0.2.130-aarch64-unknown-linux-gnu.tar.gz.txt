@@ -1,0 +1,16 @@
+=== Brick Details: 6ofbtcd-wasm-bindgen-0.2.130-aarch64-unknown-linux-gnu.tar.gz ===
+ID:             6ofbtcdyl2ncnjav3ntckdmw6efl7mfixfllsf2cs7377cl3pkkq-wasm-bindgen-0.2.130-aarch64-unknown-linux-gnu.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-aarch64-unknown-linux-gnu.tar.gz (sha256:cc8dd8e90aa9...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+====================================================================================

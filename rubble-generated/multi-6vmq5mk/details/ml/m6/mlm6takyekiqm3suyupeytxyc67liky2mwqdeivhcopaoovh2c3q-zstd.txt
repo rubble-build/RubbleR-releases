@@ -1,0 +1,18 @@
+=== Brick Details: mlm6tak-zstd ===
+ID:             mlm6takyekiqm3suyupeytxyc67liky2mwqdeivhcopaoovh2c3q-zstd
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - zstd_libs_apk -> pbgxtcq-zstd-libs-1.6.0-r1.apk
+  - zstd_apk -> 2pa3cne-zstd-1.6.0-r1.apk
+  - patchelf -> dhzowym-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - musl_tools -> tyqosp4-musl-install-tools
+
+Outputs (3):
+  out, bin, lib
+
+Actions (1):
+  1. shell (44 lines)
+===================================

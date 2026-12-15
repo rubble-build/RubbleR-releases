@@ -1,0 +1,28 @@
+=== Brick Details: pariezq-rubble ===
+ID:             pariezqara4chhmaiia4hxjg5al354g4gaehbsv3qedaobewegxq-rubble
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> hdqxqr4-patchelf
+  - glibc_audit -> tkuvt4t-glibc-runtime-audit
+  - bootstrap -> puuet3y-bootstrap-env  [transitive, pre-checkout]
+  - k2so56x-git-lfs-3.8.1               [after: bootstrap, pre-checkout]
+  - rubble_elf_runtime -> snnyk76-rubble-elf-runtime  [transitive]
+  - rnzaxxv-rust-toolchain              [after: bootstrap, pre-build]
+  - bun -> giv3rev-bun-1.4.3            [transitive]
+  - deps_cache -> sny26mv-rubble-deps-cache
+  - web_assets -> x35hw67-rubble-web-assets
+  - src -> xxfxsjv-RubbleR.git          [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (2 lines)
+  2. shell (303 lines)
+=====================================

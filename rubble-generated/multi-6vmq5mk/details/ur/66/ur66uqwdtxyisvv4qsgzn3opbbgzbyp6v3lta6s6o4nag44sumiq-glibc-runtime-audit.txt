@@ -1,0 +1,15 @@
+=== Brick Details: ur66uqw-glibc-runtime-audit ===
+ID:             ur66uqwdtxyisvv4qsgzn3opbbgzbyp6v3lta6s6o4nag44sumiq-glibc-runtime-audit
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (2):
+  - src -> 55c4dce-glibc-runtime-audit.git  [post-checkout, install-to: dir->./]
+  - coreutils -> 3wm4cdh-coreutils
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (5 lines)
+==================================================

@@ -1,0 +1,21 @@
+=== Brick Details: vjbm6n6-linux-native-toolchain ===
+ID:             vjbm6n6cgn5uhhcldihgwtyycaqxvbvrzp7ikyfqntwabi326jwa-linux-native-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - write_toolchain_env -> oca4i4i-write-native-toolchain-env
+  - perl -> bnwqa6w-perl      [transitive]
+  - gcc -> fzpqzr2-gcc-glibc  [transitive]
+
+Outputs (1):
+  env
+
+Vars (3):
+  gcc_version=14
+  gnu_triple=aarch64-linux-gnu
+  ld_linux_name=ld-linux-aarch64.so.1
+
+Actions (1):
+  1. shell (1 line)
+=====================================================

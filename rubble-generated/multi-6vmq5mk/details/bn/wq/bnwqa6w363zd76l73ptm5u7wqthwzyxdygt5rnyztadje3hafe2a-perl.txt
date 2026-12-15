@@ -1,0 +1,21 @@
+=== Brick Details: bnwqa6w-perl ===
+ID:             bnwqa6w363zd76l73ptm5u7wqthwzyxdygt5rnyztadje3hafe2a-perl
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - zlib_apk -> 2gmbwm7-zlib-1.4-r0.apk
+  - cmdaozr-publish-output-directory  [pre-build]
+  - perl_apk -> 5zqzbte-perl-5.40.4-r0.apk
+  - patchelf -> dhzowym-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so     [transitive]
+  - bash -> 7gaiswv-bash              [transitive]
+  - collect_libraries -> defmfed-collect-shared-libraries
+
+Outputs (5):
+  out, bin, env, lib, share
+
+Actions (2):
+  1. shell (57 lines)
+  2. shell (3 lines)
+===================================
