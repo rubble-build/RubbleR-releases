@@ -1,0 +1,28 @@
+=== Brick Details: xcniyin-rubble ===
+ID:             xcniyinxplmbnomamnphww2wngyhwdgrcl7aqdtyr7z7i54bm7hq-rubble
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> xfwlu7r-patchelf
+  - perl -> v7xmgau-perl                     [pre-build]
+  - glibc_audit -> ifletzi-glibc-runtime-audit
+  - bootstrap -> n3u4tio-rubble-runtime-env  [transitive, pre-checkout]
+  - rubble_elf_runtime -> i4wpuod-rubble-elf-runtime  [transitive]
+  - yv5d5hn-rust-toolchain                   [after: bootstrap, pre-build]
+  - bun -> oemwaek-bun-1.4.3                 [transitive]
+  - deps_cache -> qtdw4yv-rubble-deps-cache
+  - web_assets -> 7vymxnw-rubble-web-assets
+  - src -> o3vxvjq-RubbleR.git               [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (7 lines)
+  2. shell (301 lines)
+=====================================

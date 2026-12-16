@@ -1,0 +1,18 @@
+=== Brick Details: fz4mlhd-nodejs ===
+ID:             fz4mlhdy25woz37zl2tqrdzldmqqfzvbf5fgwiejr7ffb625jgeq-nodejs
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (5):
+  - bash -> f5nai5y-bash                      [transitive]
+  - nodejs_tools -> qnrlid5-nodejs-build-tools
+  - zt7f3pe-stdenv                            [pre-build]
+  - python3 -> feymlwn-python3                [transitive]
+  - nodejs_runtime -> waz7uaw-nodejs-runtime  [transitive]
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (19 lines)
+=====================================

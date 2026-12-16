@@ -1,0 +1,22 @@
+=== Brick Details: 7bwfyzm-rubble-elf-runtime ===
+ID:             7bwfyzmekurjfdsrrvfiwok7t7c6uuyjcxcojhq7aqyu4mqshifa-rubble-elf-runtime
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (5):
+  - cmdaozr-publish-output-directory  [pre-build]
+  - patchelf -> acziqgd-patchelf
+  - coreutils -> cx5xtre-coreutils
+  - glibc_audit -> k4ozpak-glibc-runtime-audit
+  - gcc_glibc -> p7otuw4-gcc-glibc
+
+Outputs (2):
+  out, lib
+
+Vars (1):
+  ld_linux_name=ld-linux-aarch64.so.1
+
+Actions (2):
+  1. shell (96 lines)
+  2. shell (1 line)
+=================================================

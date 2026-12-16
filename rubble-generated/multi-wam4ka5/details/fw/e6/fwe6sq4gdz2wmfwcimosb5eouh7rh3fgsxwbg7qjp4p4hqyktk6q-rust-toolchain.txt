@@ -1,0 +1,18 @@
+=== Brick Details: fwe6sq4-rust-toolchain ===
+ID:             fwe6sq4gdz2wmfwcimosb5eouh7rh3fgsxwbg7qjp4p4hqyktk6q-rust-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+
+Inputs (6):
+  - odqbahe-rubble-canonical-script  [pre-build]
+  - w664xv3-rust-std-1.99.1
+  - 5rq7vhc-rustc-1.99.1             [transitive, pre-build]
+  - g54wphi-llvm-tools-1.99.1        [transitive, pre-build]
+  - vljj3nl-linux-native-toolchain   [transitive, pre-build]
+  - jw2pmrf-cargo-1.99.1             [transitive, pre-build]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (24 lines)
+=============================================
