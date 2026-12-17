@@ -1,0 +1,15 @@
+=== Brick Details: k4ozpak-glibc-runtime-audit ===
+ID:             k4ozpaknnhxuaupylyhx5fs7y3orb2js5yn2jpeuhh6qusg5aldq-glibc-runtime-audit
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (2):
+  - src -> 55c4dce-glibc-runtime-audit.git  [post-checkout, install-to: dir->./]
+  - coreutils -> cx5xtre-coreutils
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (5 lines)
+==================================================

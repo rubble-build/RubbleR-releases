@@ -1,0 +1,217 @@
+{ "id": "ststutvas3izfkatpon273umubpebbuiwe52kl4iy6p554l65lha-curl"
+, "name": "curl"
+, "platform": "aarch64-linux"
+, "rubble_home": "/var/lib/rubble"
+, "inputs": [
+    { "brick": "ohzg3khe3y5zbg6it742hi63cwoz7k3vbr5jufkccupj4kcrkpwq-curl-linux-aarch64-musl-8.18.0.tar.xz"
+    , "alias": "src"
+    , "transitive": "false"
+    }
+  , { "brick": "2bdie3svbsirqufaatdxlufartcyeh4abshdtks6ad6d5piy27la-ca-certificates.pem"
+    , "alias": "ca_certs"
+    , "transitive": "true"
+    }
+  , { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+    , "alias": "bash"
+    , "transitive": "true"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "out" }
+  , { "name": "bin" }
+  , { "name": "env" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "tar -xJf \"$src\" 2>/dev/null || true\n"
+        , "\n"
+        , "# out is the curl binary itself\n"
+        , "cp curl \"$out\"\n"
+        , "chmod +x \"$out\"\n"
+        , "\n"
+        , "# bin/curl defaults SSL_CERT_FILE to the declared CA bundle while preserving caller overrides.\n"
+        , "mkdir -p \"$bin\"\n"
+        , "{\n"
+        , "  printf '%s\\n' \"#!${bash[bin]}/bash\"\n"
+        , "  printf 'if [ -z \"${SSL_CERT_FILE:-}\" ]; then export SSL_CERT_FILE=%q; fi\\n' \"$ca_certs\"\n"
+        , "  printf 'exec %q \"$@\"\\n' \"$out\"\n"
+        , "} > \"$bin/curl\"\n"
+        , "chmod +x \"$bin/curl\"\n"
+        , "\n"
+        , "{\n"
+        , "  printf 'source %q\\n' \"${ca_certs[env]}\"\n"
+        , "  printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\"\n"
+        , "} > \"$env\"\n"
+        , "\n"
+        , "\"$bin/curl\" --version >/dev/null"
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "ohzg3khe3y5zbg6it742hi63cwoz7k3vbr5jufkccupj4kcrkpwq-curl-linux-aarch64-musl-8.18.0.tar.xz":
+      { "id": "ohzg3khe3y5zbg6it742hi63cwoz7k3vbr5jufkccupj4kcrkpwq-curl-linux-aarch64-musl-8.18.0.tar.xz"
+      , "name": "curl-linux-aarch64-musl-8.18.0.tar.xz"
+      , "src": {
+          "url": "https://github.com/stunnel/static-curl/releases/download/8.18.0/curl-linux-aarch64-musl-8.18.0.tar.xz"
+        , "checksum": "sha256:4df5282b8ef0e336c64faa52b546272b421146d522733606ae5343b416b646b2"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "p5ebnikkn7phl3xojq52xmdrfb2de5dldc3qfbkr3euo6kxr3ala-ca-certificates-bundle-20261020-r0.apk":
+      { "id": "p5ebnikkn7phl3xojq52xmdrfb2de5dldc3qfbkr3euo6kxr3ala-ca-certificates-bundle-20261020-r0.apk"
+      , "name": "ca-certificates-bundle-20261020-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/ca-certificates-bundle-20261020-r0.apk"
+        , "checksum": "sha256:2e421ec229ec0956a5617dd3c9a1dc0129a0cb3e15ebbf452f9379cf6f622450"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "2bdie3svbsirqufaatdxlufartcyeh4abshdtks6ad6d5piy27la-ca-certificates.pem":
+      { "id": "2bdie3svbsirqufaatdxlufartcyeh4abshdtks6ad6d5piy27la-ca-certificates.pem"
+      , "name": "ca-certificates.pem"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "p5ebnikkn7phl3xojq52xmdrfb2de5dldc3qfbkr3euo6kxr3ala-ca-certificates-bundle-20261020-r0.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\n"
+              , "cp etc/ssl/certs/ca-certificates.crt \"$out\"\n"
+              , "printf 'if [ -z \"${SSL_CERT_FILE:-}\" ]; then export SSL_CERT_FILE=%q; fi\\n' \"$out\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64":
+      { "id": "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64"
+      , "name": "bash-linux-aarch64"
+      , "src": {
+          "url": "https://github.com/robxu9/bash-static/releases/download/5.2.015-1.2.3-2/bash-linux-aarch64"
+        , "checksum": "sha256:8877ad33344af461ed801066322fd9a7808cd73e4e81087da228e32e8fad54ca"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash":
+      { "id": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+      , "name": "bash"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "version"
+          , "value": "5.2.015"
+          }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$bin\"\n"
+              , "cp \"$src\" \"$bin/bash\"\n"
+              , "chmod +x \"$bin/bash\"\n"
+              , "ln -s bash \"$bin/sh\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\"\n"
+              , "\"$bin/bash\" -euo pipefail -c 'declare -A probe=([key]=value); [[ ${probe[key]} = value ]]'"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

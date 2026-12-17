@@ -1,0 +1,16 @@
+=== Brick Details: ststutv-curl ===
+ID:             ststutvas3izfkatpon273umubpebbuiwe52kl4iy6p554l65lha-curl
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (3):
+  - src -> ohzg3kh-curl-linux-aarch64-musl-8.18.0.tar.xz
+  - ca_certs -> 2bdie3s-ca-certificates.pem  [transitive]
+  - bash -> f5nai5y-bash                     [transitive]
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (21 lines)
+===================================

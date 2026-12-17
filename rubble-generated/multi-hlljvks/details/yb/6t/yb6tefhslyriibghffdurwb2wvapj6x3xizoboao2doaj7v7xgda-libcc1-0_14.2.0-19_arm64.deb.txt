@@ -1,0 +1,16 @@
+=== Brick Details: yb6tefh-libcc1-0_14.2.0-19_arm64.deb ===
+ID:             yb6tefhslyriibghffdurwb2wvapj6x3xizoboao2doaj7v7xgda-libcc1-0_14.2.0-19_arm64.deb
+Platform:       neutral
+
+Sources (1):
+  - [url] https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libcc1-0_14.2.0-19_arm64.deb (sha256:f5e390b5fd65...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===========================================================

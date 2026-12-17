@@ -1,0 +1,17 @@
+=== Brick Details: oyien4r-unzip ===
+ID:             oyien4rcijgiojjqscdktp6lvaidb5i7s53krl7dbpsvn7lpsmlq-unzip
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - src -> 4uecjax-unzip-6.0-r15.apk
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (4 lines)
+====================================

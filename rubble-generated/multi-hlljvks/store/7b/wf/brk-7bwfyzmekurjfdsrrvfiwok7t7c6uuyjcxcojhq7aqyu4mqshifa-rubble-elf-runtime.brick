@@ -1,0 +1,4239 @@
+{ "id": "7bwfyzmekurjfdsrrvfiwok7t7c6uuyjcxcojhq7aqyu4mqshifa-rubble-elf-runtime"
+, "name": "rubble-elf-runtime"
+, "platform": "aarch64-linux"
+, "rubble_home": "/var/lib/rubble"
+, "opaque": true
+, "inputs": [
+    { "brick": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+    , "transitive": "false"
+    , "hooks": {
+        "pre-build": [
+          { "shell": {
+              "value": [
+                "source \"$script\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+    }
+  , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+    , "alias": "patchelf"
+    , "transitive": "false"
+    }
+  , { "brick": "cx5xtretsfmabispnehsapnefcjoglsrp5n65dsetfqr6bqfz7ua-coreutils"
+    , "alias": "coreutils"
+    , "transitive": "false"
+    }
+  , { "brick": "k4ozpaknnhxuaupylyhx5fs7y3orb2js5yn2jpeuhh6qusg5aldq-glibc-runtime-audit"
+    , "alias": "glibc_audit"
+    , "transitive": "false"
+    }
+  , { "brick": "p7otuw4epggsazgy5fdcpxd5l7dblbsl4dybknaufzjqrosnxvja-gcc-glibc"
+    , "alias": "gcc_glibc"
+    , "transitive": "false"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "ld_linux_name"
+    , "value": "ld-linux-aarch64.so.1"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  , { "name": "lib" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "mkdir -p \"$out/lib\"\n"
+        , "\n"
+        , "# Copy only the runtime surface, including the C++ runtime used by Node.\n"
+        , "# Preserve relative SONAME links without carrying compiler-library paths.\n"
+        , "copy_runtime_library() {\n"
+        , "  local soname=\"$1\" target\n"
+        , "  while [ -L \"${gcc_glibc[out]}/lib/$soname\" ]; do\n"
+        , "    cp -a \"${gcc_glibc[out]}/lib/$soname\" \"$out/lib/\"\n"
+        , "    target=$(readlink \"${gcc_glibc[out]}/lib/$soname\")\n"
+        , "    case \"$target\" in\n"
+        , "      ''|*/*)\n"
+        , "        echo \"Expected a relative runtime library filename: $soname -> $target\" >&2\n"
+        , "        exit 1\n"
+        , "        ;;\n"
+        , "    esac\n"
+        , "    soname=\"$target\"\n"
+        , "  done\n"
+        , "  cp -a \"${gcc_glibc[out]}/lib/$soname\" \"$out/lib/\"\n"
+        , "}\n"
+        , "\n"
+        , "for soname in \"$ld_linux_name\" libc.so.6 libm.so.6 libdl.so.2 \\\n"
+        , "  libpthread.so.0 librt.so.1 libresolv.so.2 libutil.so.1 \\\n"
+        , "  libgcc_s.so.1 libstdc++.so.6 libz.so.1 librubble-glibc-paths.so \\\n"
+        , "  libnss_compat.so.2 libnss_dns.so.2 libnss_files.so.2 libnss_hesiod.so.2; do\n"
+        , "  copy_runtime_library \"$soname\"\n"
+        , "done\n"
+        , "if [ -f \"${gcc_glibc[out]}/lib/libmvec.so.1\" ]; then\n"
+        , "  copy_runtime_library libmvec.so.1\n"
+        , "fi\n"
+        , "cp -a \"${gcc_glibc[out]}/lib/gconv\" \"$out/lib/\"\n"
+        , "\n"
+        , "runtime_search_path() {\n"
+        , "  case \"$1\" in\n"
+        , "    \"$out/lib/gconv/\"*) printf '%s' \"\\$ORIGIN:$out/lib\" ;;\n"
+        , "    *) printf '%s' \"$out/lib\" ;;\n"
+        , "  esac\n"
+        , "}\n"
+        , "\n"
+        , "while IFS= read -r -d '' elf_file; do\n"
+        , "  [ \"$(basename \"$elf_file\")\" != \"$ld_linux_name\" ] || continue\n"
+        , "  if \"$patchelf\" --print-interpreter \"$elf_file\" >/dev/null 2>&1; then\n"
+        , "    \"$patchelf\" --no-sort --set-interpreter \"$out/lib/$ld_linux_name\" \"$elf_file\"\n"
+        , "  fi\n"
+        , "  \"$patchelf\" --no-sort --set-rpath \"$(runtime_search_path \"$elf_file\")\" \"$elf_file\"\n"
+        , "done < <(find \"$out/lib\" -type f -name '*.so*' -print0)\n"
+        , "\n"
+        , "while IFS= read -r -d '' elf_file; do\n"
+        , "  if ! needed_entries=\"$(\"$patchelf\" --print-needed \"$elf_file\")\"; then\n"
+        , "    echo \"Expected an ELF runtime object: $elf_file\" >&2\n"
+        , "    exit 1\n"
+        , "  fi\n"
+        , "\n"
+        , "  if [[ -n \"$needed_entries\" ]]; then\n"
+        , "    while IFS= read -r needed; do\n"
+        , "      # libc locates its path initializer relative to itself after copying.\n"
+        , "      resolved_needed=\"$needed\"\n"
+        , "      case \"$needed\" in\n"
+        , "        '$ORIGIN/librubble-glibc-paths.so') resolved_needed=librubble-glibc-paths.so ;;\n"
+        , "        */*) echo \"Unexpected runtime dependency path: $needed\" >&2; exit 1 ;;\n"
+        , "      esac\n"
+        , "      if [[ ! -e \"$out/lib/$resolved_needed\" && ! -e \"$(dirname \"$elf_file\")/$resolved_needed\" ]]; then\n"
+        , "        echo \"Missing runtime dependency for $elf_file: $needed\" >&2\n"
+        , "        exit 1\n"
+        , "      fi\n"
+        , "    done <<< \"$needed_entries\"\n"
+        , "  fi\n"
+        , "\n"
+        , "  if ! runtime_path=\"$(\"$patchelf\" --print-rpath \"$elf_file\")\"; then\n"
+        , "    echo \"Failed to inspect the runtime search path: $elf_file\" >&2\n"
+        , "    exit 1\n"
+        , "  fi\n"
+        , "  if [[ -n \"$runtime_path\" && \"$runtime_path\" != \"$(runtime_search_path \"$elf_file\")\" ]]; then\n"
+        , "    echo \"Unexpected runtime search path for $elf_file: $runtime_path\" >&2\n"
+        , "    exit 1\n"
+        , "  fi\n"
+        , "done < <(find \"$out/lib\" -type f -name '*.so*' -print0)\n"
+        , "\n"
+        , "# Audit the copied runtime through the same implementation as its provider.\n"
+        , "source \"$glibc_audit/audit.bash\"\n"
+        , "declare -A glibc_runtime_tools=()\n"
+        , "for tool in env mkdir realpath sha256sum uname; do\n"
+        , "  glibc_runtime_tools[$tool]=\"${coreutils[bin]}/$tool\"\n"
+        , "done\n"
+        , "glibc_runtime_tool() { local tool=$1; shift; \"${glibc_runtime_tools[$tool]}\" \"$@\"; }\n"
+        , "gnu_triple=$(\"${gcc_glibc[bin]}/gcc\" -dumpmachine)\n"
+        , "glibc_runtime_audit \"$glibc_audit\" \\\n"
+        , "  --target \"$out\" --allow-output \"$out\" \\\n"
+        , "  --loader \"$out/lib/$ld_linux_name\" --library-dir \"$out/lib\" \\\n"
+        , "  --nss-module \"$out/lib/libnss_hesiod.so.2\" \\\n"
+        , "  --nss-module \"$out/lib/libnss_dns.so.2\" \\\n"
+        , "  --cc \"${gcc_glibc[bin]}/gcc\" --compiler-path \"${gcc_glibc[bin]}\" \\\n"
+        , "  --cc-arg \"-B${gcc_glibc[lib]}/gcc/$gnu_triple/14\" \\\n"
+        , "  --cc-arg -nostdinc --cc-arg -isystem --cc-arg \"${gcc_glibc[lib]}/gcc/$gnu_triple/14/include\" \\\n"
+        , "  --cc-arg -isystem --cc-arg \"${gcc_glibc[include]}\" \\\n"
+        , "  --cc-arg \"-L${gcc_glibc[lib]}\" --cc-arg \"-L${gcc_glibc[lib]}/gcc/$gnu_triple/14\" \\\n"
+        , "  --patchelf \"$patchelf\" --output-dir \"$TMP/glibc-runtime-audit\""
+        ]
+      , "format": "text"
+      }
+    }
+  , { "shell": {
+        "value": [
+          "publish_output_directory \"$out/lib\" \"$lib\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "pbgxtcqlonizzeuf2xcbpssx4uw7x4fa6vfgistsrqzbkipocn6a-zstd-libs-1.6.0-r1.apk":
+      { "id": "pbgxtcqlonizzeuf2xcbpssx4uw7x4fa6vfgistsrqzbkipocn6a-zstd-libs-1.6.0-r1.apk"
+      , "name": "zstd-libs-1.6.0-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/zstd-libs-1.6.0-r1.apk"
+        , "checksum": "sha256:139aa97b7eb459a70f97f59ad7072b1cddd2ca607e4950d4f9b4b9c2f581a226"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "2pa3cnesxykkdjhhjrfpigzsgv7pcvnedovsswp3ebwaxnofi7bq-zstd-1.6.0-r1.apk":
+      { "id": "2pa3cnesxykkdjhhjrfpigzsgv7pcvnedovsswp3ebwaxnofi7bq-zstd-1.6.0-r1.apk"
+      , "name": "zstd-1.6.0-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/zstd-1.6.0-r1.apk"
+        , "checksum": "sha256:516d3ddb8f112e88b2379200c951e83b49a525b4ef6c2b781f7b15ef6741fc0c"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "dkctajvl2il4pypc32olxna3wh7rq2dnch3in6y6qkziz74prrka-zlib1g_1.3.dfsg_really1.3.1-1_b1_arm64.deb":
+      { "id": "dkctajvl2il4pypc32olxna3wh7rq2dnch3in6y6qkziz74prrka-zlib1g_1.3.dfsg_really1.3.1-1_b1_arm64.deb"
+      , "name": "zlib1g_1.3.dfsg_really1.3.1-1_b1_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20241103T025904Z/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+b1_arm64.deb"
+        , "checksum": "sha256:209aa5cf671e97b9eb0410844fa6df4cae2e75b0c72e7802ab6c8ece13e6ddef"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "2gmbwm7hmynv7bo7toieqvwfon7d47sb5peqrimgmeapxwoeazla-zlib-1.4-r0.apk":
+      { "id": "2gmbwm7hmynv7bo7toieqvwfon7d47sb5peqrimgmeapxwoeazla-zlib-1.4-r0.apk"
+      , "name": "zlib-1.4-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/zlib-1.4-r0.apk"
+        , "checksum": "sha256:05b5663e2559dcd4b0914b946e358f34830c6897ed73404cdfa958ea3b0d0b46"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "26usdrtsxslcuk33dt6uqeasrdrbu32fnsrtmbpilsslh5da6jgq-xz-libs-5.8.4-r0.apk":
+      { "id": "26usdrtsxslcuk33dt6uqeasrdrbu32fnsrtmbpilsslh5da6jgq-xz-libs-5.8.4-r0.apk"
+      , "name": "xz-libs-5.8.4-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/xz-libs-5.8.4-r0.apk"
+        , "checksum": "sha256:d110bed012e0902491ea8ca186a28fd1fdef026405434e10aee0c6f87bbcca4d"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "g5r5a7z3ismvnzq5uwsre6sfoiprc6smte4xd4jcchttjjvqidtq-xz-5.8.4-r0.apk":
+      { "id": "g5r5a7z3ismvnzq5uwsre6sfoiprc6smte4xd4jcchttjjvqidtq-xz-5.8.4-r0.apk"
+      , "name": "xz-5.8.4-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/xz-5.8.4-r0.apk"
+        , "checksum": "sha256:0f8ad8c11ec357b548befc90bb7b46305ceef36953aae9909a6a97f671add3da"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "dxbm5xbf7vkb35noka43so2duja6uw3kitmmhxbybcer6op5bcla-utmps-libs-0.1.2.3-r2.apk":
+      { "id": "dxbm5xbf7vkb35noka43so2duja6uw3kitmmhxbybcer6op5bcla-utmps-libs-0.1.2.3-r2.apk"
+      , "name": "utmps-libs-0.1.2.3-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/utmps-libs-0.1.2.3-r2.apk"
+        , "checksum": "sha256:1ce3247da8f521e4ad823227d8ddd621e91d671b4c8d95d4321d7091399098b6"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "4uecjax2lpo5idputrmq6yayy6admss7pdzmgzf6pwomzimzj3qa-unzip-6.0-r15.apk":
+      { "id": "4uecjax2lpo5idputrmq6yayy6admss7pdzmgzf6pwomzimzj3qa-unzip-6.0-r15.apk"
+      , "name": "unzip-6.0-r15.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/unzip-6.0-r15.apk"
+        , "checksum": "sha256:b75c03bc8808172fd825d7f1e94daf4a40492d6d1838308db7e2f9e050da89e9"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ptg4o4phfr2eutq2xrcoqi6zx2d2rk4nqoxdm73hvskgosibuh4a-tar-1.35-r2.apk":
+      { "id": "ptg4o4phfr2eutq2xrcoqi6zx2d2rk4nqoxdm73hvskgosibuh4a-tar-1.35-r2.apk"
+      , "name": "tar-1.35-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/tar-1.35-r2.apk"
+        , "checksum": "sha256:94fd82a516feedeb93d384eee9e244f0cf02393a0a31d7719db4780cfa180032"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ttxoxb3lfk7t3rzpgq4m42lsl7lmgzt2e5w5pdt6rxna3q6pulra-skalibs-libs-2.14.3.0-r0.apk":
+      { "id": "ttxoxb3lfk7t3rzpgq4m42lsl7lmgzt2e5w5pdt6rxna3q6pulra-skalibs-libs-2.14.3.0-r0.apk"
+      , "name": "skalibs-libs-2.14.3.0-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/skalibs-libs-2.14.3.0-r0.apk"
+        , "checksum": "sha256:1e37d2c7ea3df0522d49ed2c615737663befb2e96322dd7534b7dc525ba6afca"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "isxo3o4skm7vtiqyhakx4x4uxrw7hnycm3ldwp43grskdhxl3qxq-sed-4.9-r2.apk":
+      { "id": "isxo3o4skm7vtiqyhakx4x4uxrw7hnycm3ldwp43grskdhxl3qxq-sed-4.9-r2.apk"
+      , "name": "sed-4.9-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/sed-4.9-r2.apk"
+        , "checksum": "sha256:162a2d85665aef929446681a42a04fc62d48fd1121a08b441d86c5fd300608f9"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "tl62xl2nvhg5gvv673ub5jufiio7lgbu6zpmldsomyusnox2htta-rubble-src-checkout":
+      { "id": "tl62xl2nvhg5gvv673ub5jufiio7lgbu6zpmldsomyusnox2htta-rubble-src-checkout"
+      , "name": "rubble-src-checkout"
+      , "rubble_home": "/var/lib/rubble"
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "script" }
+        , { "name": "features" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "\"${rubble:?missing rubble executable}\" -q output cat \"rubble://abi/inventory/rubble-src-checkout/hash:c4wlnx4zg465cauwvbww3kxcbuafxrzsqqedmxfk5ztshl56mmoa\" script > \"$script\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "write": {
+          "output": "features"
+        , "template": "{content}"
+        , "values": {
+            "content": {
+            "checksum": "sha256:961530e44372a0350412239232d5a96c0a3dc6303ec614f2efba7d0c9cf21db8"
+            , "value": [
+              "KLUv/WQUGIVWAIp1MBMo4JCobdhHrzutrTVVLLIsLUlzk9rDqEAFqwqEFrNJHxUFeRhjbAgjvDYBJQEnAZsV/"
+            , "a1EfffMFWq8kk1alKTlayzM1qvvA3tO0Um5BjeNzzU6HYela7Dne6zwe5DWO42y2LzJ4KVvqtNsvjru5ynhdQ"
+            , "TG1ddi28oSwnPYMstOz6xJd1mdKdeD8abTcp2nbRHv18J0kK8JdkvH+KlfLDrXeUrxKIqTN3xM703FPbo93dj"
+            , "1k5sYvenTvP2z3tw9bWN8DWODY/7a9/fZt+YpHr/xm27AKUveW0CIIkJBIgIhqbCYEOEhAvEgiTxQWEyoIIlM"
+            , "REhEKjg0kAywcAAAAEBoAeJva/wDdBfRwAENuATKsnGvh4Du4ARC5jgIDqyGO+PABYPhqGfIwBmLwWCbJIyLA"
+            , "hbLpGJpmA4gMEDJMIChy2IgJWgYm4Zu7CK9SY607Gi4LGt9RbMhJ9jQkOBrMml7CSIoLALMT6nxk54niLiTtT"
+            , "oFFR3E10YnhOvVkLly9C8SYwoi1sT+HkSFChClP4xbhtpK+2aw6YbHi19pz7DiNlqJzD3tgrGluJ60jDjA3mn"
+            , "MsAZ/JXMVIEQ8mJiA7mQnVtG8xuMA74WtE6Im4VuzceifK827KDZKMoy5MH2dkUqlmLiBIK9kJwqlPnGOLolz"
+            , "sXICJBIOERUTEQcRCokGDSworqE0tk0rfHMUKiog1FVW2D6OhCDJ2TIkXKgUmzkJCgv1xZXOLbf1SL3x7FC2W"
+            , "Ern3I4XHz5eiRVEnMvUK4vxFykm4zHkMjl1zcvCK0P6xpK0MRKJRHKtz4mDrClfVwfhxT7159LaGgSezJhcIw"
+            , "Nj2fO0V3KhTrgZuTD3jc59GfMJoiS/whxlAfrcxYd7PKz5eNnuEeQi4WQtZNQp0DnzFz9xqGUWZnwuIDQxIaL"
+            , "C4QGiwsJBIolIsKB4dB56HGxWh3iYQCEiiVQ4OEAMafC+Eb/bJLcbOykPZpajk4IeSPBa7TkIP//F+i5FuTjM"
+            , "oUzvKxtK2del2fFKrjq2MKV54RXIRbHJvb+6oeRivs8pdvJtNh6fNvVcjBbUzJp/mbYL6MGKD3M6hwdhvQ/aP"
+            , "2qxbId7IIVsfe+cln3TDKLCgQJqEnfeQb7GppU2NmE0bzHWSNs2jItPLVpQsdtid5ZpL2Thw3AdV8ndmMOhmP"
+            , "PGVHecRHu17NZqzF5dw8LWwoavsTCxxU9KMzoIo0VRbBrIcdnFdHy2z6TxNanPXJYyh+2DGClcsMNCTWffnOo"
+            , "gyy7ooZkYd7B9BrrCpTxtcxVRclbUtaF/+2KZ5fR9WYh/wHjOsqaSGz8MUd8T8FCWrA9mltJl6KvtILiWA3rC"
+            , "iWPhvnMhtTA1cY/F1Sh6PvrDEt8FowGPsaOILs3UMQdRTyYv/TicspkpBVPdPtfij9XP+8qe77K4nZPFt+Jio"
+            , "6yMVApLT7iyUX8w8RHkvqgR0GO98nUUtr571rfUaWvUuFyW+mVfiaDHGeaniU/rO9TKNom896ixcMIWpcF584"
+            , "UdppR8t87mfeV6rI4g2Kiw73Cqp6bYPsdUPU/lQu50DL0afxHTeyAGewrlqkwVLHjnrsbohHtQENcXXUQi4sE"
+            , "5KnqHw0EtzNGnLPZS3IObEcPOLKOj7a6hqZq5+ckBgrGo4nscgwoNzZCUJJU0BiIQCASDAsNSXVsfgjhFUILl"
+            , "kEnSpLA/ewYPgmwfbCFs2+cOO/2jqmKIfK3UUOVzg4NfVk9O/D/CvaJEGL6Kov/pfekoyXjiDJX4CwJ6MlHlO"
+            , "cpxzBK9jyiN3cXC+W0ZVk7eCGNpFSh0jveDFl97xGSDzQfUT1UIr+hiuK4fPycPpZrL5G2Vf2uAeRQNKPjWkv"
+            , "UFx3MrVgQI/y82QBqcLHmnPoACFO0h4H38cO1hjYEx4TY6GhOb7lRYLWgg0mSWvLW8trpe8IPUR7McFOGaS3c"
+            , "Bfo7d0liYcWi8WLkbR3wvj3rCmaaQwVqxIPddJrT359WI+M4v7aqJDUouogU/kvATLGEGJ1VJBSsfdFUAhUT5"
+            , "+vT2qLx/qy5Pxqcl8N7YCOVHnpvsAW3LDPa9wwdbaa+YbRwTtXOiH6WrlhejrY7H8SFR14WDPNj2GEtcrWtBl"
+            , "r8i6w4DzIRjXOOQ4WKLuBSTE3GnpT5QHKOAsbmsOgoT7XYZVsTtyGvhA3exfBo/D6cKvIaRtIVspKeOR0F1U3"
+            , "5UHPWQa00kCm09msCZi0mmqgG3gShANdEbTnhFZymEeZPlrRH0adVGsuUY6wHN0imL3tE6k5bJsjGSkAToZMG"
+            , "ebBoiRif5aDFQqYpczpJ/tvk+mCxYxboe3aSXEVj58rodnyWHRODjiPc7EzK8v8KZoCgtL9OxjmpPF5R7Mjok"
+            , "qj6RGwspn/C3ZNwTqnitWadCDy7YNsSIkjjzlghm8+bo95ch63csAexxFSqD9Cb+imJpZjOMxpp6RWz0EHk+d"
+            , "SYzXN70MNqfdc9vOiEDDfsbRoOAKVbvHoso8oFGDPhC5XDAKyUBWX2SHboZTvXIDM7AqfREDuTatSMxzCz6iY"
+            , "3IlYgdhLYUuUfUZwC4UyfjGgoySBRsbk2K/Vt049edrQAeBMELhp7GZxotmHet2CDtZcOePquK+VswOl2iSqQ"
+            , "AaC+pz2ufTAiCaenKxhFYjttOnbUIRWn3dUXMNO+o8wkIYI2nqmdp3ejalNAOgOwdYjT6ZGBgUaORwpVuJvMD"
+            , "fRxjgYEd1XbHSV7xNMbRRYaYMKfZzABJwPYKBW1AgnWYDihpH6aWWbRqBRFvA1QRxWVAyVKgyvqAu2oO9+Iyx"
+            , "qi2k1wMHq4sb+SVRcujXtY3tNNtNc+6yRLD7WO8iJ+H9hX7SFzLHvBbVvTA/zEihnK3yiII2mA4usR8Zou6Jd"
+            , "kvpFjhaJ4FnEIglfzHtDu1BqZjQNOddO8y2xzrTDD+fEHKR3scYkxut4w7hxC/ng5M1xDReDAgIVpRQkobWcU"
+            , "0pKEN1TpyirwlG9CAZ3LtQ3U0wmvY42oOQJ5O0EyYQbadgj4UZhQnuTVrPhu35ejNA2M/9SprQW88iMCSgoob"
+            , "p1qLOSJIg1V3hcsXMxNqvIXyDTR/rJzuoKo8o3f2yDoMDUyrvOGC4KPMStEyIHs/QktjzKBviSFydEUz9KFPY"
+            , "Txnj8P4+AcshKzL+qsontIRT6fK03ni2DqC2v8co/f56qb6s3hJBZEczkP93hxQ/VmfwiGJQfz0oF+o4+rjhk"
+            , "I1b2F79Pstu7TXD2ePKDvkm1KY+WyyqRkK3wMdc0Hf3P/TpYFNKWBVlINXrlJHn5OL9QfcPxQTa/9nCjVJsG0"
+            , "z6xlRalRFWOOjSA5dkqfb1sebnMbankiYVbCJfNqar2kvYfTFDKF1dL24aiYdLaN0mEBUciJBAGnf+oocNsmu"
+            , "Gk7xroSbb1KzrQFxLW+n+Hl3nLNemcfhVABQrwBi2EMdch/OogASkXhc5weK3hEjk1EcMhul8xj/wXqKBFZsT"
+            , "cu9Kgg7iQjUKRDUCng5ioh26GeaBXDXEPygojA1mf48POc3si5ZkRk0hYZQmMdtu92/yFdUkvtllOnnKONuVy"
+            , "qYrJ6LOoZIch5o9qEUODtuXwiLZEbFGBSI76/EGkbyDRfkshM1wiDEUWHAtfH+AaYPjEXSCWA/oszDAjiXt6i"
+            , "UoqwepMXtQNFp1+fWKoZIh80YpIbTL5VamAZ1sQvjwtFCCx9aaEeyJg=="
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "odqbahexzejvph4rmduwzcwwacchcx6bzzqpejkb5lhhde5bkkua-rubble-canonical-script":
+      { "id": "odqbahexzejvph4rmduwzcwwacchcx6bzzqpejkb5lhhde5bkkua-rubble-canonical-script"
+      , "name": "rubble-canonical-script"
+      , "rubble_home": "/var/lib/rubble"
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "script" }
+        , { "name": "features" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "\"${rubble:?missing rubble executable}\" -q output cat \"rubble://abi/inventory/rubble-canonical-script/hash:qwm5plocayoe4gw7q7nqc6cl2dz6onsayiro454uh2f25xlrag4a\" script > \"$script\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "write": {
+          "output": "features"
+        , "template": "{content}"
+        , "values": {
+            "content": {
+            "checksum": "sha256:40ed52c789a36f0731e21f6487ab1fb89ce09eef75413c43c0ebcaeaae3f1893"
+            , "value": [
+              "KLUv/WQBB7UfAHa8oCEQddr2fUXhTdIYs81kbxP6swL9JVTs8IkzH8PsqmoUADivAIwAjwDZ9xVE6ehQ+eBeJ"
+            , "1vpnOPYcLkazNSN/fA8lYZwsxu4ZfXODYQuHiwmHiQ6MiwqFw4YHRMMDhWKCgoGh44HisrEAwZDQ8fAxgEAAC"
+            , "C0gDy7PSYEuqs0MKCBS1jWx87NCHQJ+SAFwoIL9hIxILAQOK3AoIBbM+jLByOKYKWDBLIIIAiYS0FyBhMvZvB"
+            , "gQBIcR0fgmXbyycKky4tpIpBp/s2QVQFtUEAgIVfTtL6EyoVGl2nOF/M37eJUrlT8iOQvJ/TIHk6tDSQ74yie"
+            , "9Bef9Mtvi73BU9m4UqprTefRKn725cOOiFoOz3nFnPPfZfWyvLJZ6mBOohbRbz7LrSGblyH6CT29qbxcOn/s5"
+            , "84ju2x+/2yUj/621ouuPMo39o35kcQ9V+dns85fvX1tzKnF+8ZWTzWqxfd7uC3nCgOW1UMqneQ4Lsc0K/6zmC"
+            , "O68Gneez2Ja0spsshxlHZpvPdWC1rIGHsymdyzTAkPPTrvCnllkOGjus4GgoyPZX6wnwTx36f0aJq7Shwlo7j"
+            , "x9EzcDD3vebLKbkvRcv7NLFui8l+fvGzueRfTdSpMB3mAJZX66246mFu9Z3yZ9Zp0MZFE7+0571wL0yn8amhJ"
+            , "FYiSWdn6m+j14cnynoKF71eZ3SMKSWrRlMwnj4shP4ljWK1y3KrOx6XyskEZfG4118VY83PEvLODcvmy+bLop"
+            , "G3XyVzVb2rzaKezilzyjZ1XDkS5rLrrs5KUrQqpTZadtllOLQ7hJ1tfV09BpULXdMV0Ol9xFIkMBguVn3JlLi"
+            , "8nPT4onc8H/fhPbeMms9ZbdoCbqAGhQ4ohIRmSgiRJlgMghAgIYdD1QhBlkoQSjSlIQUEL+78BdoP5Y87igBq"
+            , "GDMjNCOMHmHfPRknaoDPATTSDSWrErJLR9DolwDwJBQuKqIlGBQU9gETjy93uTBglWblyvbsrfV4I3diSNgEF"
+            , "N9j3eiJpiACW2vD3ycWKy+qpLjrpp5DsCmWdGG6YSiCuC5WjDq9dWO2Nr1PSXvU7ZHAVJlnBUnl5HmIVnXZd/"
+            , "fHJCdAzXwjHJMxjOOZdwOC1dWWmfVuDUMrg2CFOARae6Le9CvuB0lm8R8b5Ts9BNEEVgmktVwc+EhY2HH78Sd"
+            , "uVOjjgACYN6kePFRCrsnX8prsvi4JmPFfxSgzdwR08o1+WRUMCeky2GT3phLhlw458Nq4CqNL4Kb+F6dFXvR2"
+            , "vCxwYHao80smxjzM7DlV2u1AkIfkOgcK6T8UmpnKu9qm6TFF2hgg8Zet3wsmicPkAeMBxV/PCYpZbxXbqSdqU"
+            , "KjRa/nPOyxA="
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory":
+      { "id": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+      , "name": "publish-output-directory"
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "script" }
+        ]
+      , "builder": [
+          { "write": {
+          "output": "script"
+        , "template": "{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:f73a5a1201c2f0b23f6b6d218fdf6eeec370af987e4e870ddba711fe4a5096b9"
+            , "value": [
+              "KLUv/WT4AnUPALYbUyAQlXNSaVs7vRQUDpAaVjlKumRx/QQEJF1ndo8IAKDKb0sASABIAJdW7X2xrbfP3H0J1"
+            , "PLGfouonF2pz1OCvtH4ZvkZ2fKKwmQqmAzlGwsF44BYJA8PxGHJUC4v2Xo1tnLz3M+7X/VwLefn857gUOzMq5"
+            , "FauQGs7FK20SM0d6P3EJXzI/t9iTRpG2/J3df7EK2TP9ytjVcW/Ib9Nl/ET8GDBTPW7FenjCD2pPf6MfbL/VO"
+            , "ABwAU4WrRBqWLfYJ9o4TmqZW02/q21Vr+jG15ROt/v88HzR3ljKQ6Z41gJBrIL2jBg7B39roX7fU6vqKu5fSc"
+            , "gqcCtGBl4pG8cbINQAueu1Rgccqik2ndBJXJ6nQuKAieHVrwHA7MLG9Uxg4WCASYdQBaher/qbpdUbKX8q/LY"
+            , "t8i22eXiOQ8JUfysFu5ibpm3HCptB520NkLQCAgRECYOrwBkUiMwNgsYM4RR5H6DaSwRA7TRoz14WssimYsBJ"
+            , "QdtmRwjRCKvs7oWRCxj3s2Og9QMTAzgY5WQpXDjBlsxNe24c54Ya0FZ1kOHawhdnOzDObCTfIBqGDGcHkUfhl"
+            , "WsrzGuVSTKNxBjnwVxjMPttsJcJU2nniH9739yNzPV6sA4lvErmYDoOLO0ByDsRh0oYPF/sUkOOwBkZLY0A=="
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "5zqzbtecxd2bwjpypfrcgfmzvuqihlmabhg5jtqztyhjc656maja-perl-5.40.4-r0.apk":
+      { "id": "5zqzbtecxd2bwjpypfrcgfmzvuqihlmabhg5jtqztyhjc656maja-perl-5.40.4-r0.apk"
+      , "name": "perl-5.40.4-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/perl-5.40.4-r0.apk"
+        , "checksum": "sha256:05b9a324d55e1827a333ea34d9e49682124d069a6ebee542efc0d18cece682e9"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "x7pwlzkrrh3cqzsqlvdtwpqpny7mthxe75cr26axhvbzmfui6tra-pcre2-10.43-r1.apk":
+      { "id": "x7pwlzkrrh3cqzsqlvdtwpqpny7mthxe75cr26axhvbzmfui6tra-pcre2-10.43-r1.apk"
+      , "name": "pcre2-10.43-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/pcre2-10.43-r1.apk"
+        , "checksum": "sha256:525f1b4c7560ef6561b0a43e6a160bcda368254c58595fa43eff672b01031be1"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "qbrlu376mq3m5jhng65mdeobdbrpjzv3thrthfrpvoam77zovt3q-patchelf-0.18.0-aarch64.tar.gz":
+      { "id": "qbrlu376mq3m5jhng65mdeobdbrpjzv3thrthfrpvoam77zovt3q-patchelf-0.18.0-aarch64.tar.gz"
+      , "name": "patchelf-0.18.0-aarch64.tar.gz"
+      , "src": {
+          "url": "https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0-aarch64.tar.gz"
+        , "checksum": "sha256:ae13e2effe077e829be759182396b931d8f85cfb9cfe9d49385516ea367ef7b2"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf":
+      { "id": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+      , "name": "patchelf"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "qbrlu376mq3m5jhng65mdeobdbrpjzv3thrthfrpvoam77zovt3q-patchelf-0.18.0-aarch64.tar.gz"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "share" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xvf \"$src\"\n"
+              , "mv bin/patchelf \"$out\"\n"
+              , "mkdir -p \"$bin\"\n"
+              , "ln -s \"../$(basename \"$out\")\" \"$bin/patchelf\"\n"
+              , "mv share \"$share\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\"\n"
+              , "\"$out\" --version"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "nu72a7zrxgfiwzjx6xkvc7d3eorpvhltbyv6a3vxbwwuwkkhnguq-musl-1.2.5-r12.apk":
+      { "id": "nu72a7zrxgfiwzjx6xkvc7d3eorpvhltbyv6a3vxbwwuwkkhnguq-musl-1.2.5-r12.apk"
+      , "name": "musl-1.2.5-r12.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/musl-1.2.5-r12.apk"
+        , "checksum": "sha256:f37e73d41880bbc653b771c7d8962c8739bff773503f5155c14fab1bd7c4d52f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "eay2yd76jtq2n72kafauwkofupanezwq2muobm7bjlf6mfojk4ma-linux-libc-dev_6.12.86-1_all.deb":
+      { "id": "eay2yd76jtq2n72kafauwkofupanezwq2muobm7bjlf6mfojk4ma-linux-libc-dev_6.12.86-1_all.deb"
+      , "name": "linux-libc-dev_6.12.86-1_all.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20260509T144105Z/pool/main/l/linux/linux-libc-dev_6.12.86-1_all.deb"
+        , "checksum": "sha256:b3d0d91cda2905cd5c201c8bb3d2369e10cc03a19ea432217a62e54480d6446a"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "kpe7kma33nmt3mijbihbuzazuupuiq4ffqabvfgogzgs2rdp2rfa-libzstd1_1.5.7_dfsg-1_arm64.deb":
+      { "id": "kpe7kma33nmt3mijbihbuzazuupuiq4ffqabvfgogzgs2rdp2rfa-libzstd1_1.5.7_dfsg-1_arm64.deb"
+      , "name": "libzstd1_1.5.7_dfsg-1_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250314T090159Z/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-1_arm64.deb"
+        , "checksum": "sha256:924540bd59fdbfa77a0604360efdaca54411a43daf11c7e002a3c64791b67448"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "zab7x4pj4e4cmrnw753rp5hyl7jadtxtfddargzdbkkqoq2k7uwq-libubsan1_14.2.0-19_arm64.deb":
+      { "id": "zab7x4pj4e4cmrnw753rp5hyl7jadtxtfddargzdbkkqoq2k7uwq-libubsan1_14.2.0-19_arm64.deb"
+      , "name": "libubsan1_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libubsan1_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:b5539003465ea1e60f66b9e3a1019da182e826c82d480944f3656b12351c74c8"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "qn3lywhoc2dno3mvjvoq3mihzjcc6yz76oy3bvxnhgrsw5ewd7xq-libtsan2_14.2.0-19_arm64.deb":
+      { "id": "qn3lywhoc2dno3mvjvoq3mihzjcc6yz76oy3bvxnhgrsw5ewd7xq-libtsan2_14.2.0-19_arm64.deb"
+      , "name": "libtsan2_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libtsan2_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:c767c05f3dade13b5780478366029f2ff32e44bea852c6a4d7a1f93f1363d3e3"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "gb4dlxkuu36d4olrckbxrdwlkvocpv2amucqerzpih2nv5w3uxuq-libstdc__6_14.2.0-19_arm64.deb":
+      { "id": "gb4dlxkuu36d4olrckbxrdwlkvocpv2amucqerzpih2nv5w3uxuq-libstdc__6_14.2.0-19_arm64.deb"
+      , "name": "libstdc__6_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libstdc++6_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:6669b0c52a2e7c6af9adfdabce3ff6e286065cdfbc7b85280862b5f799daebee"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "sl7zsbzcfjdoz6ohe72ecirudxewciohnjumdqn7bkuunn2hp5lq-libstdc__-14-dev_14.2.0-19_arm64.deb":
+      { "id": "sl7zsbzcfjdoz6ohe72ecirudxewciohnjumdqn7bkuunn2hp5lq-libstdc__-14-dev_14.2.0-19_arm64.deb"
+      , "name": "libstdc__-14-dev_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libstdc++-14-dev_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:8760122d044cd8eb8c69426311d6b5ce7bb8f0f76e9cda1944d153ae878138f8"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "e7aw53vitgjqbosohujzxudnmbfqylyi27ehtmvbucoevvgocfoq-libsframe1_2.44-3_arm64.deb":
+      { "id": "e7aw53vitgjqbosohujzxudnmbfqylyi27ehtmvbucoevvgocfoq-libsframe1_2.44-3_arm64.deb"
+      , "name": "libsframe1_2.44-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/libsframe1_2.44-3_arm64.deb"
+        , "checksum": "sha256:d4a90764fa79858347aaa3197bc4489404f005d9cdbea9b2ec75a607ea5ff518"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "mfwkvtv3n6hvvrci2nxbilte5df2wpayqreolg3t5xnlwedydz2q-libmpfr6_4.2.2-1_arm64.deb":
+      { "id": "mfwkvtv3n6hvvrci2nxbilte5df2wpayqreolg3t5xnlwedydz2q-libmpfr6_4.2.2-1_arm64.deb"
+      , "name": "libmpfr6_4.2.2-1_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250325T204825Z/pool/main/m/mpfr4/libmpfr6_4.2.2-1_arm64.deb"
+        , "checksum": "sha256:628a4ef58cc6815880f72e9d3953984a379a017e4042bc575f1fcbf3954d79ac"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "exwhj5vebfaduvvhd7f6xtppocqwgqam7csyi3u5434k3ypqofpq-libmpc3_1.3.1-1_b3_arm64.deb":
+      { "id": "exwhj5vebfaduvvhd7f6xtppocqwgqam7csyi3u5434k3ypqofpq-libmpc3_1.3.1-1_b3_arm64.deb"
+      , "name": "libmpc3_1.3.1-1_b3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20241102T025512Z/pool/main/m/mpclib3/libmpc3_1.3.1-1+b3_arm64.deb"
+        , "checksum": "sha256:d4cfe026a624e51641c80ef2af77387185714f62f3b5c87035e62d9ed8d9eec1"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "pj6ok275ispcmivb4gpez2bzug46p2ge6a7pd3dncpfzelwebihq-liblsan0_14.2.0-19_arm64.deb":
+      { "id": "pj6ok275ispcmivb4gpez2bzug46p2ge6a7pd3dncpfzelwebihq-liblsan0_14.2.0-19_arm64.deb"
+      , "name": "liblsan0_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/liblsan0_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:488a54a5fe01a926ae16d73dc7ea9f530f1bf63fae73640f741695eec2541a38"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "3oothg4a44icdojzlibmxrxhn2xs6hase67u2pgy4z77l7gj6kgq-libjansson4_2.14-2_b3_arm64.deb":
+      { "id": "3oothg4a44icdojzlibmxrxhn2xs6hase67u2pgy4z77l7gj6kgq-libjansson4_2.14-2_b3_arm64.deb"
+      , "name": "libjansson4_2.14-2_b3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20241031T101510Z/pool/main/j/jansson/libjansson4_2.14-2+b3_arm64.deb"
+        , "checksum": "sha256:7938472b1ddfa8b0c8f58d5f44406ae7a77a342dbb502a02f6bf292b4f853ab0"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "qxxt6f726go3553r3bhxadzrgj637yghleeivlrsywklrpcr3pnq-libitm1_14.2.0-19_arm64.deb":
+      { "id": "qxxt6f726go3553r3bhxadzrgj637yghleeivlrsywklrpcr3pnq-libitm1_14.2.0-19_arm64.deb"
+      , "name": "libitm1_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libitm1_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:d6f0255b498af876ab7bf4420672e43cbe58dcd577f0711131cbfbcbee283cdb"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "3isljfsdiufidx6nanfu323k7zozw2mkua3ht56d2dlnq6eideca-libisl23_0.27-1_arm64.deb":
+      { "id": "3isljfsdiufidx6nanfu323k7zozw2mkua3ht56d2dlnq6eideca-libisl23_0.27-1_arm64.deb"
+      , "name": "libisl23_0.27-1_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20240909T211459Z/pool/main/i/isl/libisl23_0.27-1_arm64.deb"
+        , "checksum": "sha256:21c490db3fa5f0a517c55090a199334da6164589772ebd922dff1e569c78515d"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "hr3gsmedt3iyx26xhety6rvbs2nzhv6o4oyscyt7qvuuixa7fbfa-libhwasan0_14.2.0-19_arm64.deb":
+      { "id": "hr3gsmedt3iyx26xhety6rvbs2nzhv6o4oyscyt7qvuuixa7fbfa-libhwasan0_14.2.0-19_arm64.deb"
+      , "name": "libhwasan0_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libhwasan0_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:5a758db399fafd354b6488c4f250b7670fb1f61c31b4e4f329d0fbb750a17084"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ks6e3u26mzxm5dwrtt4v2y5z6hltzyyoqnn5v36ctpuvq3z5ebga-libgomp1_14.2.0-19_arm64.deb":
+      { "id": "ks6e3u26mzxm5dwrtt4v2y5z6hltzyyoqnn5v36ctpuvq3z5ebga-libgomp1_14.2.0-19_arm64.deb"
+      , "name": "libgomp1_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libgomp1_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:43e84cb7971d8a4d8870cab6204e998ea4f23ee1339bb0ff556dd881bac82d25"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "i3vzwzq5ceekylzear5wrwz4teano37g32htjtcd4rma3zvjzz3a-libgmp10_6.3.0_dfsg-3_arm64.deb":
+      { "id": "i3vzwzq5ceekylzear5wrwz4teano37g32htjtcd4rma3zvjzz3a-libgmp10_6.3.0_dfsg-3_arm64.deb"
+      , "name": "libgmp10_6.3.0_dfsg-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20241203T084120Z/pool/main/g/gmp/libgmp10_6.3.0+dfsg-3_arm64.deb"
+        , "checksum": "sha256:a27bbc27f119161ea9702c8dd66f54131cdf0d2ca73000f50ea91ef2fdfef0fb"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "3n3bc5ncagillpn2mz3jicaeyjvq6myp5b2prh2kn6tllwded3qa-libgcc-s1_14.2.0-19_arm64.deb":
+      { "id": "3n3bc5ncagillpn2mz3jicaeyjvq6myp5b2prh2kn6tllwded3qa-libgcc-s1_14.2.0-19_arm64.deb"
+      , "name": "libgcc-s1_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:1108bc87879833d6d9a145f22a4a15cddb34e065b4b5f4b97bee586adbac2851"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "rm4zxsn5qycajrfwexlu4perkspongbyp6ae77564am5knq453wa-libgcc-14-dev_14.2.0-19_arm64.deb":
+      { "id": "rm4zxsn5qycajrfwexlu4perkspongbyp6ae77564am5knq453wa-libgcc-14-dev_14.2.0-19_arm64.deb"
+      , "name": "libgcc-14-dev_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libgcc-14-dev_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:64b8ebc7182a69aa9525df6eab5e7eb849b947e350d821549f8a8a3e9b19e5ba"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "xavn33v6xwtxgf7j7snhvwd5urqxswa4c2d2hxtjxjza37nizg4a-libctf0_2.44-3_arm64.deb":
+      { "id": "xavn33v6xwtxgf7j7snhvwd5urqxswa4c2d2hxtjxjza37nizg4a-libctf0_2.44-3_arm64.deb"
+      , "name": "libctf0_2.44-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/libctf0_2.44-3_arm64.deb"
+        , "checksum": "sha256:12cb7df9eafd965c00c38a8720c5b78e7b0106390f69fe180a3b3589f407d550"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "vswqqehwz73whpxezmbr7nf4anbs7slwoknh6pi76q7askntz5iq-libctf-nobfd0_2.44-3_arm64.deb":
+      { "id": "vswqqehwz73whpxezmbr7nf4anbs7slwoknh6pi76q7askntz5iq-libctf-nobfd0_2.44-3_arm64.deb"
+      , "name": "libctf-nobfd0_2.44-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/libctf-nobfd0_2.44-3_arm64.deb"
+        , "checksum": "sha256:7b1894cbd09bd59507af259ba680a1f5d3b68c6ba9e5d69508ea2d75b3f01be6"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "dvrllqig4vloxhgyjrmpzimbvdcatflu5xsgnfnhez77trxhzbaa-libcrypto3-3.3.7-r2.apk":
+      { "id": "dvrllqig4vloxhgyjrmpzimbvdcatflu5xsgnfnhez77trxhzbaa-libcrypto3-3.3.7-r2.apk"
+      , "name": "libcrypto3-3.3.7-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libcrypto3-3.3.7-r2.apk"
+        , "checksum": "sha256:2303cca13dc8bba5798744a68abd07530abb35ab339d9cc4640fc53276049af0"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "yb6tefhslyriibghffdurwb2wvapj6x3xizoboao2doaj7v7xgda-libcc1-0_14.2.0-19_arm64.deb":
+      { "id": "yb6tefhslyriibghffdurwb2wvapj6x3xizoboao2doaj7v7xgda-libcc1-0_14.2.0-19_arm64.deb"
+      , "name": "libcc1-0_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libcc1-0_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:f5e390b5fd65432b820afa403a61ab4d6286948fc07ca3aacb4d230a81f5c9a5"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "odlzblejigvixnek4zw3qpf6kdmpduizlfdol6phkrwrrltm3kdq-libc6_2.41-12_deb13u3_arm64.deb":
+      { "id": "odlzblejigvixnek4zw3qpf6kdmpduizlfdol6phkrwrrltm3kdq-libc6_2.41-12_deb13u3_arm64.deb"
+      , "name": "libc6_2.41-12_deb13u3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20260504T025922Z/pool/main/g/glibc/libc6_2.41-12+deb13u3_arm64.deb"
+        , "checksum": "sha256:ff529924782d3286181188fc265a6a92e7fe28975fb3a925dc0e05c0ca66e52f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lb7vuv6w3fr43o73swpjgwfuwdhyi7l2xskuuisw3eaekunxv3ia-libc6-dev_2.41-12_deb13u3_arm64.deb":
+      { "id": "lb7vuv6w3fr43o73swpjgwfuwdhyi7l2xskuuisw3eaekunxv3ia-libc6-dev_2.41-12_deb13u3_arm64.deb"
+      , "name": "libc6-dev_2.41-12_deb13u3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20260504T025922Z/pool/main/g/glibc/libc6-dev_2.41-12+deb13u3_arm64.deb"
+        , "checksum": "sha256:b2d2660900bd0bfe110b485532367774589d86d2e57b4ed74d8f06e3208a6959"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "3pwyzin2s6znyulfwpta6mbiky3ksdwnmvi4k4oblrddcyccpbkq-libbinutils_2.44-3_arm64.deb":
+      { "id": "3pwyzin2s6znyulfwpta6mbiky3ksdwnmvi4k4oblrddcyccpbkq-libbinutils_2.44-3_arm64.deb"
+      , "name": "libbinutils_2.44-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/libbinutils_2.44-3_arm64.deb"
+        , "checksum": "sha256:c51c0cc0272202d00fc3e6da8b96bfed2a428c239b689363abddd3bac6bd7a02"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "zwdawolcw4fqjnlmmwfrxjwrxcplq7t3jb73x5seskofbtj353na-libattr-2.5.2-r2.apk":
+      { "id": "zwdawolcw4fqjnlmmwfrxjwrxcplq7t3jb73x5seskofbtj353na-libattr-2.5.2-r2.apk"
+      , "name": "libattr-2.5.2-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libattr-2.5.2-r2.apk"
+        , "checksum": "sha256:ca2679411ee95db6dce9c2d0d6890e30b0a8e3ace2e0b80285e198f51a746c58"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "wx522xces6aeljkz5y55o6kdkgi6zgyvebi63xgqxclodxabs56q-libatomic1_14.2.0-19_arm64.deb":
+      { "id": "wx522xces6aeljkz5y55o6kdkgi6zgyvebi63xgqxclodxabs56q-libatomic1_14.2.0-19_arm64.deb"
+      , "name": "libatomic1_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libatomic1_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:7ccff90234484bf21ae5ecb79d25b6a84b2f4038f65dd139085b2e3a937cd8dc"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "fbxgu4t24gr47iq2yhyaygays2hvcmyidx4tkwjmlx52pttyr6yq-libasan8_14.2.0-19_arm64.deb":
+      { "id": "fbxgu4t24gr47iq2yhyaygays2hvcmyidx4tkwjmlx52pttyr6yq-libasan8_14.2.0-19_arm64.deb"
+      , "name": "libasan8_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/libasan8_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:5621bd583a3390b45726a8eebe23601f7fad86a25193e5349976cbf17e2bc9ad"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so":
+      { "id": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+      , "name": "ld-musl.so"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "nu72a7zrxgfiwzjx6xkvc7d3eorpvhltbyv6a3vxbwwuwkkhnguq-musl-1.2.5-r12.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "musl_interpreter"
+          , "value": "ld-musl-aarch64.so.1"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\n"
+              , "cp -a \"lib/$musl_interpreter\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ktbdwi3xid4ywlz6il2qlgx67aclu2t5gljy527g7vdnv6h7gaha-jansson-2.14-r4.apk":
+      { "id": "ktbdwi3xid4ywlz6il2qlgx67aclu2t5gljy527g7vdnv6h7gaha-jansson-2.14-r4.apk"
+      , "name": "jansson-2.14-r4.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/jansson-2.14-r4.apk"
+        , "checksum": "sha256:ed1a63e5cd4f89403272bd145e085acd631cf84d09944e81a7add95883f9e301"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "wsjd6bhyeay7o42k276g7ep5plfqmlqubqztlvbu5aw7rjjeuq2a-gzip-1.13-r1.apk":
+      { "id": "wsjd6bhyeay7o42k276g7ep5plfqmlqubqztlvbu5aw7rjjeuq2a-gzip-1.13-r1.apk"
+      , "name": "gzip-1.13-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/gzip-1.13-r1.apk"
+        , "checksum": "sha256:deba1d20b331cac989aafe48ce4c0584b7e672eede052fe97f5790f22d37dac9"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ja2gawpefozngsdbmzs5n2a66ujesjats2qcq7homnixclj6iqrq-grep-3.11-r0.apk":
+      { "id": "ja2gawpefozngsdbmzs5n2a66ujesjats2qcq7homnixclj6iqrq-grep-3.11-r0.apk"
+      , "name": "grep-3.11-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/grep-3.11-r0.apk"
+        , "checksum": "sha256:2be1c8bd2208fbd2f7525f919c8933363b5914801b6b9447f3b1db6499a9376a"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "55c4dcemtv3uglhsxzgpuohz33hpcpgltpycp2ujpekaezq7327a-glibc-runtime-audit.git":
+      { "id": "55c4dcemtv3uglhsxzgpuohz33hpcpgltpycp2ujpekaezq7327a-glibc-runtime-audit.git"
+      , "name": "glibc-runtime-audit.git"
+      , "src": {
+          "repo": "https://github.com/rubble-build/glibc-runtime-audit.git"
+        , "commit": "02cdcd11a2dd5414f7fe6db7604e53c7f7aee0ab"
+        }
+      , "inputs": [
+          { "brick": "tl62xl2nvhg5gvv673ub5jufiio7lgbu6zpmldsomyusnox2htta-rubble-src-checkout"
+          , "alias": "rubble_src_checkout"
+          , "transitive": "true"
+          }
+        , { "brick": "odqbahexzejvph4rmduwzcwwacchcx6bzzqpejkb5lhhde5bkkua-rubble-canonical-script"
+          , "alias": "rubble_canonical_script"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "RUBBLE_SRC_FETCH_MODE all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "dir" }
+        , { "name": "archive__impure__" }
+        , { "name": "script" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir \"$dir\"\n"
+              , "echo \"${brick[src::commit]}\" > \"${dir}/.rubble-deferred\"\n"
+              , "\n"
+              , "mkdir \"$archive\"\n"
+              , "echo \"${brick[src::commit]}\" > \"${archive}/.rubble-deferred\"\n"
+              , "\n"
+              , "source \"${rubble_canonical_script[script]}\"\n"
+              , "\n"
+              , "printf -v __rubble_source_repo '%q' \"${brick[src::remote]}\"\n"
+              , "printf -v __rubble_source_commit '%q' \"${brick[src::commit]}\"\n"
+              , "printf -v __rubble_source_paths '%q' \"${brick[src::paths]}\"\n"
+              , "(\n"
+              , "rubble_canonical_script << __EOF_SCRIPT_207__\n"
+              , "repo=${__rubble_source_repo}\n"
+              , "commit=${__rubble_source_commit}\n"
+              , "paths=${__rubble_source_paths}\n"
+              , "gitRepoCredential=\"\"\n"
+              , "src_archive=\"$archive\"\n"
+              , "inner_path=\"\"\n"
+              , "deferred_marker=\".rubble-deferred\"\n"
+              , "\n"
+              , "if [[ -z \"\\${repo:-}\" || -z \"\\${commit:-}\" ]]; then\n"
+              , "    echo \"Error: Missing repo or commit information\" >&2\n"
+              , "    exit 1\n"
+              , "fi\n"
+              , "\n"
+              , "source \"${rubble_src_checkout}\" \"\\${1:-\\${dir}}\" \"\\${@:2}\"\n"
+              , "__EOF_SCRIPT_207__\n"
+              , ") > \"$script\"\n"
+              , "__log_info \"${brick[id]:0:7}-${brick[name]}: source script generated path=${script}\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "nkyeip4ggwqcz7yhvadv5fvx63ed7hlybg6vk3hwqvt33wzh2rka-glibc-gconv-initializer":
+      { "id": "nkyeip4ggwqcz7yhvadv5fvx63ed7hlybg6vk3hwqvt33wzh2rka-glibc-gconv-initializer"
+      , "name": "glibc-gconv-initializer"
+      , "rubble_home": "/var/lib/rubble"
+      , "opaque": true
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "write": {
+          "path": "initialize.c"
+        , "output": "out"
+        , "template": "{content}"
+        , "values": {
+            "content": {
+            "checksum": "sha256:f84c44020e2f431446ebcbf890a51004f36aca253b678fead4778dbee78563a1"
+            , "value": [
+              "KLUv/WS0Aw0RAMbcVybwklQHqhK5tzjXEMj/ac0UUyu19Egw90APJfoGFg6RCYvDYJ6PBk0ASQBPAIdmdypbr"
+            , "tIZNPtDou+Vb3S/cnKR4SvD7tAqnaN7vpPEoY8rXsE88NqeEzS7blrCaxOiy3xRQoQznOSbDfA4MFRgTFg0DI"
+            , "mHdp4dGQIEIiJfAWcBq3JVIXQSStRjH5zG2U02/P8T8qU6kz6oSfeoPGza+evrrv1ald431WsnfUq1xnfadL3"
+            , "XtfZgKr9UhpU+etWxfWU7BVLmFo+OAzf4UgptAnGxQNEyJCYYHiaqM/kyxHWCOl5ALXXNowtNlr+NQdrCyYuC"
+            , "oZypGr1ar73mcHLl1UXvq4Ago257cPtijpuxtYQXyQPPyHOwmGscuEbylTmzjJ1Z/oxQDCjXfEODMfUhPQ5zP"
+            , "q7E4dv+tS0nRx1/mLUdVEoaz1zvGWTZt5S3aQmdOTriFcwEM3mkt6hHpXQcF0+ogalDaooyWppkmQMgAmKQoq"
+            , "oHMUTnBIQZhgKTUbVsBr/Mc7Gbc0YoPjhbWOyabNolVbV64kEq5cInqMwhcQzNLTVSjt4F36TBDyYNdEti+Ve"
+            , "SZyNor8jUIyBeR2TGZPu+SYlLR9LRpPnkFiycTPVUnUmnBaZZuO2tN0OWLI2hSuyGg/JPF/M5XUVlTSt+XHUm"
+            , "g7UvKExYdl6KJWmiOxIm+55C6Rfkfs2GXguq41LVmMBNCOIU4EKhGzZtolIDod5usQ=="
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        , { "write": {
+          "path": "build-initializer.bash"
+        , "output": "out"
+        , "template": "{content}"
+        , "values": {
+            "content": {
+            "checksum": "sha256:97fc5da1f7969e48591f44d7084739de000d424e056fc8769892b772b287e6d3"
+            , "value": [
+              "KLUv/WQMAb0KAIaWQyAQlXM7hS3sNJQwjVW+sx4OHQSL7QIQBvhh2ogAAKruBjkAOAA5AIZKN4O7ZfyZlDtga"
+            , "rj1G9u49V27zusGRu10I3OdGflhqxDybCmM2GavAroxQuy79bdm0Bej3awcEAO6Io6QmyVrssjdpdkOt+yoBr"
+            , "s4bqZD82e/buSMe11ObojNuPSNukwhvTg+k/C1seVc81zXFHZ9nWdpM8aRC+0ZF1xryZS75P5JpGcyr66F3gO"
+            , "BFxC3rFe/XN4ab/WfFpWFXVFZ3XHdzScqqz7+0+iEU2miKurzfeWUVsbvzXqoW0PuvY3X1Rm2A+WszxAtD3OK"
+            , "2up7RELR3hWTd+pBUf9UuqRdL1UEHBdITLaUAxwoEBxmUB8gzpvSHDasS3QXfT69fDUVM55/Ta7YD3cxGti4z"
+            , "Oq89GIxEWp6UU+KwHClZJ7ZASmZviLFRPZqtA4NREi/hjNX0NMt"
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "rgdskue4seruek4fxopdeftkm4uf7jxa7nxjyqkhkj5yak2ebc4a-gcc-14-base_14.2.0-19_arm64.deb":
+      { "id": "rgdskue4seruek4fxopdeftkm4uf7jxa7nxjyqkhkj5yak2ebc4a-gcc-14-base_14.2.0-19_arm64.deb"
+      , "name": "gcc-14-base_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/gcc-14-base_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:34ee90679b018c0e64234747a4c4c0ae6b7f63541115037465a8627c2dfbc594"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "q66xooc3uyetlxp6565oyihya5babf4sn3opal27qo6em5wjkuca-gcc-14-aarch64-linux-gnu_14.2.0-19_arm64.deb":
+      { "id": "q66xooc3uyetlxp6565oyihya5babf4sn3opal27qo6em5wjkuca-gcc-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+      , "name": "gcc-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/gcc-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:5ff736a332ba5d60ad463355ed25c8c39da1281acf9155cc2f8a55fc1d478be8"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "5td6qvq3hkwnfc5vqh6lcuv5xlk5yh26d2esafb7byxkpwl6klua-gawk-5.3.1-r0.apk":
+      { "id": "5td6qvq3hkwnfc5vqh6lcuv5xlk5yh26d2esafb7byxkpwl6klua-gawk-5.3.1-r0.apk"
+      , "name": "gawk-5.3.1-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/gawk-5.3.1-r0.apk"
+        , "checksum": "sha256:54fc0990dc961bc8770aaf0d6cdf3390bbe690e9b993000d0f5770b104b5ebf2"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "mgvpjsbz7sujl5qdndfmqhtclpxfhlytkeyidejyjfez5jloit7a-g__-14-aarch64-linux-gnu_14.2.0-19_arm64.deb":
+      { "id": "mgvpjsbz7sujl5qdndfmqhtclpxfhlytkeyidejyjfez5jloit7a-g__-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+      , "name": "g__-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/g++-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:411dac8f1c1d0293e58deddeb170c641ad82c56d51a95f056ee12ba02c24288b"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "m5lnpllbzm555r5zuagxbaoqomumjvcwyoq7xdkffysmdvteelwa-findutils-4.10.0-r0.apk":
+      { "id": "m5lnpllbzm555r5zuagxbaoqomumjvcwyoq7xdkffysmdvteelwa-findutils-4.10.0-r0.apk"
+      , "name": "findutils-4.10.0-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/findutils-4.10.0-r0.apk"
+        , "checksum": "sha256:d7fbfe8cbc1daf2814fa00f4e2f25e51a5c4347ad5d2af3cce6e71e1261bc085"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "nwjntcya5bc7tfxrl5i22jo3v2rnlixwjc6ri3r4kwupxtwlaqsa-cpp-14-aarch64-linux-gnu_14.2.0-19_arm64.deb":
+      { "id": "nwjntcya5bc7tfxrl5i22jo3v2rnlixwjc6ri3r4kwupxtwlaqsa-cpp-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+      , "name": "cpp-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250317T031857Z/pool/main/g/gcc-14/cpp-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+        , "checksum": "sha256:8e588ac3efe06f7784b08feac584c70e6965b74c045bae7e4e80bb42938f7dbe"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "5wsmysbedc7wbcb22csq254i5hrsdbwpdwuzyi5seacce7a4iaoa-coreutils-sha512sum-9.5-r2.apk":
+      { "id": "5wsmysbedc7wbcb22csq254i5hrsdbwpdwuzyi5seacce7a4iaoa-coreutils-sha512sum-9.5-r2.apk"
+      , "name": "coreutils-sha512sum-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/coreutils-sha512sum-9.5-r2.apk"
+        , "checksum": "sha256:11a27f6b6759b256c6d911097994298d4dfb01d04b22ff99ace453f0116f15b7"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "k2sq3ksyc4xg4n3byfvtc2xp2by5lw3uus2pjw4ro7y4ad54uo4q-coreutils-fmt-9.5-r2.apk":
+      { "id": "k2sq3ksyc4xg4n3byfvtc2xp2by5lw3uus2pjw4ro7y4ad54uo4q-coreutils-fmt-9.5-r2.apk"
+      , "name": "coreutils-fmt-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/coreutils-fmt-9.5-r2.apk"
+        , "checksum": "sha256:81179930d964ec4536df55266b6c794cafbd3890987c6118fc7b37124b6976d3"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "cnsuk57bulhj544m3skp3wwq4lsh5qegyneycg7bgfo2zzu5z7ua-coreutils-env-9.5-r2.apk":
+      { "id": "cnsuk57bulhj544m3skp3wwq4lsh5qegyneycg7bgfo2zzu5z7ua-coreutils-env-9.5-r2.apk"
+      , "name": "coreutils-env-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/coreutils-env-9.5-r2.apk"
+        , "checksum": "sha256:b0241a24ad77cc18aff9e8f50e0493606c13fe4d0563ccab1fefc9babd1e12de"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "esh7pawc46nsh5b2uuykm4qsjsoowbes5uu4nt2kcg6hocags6vq-coreutils-9.5-r2.apk":
+      { "id": "esh7pawc46nsh5b2uuykm4qsjsoowbes5uu4nt2kcg6hocags6vq-coreutils-9.5-r2.apk"
+      , "name": "coreutils-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/coreutils-9.5-r2.apk"
+        , "checksum": "sha256:3be3fc6afcdd0770f7d2a94d59b80c51052c6aec0cd5637b749c71839a5106ea"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "4gbejr52ozzofmznelc52fgic4nsoasxjr6i4phtf6utztaoz6la-binutils-common_2.44-3_arm64.deb":
+      { "id": "4gbejr52ozzofmznelc52fgic4nsoasxjr6i4phtf6utztaoz6la-binutils-common_2.44-3_arm64.deb"
+      , "name": "binutils-common_2.44-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/binutils-common_2.44-3_arm64.deb"
+        , "checksum": "sha256:f2d6b7d0b5521c4c90fc105e32819cd5268c1aa69104173b3fb856595f898249"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ecxkum7thkjwggmltz3jlz67amewczlvf6ybucueqawsamou6t4a-binutils-aarch64-linux-gnu_2.44-3_arm64.deb":
+      { "id": "ecxkum7thkjwggmltz3jlz67amewczlvf6ybucueqawsamou6t4a-binutils-aarch64-linux-gnu_2.44-3_arm64.deb"
+      , "name": "binutils-aarch64-linux-gnu_2.44-3_arm64.deb"
+      , "src": {
+          "url": "https://snapshot.debian.org/archive/debian/20250304T033834Z/pool/main/b/binutils/binutils-aarch64-linux-gnu_2.44-3_arm64.deb"
+        , "checksum": "sha256:79cbf1459118bce3535133ffbf1fd2adbd57af65271f95c829af5cfa7f474168"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "sgdyuezwsbzpgusurjxb7bvquikinj455qz7q5c2emyrynor4f3q-binutils-2.43.1-r3.apk":
+      { "id": "sgdyuezwsbzpgusurjxb7bvquikinj455qz7q5c2emyrynor4f3q-binutils-2.43.1-r3.apk"
+      , "name": "binutils-2.43.1-r3.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/binutils-2.43.1-r3.apk"
+        , "checksum": "sha256:38be9d348884643c4e8dcd96e4f84180989fc8fc871c0dc4916049a5b5f5ea23"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64":
+      { "id": "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64"
+      , "name": "bash-linux-aarch64"
+      , "src": {
+          "url": "https://github.com/robxu9/bash-static/releases/download/5.2.015-1.2.3-2/bash-linux-aarch64"
+        , "checksum": "sha256:8877ad33344af461ed801066322fd9a7808cd73e4e81087da228e32e8fad54ca"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash":
+      { "id": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+      , "name": "bash"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "version"
+          , "value": "5.2.015"
+          }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$bin\"\n"
+              , "cp \"$src\" \"$bin/bash\"\n"
+              , "chmod +x \"$bin/bash\"\n"
+              , "ln -s bash \"$bin/sh\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\"\n"
+              , "\"$bin/bash\" -euo pipefail -c 'declare -A probe=([key]=value); [[ ${probe[key]} = value ]]'"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools":
+      { "id": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+      , "name": "musl-install-tools"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "install" }
+        , { "name": "link_commands" }
+        ]
+      , "builder": [
+          { "write": {
+          "output": "install"
+        , "mode": "0755"
+        , "template": "#!{interpreter}\n{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:3a529b9f1e5d3696204d1037fb1d0765f2212546d74217bc72aa043ee2f4d604"
+            , "value": [
+              "KLUv/WRCAI0FACLLIRlwzwM+c1gFYwpouTCdfhetg5qOkRNAVwQLnTULg7nmdn0N/FQpiq1dc7tmG9uUTWjEN"
+            , "UcP7R24TR49Jw0jTPnjBlwzw3I2oV3ze6/eC5QKutCBr4/r79de/2lyG64VWus7knoUH1ru4h268LkJ14rTKR"
+            , "2P16oV+4U0+tManVC6nZar5Y/fqw4AVpGWY9NXc+AdhIJviKEZZoJclmBcTDNEZb7UgaNQ4ADwhIgJBShoxoc"
+            , "="
+            ]
+          , "format": "compressed-text"
+            },
+            "interpreter": {
+            "input": "bash"
+            , "path": "bash"
+            , "output": "bin"
+            }
+          }
+        }
+      }
+        , { "write": {
+          "output": "link_commands"
+        , "mode": "0755"
+        , "template": "#!{interpreter}\n{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:1b9ea05f5b410eeee4ff8f7367961e9582585bfeb19dbbc2f11cea86305112cc"
+            , "value": [
+              "KLUv/STFBQQAssgaF3CtDiyBW0RFpBoMVX3EXZRd3hLorw8jyg8u3URssGlZqgVIxDDspfDXfoXrxyZp//oRM"
+            , "t20h4THXo9T45O1I5Wdesp6yjnIfI20SOylvF6+RVqEWzNlchPVPEfVGF6qrRVjqKHDiIVPlgEGAE9wPMUeAG"
+            , "N4oy4HjmYwU2dY5yPB"
+            ]
+          , "format": "compressed-text"
+            },
+            "interpreter": {
+            "input": "bash"
+            , "path": "bash"
+            , "output": "bin"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "3l25kr6t3knqyp5bzisxkzfa4whmguvrimgrilr7sjybt4vy6deq-zstd":
+      { "id": "3l25kr6t3knqyp5bzisxkzfa4whmguvrimgrilr7sjybt4vy6deq-zstd"
+      , "name": "zstd"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "pbgxtcqlonizzeuf2xcbpssx4uw7x4fa6vfgistsrqzbkipocn6a-zstd-libs-1.6.0-r1.apk"
+          , "alias": "zstd_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "2pa3cnesxykkdjhhjrfpigzsgv7pcvnedovsswp3ebwaxnofi7bq-zstd-1.6.0-r1.apk"
+          , "alias": "zstd_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p zstd-extract zstdlibs-extract\n"
+              , "tar -xzf \"$zstd_apk\" -C zstd-extract\n"
+              , "tar -xzf \"$zstd_libs_apk\" -C zstdlibs-extract\n"
+              , "\n"
+              , "mkdir -p \"$lib\"\n"
+              , "find zstdlibs-extract -name \"libzstd.so*\" -exec cp -a {} \"$lib/\" \\;\n"
+              , "\n"
+              , "\"${musl_tools[install]}\" zstd-extract/usr/bin/zstd \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" zstd zstdcat unzstd zstdmt\n"
+              , "\n"
+              , "# Verify\n"
+              , "assert_needed() {\n"
+              , "  elf=$1\n"
+              , "  shift\n"
+              , "  actual=$(\"$patchelf\" --print-needed \"$elf\" | LC_ALL=C sort)\n"
+              , "  expected=$(printf '%s\\n' \"$@\" | LC_ALL=C sort)\n"
+              , "  test \"$actual\" = \"$expected\"\n"
+              , "}\n"
+              , "\n"
+              , "musl_soname=$(\"$patchelf\" --print-soname \"$ld_musl\")\n"
+              , "case \"$musl_soname\" in\n"
+              , "  libc.musl-*.so.1) ;;\n"
+              , "  *) false ;;\n"
+              , "esac\n"
+              , "\n"
+              , "test \"$(\"$patchelf\" --print-interpreter \"$out\")\" = \"$ld_musl\"\n"
+              , "test \"$(\"$patchelf\" --print-rpath \"$out\")\" = \"$lib\"\n"
+              , "assert_needed \"$out\" libzstd.so.1 \"$musl_soname\"\n"
+              , "\n"
+              , "test -L \"$lib/libzstd.so.1\"\n"
+              , "libzstd_target=$(readlink \"$lib/libzstd.so.1\")\n"
+              , "case \"$libzstd_target\" in\n"
+              , "  \"\"|/*|*/*) false ;;\n"
+              , "esac\n"
+              , "libzstd_real=\"$lib/$libzstd_target\"\n"
+              , "test -f \"$libzstd_real\"\n"
+              , "test ! -L \"$libzstd_real\"\n"
+              , "test \"$(\"$patchelf\" --print-soname \"$libzstd_real\")\" = libzstd.so.1\n"
+              , "assert_needed \"$libzstd_real\" \"$musl_soname\"\n"
+              , "\n"
+              , "printf '%s' 'rubble zstd probe' | \"$out\" --compress --stdout > \"$TMP/probe.zst\"\n"
+              , "actual=\"$(\"$bin/unzstd\" --stdout \"$TMP/probe.zst\")\"\n"
+              , "test \"$actual\" = 'rubble zstd probe'\n"
+              , "rm -f \"$TMP/probe.zst\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "fdfmhtyr73ijlfpulvv43yztvkq7amophxavdxmmctny56zxpwxq-xz":
+      { "id": "fdfmhtyr73ijlfpulvv43yztvkq7amophxavdxmmctny56zxpwxq-xz"
+      , "name": "xz"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "26usdrtsxslcuk33dt6uqeasrdrbu32fnsrtmbpilsslh5da6jgq-xz-libs-5.8.4-r0.apk"
+          , "alias": "xz_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "g5r5a7z3ismvnzq5uwsre6sfoiprc6smte4xd4jcchttjjvqidtq-xz-5.8.4-r0.apk"
+          , "alias": "xz_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p xz-extract xzlibs-extract\n"
+              , "tar -xzf \"$xz_apk\" -C xz-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$xz_libs_apk\" -C xzlibs-extract 2>/dev/null || true\n"
+              , "\n"
+              , "# Copy liblzma shared libraries\n"
+              , "mkdir -p \"$lib\"\n"
+              , "find xzlibs-extract -name \"liblzma.so*\" -exec cp -a {} \"$lib/\" \\;\n"
+              , "\n"
+              , "# out is the xz binary itself\n"
+              , "\"${musl_tools[install]}\" xz-extract/usr/bin/xz \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" xz unxz xzcat lzma lzcat\n"
+              , "\"${musl_tools[install]}\" xz-extract/usr/bin/lzmadec \"$bin/lzmadec\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\n"
+              , "printf '%s' 'rubble xz probe' | \"$out\" -c > \"$TMP/probe.xz\"\n"
+              , "actual=\"$(\"$bin/unxz\" -c \"$TMP/probe.xz\")\"\n"
+              , "test \"$actual\" = 'rubble xz probe'\n"
+              , "rm -f \"$TMP/probe.xz\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "oyien4rcijgiojjqscdktp6lvaidb5i7s53krl7dbpsvn7lpsmlq-unzip":
+      { "id": "oyien4rcijgiojjqscdktp6lvaidb5i7s53krl7dbpsvn7lpsmlq-unzip"
+      , "name": "unzip"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "4uecjax2lpo5idputrmq6yayy6admss7pdzmgzf6pwomzimzj3qa-unzip-6.0-r15.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" usr/bin/unzip \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" unzip\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "i4ce2yfsfbdvjsuulcs4q436m74juyoupiatcajwxhnomgov6x4a-gzip":
+      { "id": "i4ce2yfsfbdvjsuulcs4q436m74juyoupiatcajwxhnomgov6x4a-gzip"
+      , "name": "gzip"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "wsjd6bhyeay7o42k276g7ep5plfqmlqubqztlvbu5aw7rjjeuq2a-gzip-1.13-r1.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" bin/gzip \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" gzip\n"
+              , "for command in gunzip zcat; do\n"
+              , "  mode=--decompress\n"
+              , "  if [ \"$command\" = zcat ]; then mode='--decompress --stdout'; fi\n"
+              , "  printf '#!%s\\nexec \"%s\" %s \"$@\"\\n' \"${bash[bin]}/bash\" \"$out\" \"$mode\" > \"$bin/$command\"\n"
+              , "  chmod +x \"$bin/$command\"\n"
+              , "done\n"
+              , "\n"
+              , "printf '%s' 'rubble gzip probe' | \"$out\" -c > \"$TMP/probe.gz\"\n"
+              , "actual=\"$(\"$bin/gunzip\" -c \"$TMP/probe.gz\")\"\n"
+              , "test \"$actual\" = 'rubble gzip probe'\n"
+              , "actual=\"$(\"$bin/zcat\" \"$TMP/probe.gz\")\"\n"
+              , "test \"$actual\" = 'rubble gzip probe'\n"
+              , "rm -f \"$TMP/probe.gz\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "nc524l4omesclvzi2qgqepfcx5egmhzzqmd7voxabojmwur2x2kq-gnu-sed":
+      { "id": "nc524l4omesclvzi2qgqepfcx5egmhzzqmd7voxabojmwur2x2kq-gnu-sed"
+      , "name": "gnu-sed"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "isxo3o4skm7vtiqyhakx4x4uxrw7hnycm3ldwp43grskdhxl3qxq-sed-4.9-r2.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" bin/sed \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" sed\n"
+              , "\n"
+              , "printf 'rubble42\\n' > \"$TMP/sed-probe\"\n"
+              , "\"$out\" -E -i 's/[0-9]+/-gnu/' \"$TMP/sed-probe\"\n"
+              , "test \"$(cat \"$TMP/sed-probe\")\" = rubble-gnu\n"
+              , "rm -f \"$TMP/sed-probe\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "otjrznjkbe25casyfp4qmylmfjbgdmj6kbqx6y4rzvjetydcysaq-gawk":
+      { "id": "otjrznjkbe25casyfp4qmylmfjbgdmj6kbqx6y4rzvjetydcysaq-gawk"
+      , "name": "gawk"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "5td6qvq3hkwnfc5vqh6lcuv5xlk5yh26d2esafb7byxkpwl6klua-gawk-5.3.1-r0.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" usr/bin/gawk \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" gawk awk\n"
+              , "\n"
+              , "actual=\"$(printf 'rubble42\\n' | \"$out\" '{ print gensub(/[0-9]+/, \"-gnu\", \"g\") }')\"\n"
+              , "test \"$actual\" = rubble-gnu\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lrs6kkmpkg3r4k3q2a2nqadc7g3pzdldfufejbdfl2lx3sxjr54q-findutils":
+      { "id": "lrs6kkmpkg3r4k3q2a2nqadc7g3pzdldfufejbdfl2lx3sxjr54q-findutils"
+      , "name": "findutils"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "m5lnpllbzm555r5zuagxbaoqomumjvcwyoq7xdkffysmdvteelwa-findutils-4.10.0-r0.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\n"
+              , "mkdir -p \"$bin\"\n"
+              , "\n"
+              , "# Copy and patch find and xargs binaries\n"
+              , "for cmd in find xargs; do\n"
+              , "  if [ -f \"usr/bin/$cmd\" ]; then\n"
+              , "    \"${musl_tools[install]}\" \"usr/bin/$cmd\" \"$bin/$cmd\" \"$patchelf\" \"$ld_musl\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "mkdir -p \"$TMP/find-probe\"\n"
+              , "touch \"$TMP/find-probe/name with spaces\"\n"
+              , "\"$bin/find\" -- \"$TMP/find-probe\" -type f -print0 > \"$TMP/found\"\n"
+              , "actual=\"$(\"$bin/xargs\" -0 -r printf '%s\\n' < \"$TMP/found\")\"\n"
+              , "test \"$actual\" = \"$TMP/find-probe/name with spaces\"\n"
+              , "rm -rf \"$TMP/find-probe\" \"$TMP/found\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries":
+      { "id": "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries"
+      , "name": "collect-shared-libraries"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "script" }
+        ]
+      , "builder": [
+          { "write": {
+          "output": "script"
+        , "mode": "0755"
+        , "template": "#!{interpreter}\n{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:0adaca2583058dfb62964e151a24c125100dab21ae528be3b1422dddac05a662"
+            , "value": [
+              "KLUv/WTsAN0HACbRMh1AUzUG0wFt1jYejWPVxG5VVJjuilKV2yZnDFd1OSsALAApAKvFN1kRSp2FKutBqSOZz"
+            , "7bVoNSJ8k0W34y2vRCDkG0pwcfcPu9ZVnY9Nwr6s4Zem1DSc0lg+MIo6xRXMk84hmtZuDbKnVXpjN1LiKd7ki"
+            , "gJAk4UgdiDBUrfBzPXgIGMCAPAS2FxrRvHgpFRui6Uul9IxsjbWT/JdgLujm9IuqQqaaNs6blPG8H9tBVortE"
+            , "MYSUWLNsKisOJxlrYZGbrBzJkL7v+PzXWECAQZrx8IAXSRwcZtLD8g6hhDjb2ahfEOlVYaJ21MK+8dw3gjmW0"
+            , "ef1rwYMCO35hDw=="
+            ]
+          , "format": "compressed-text"
+            },
+            "interpreter": {
+            "input": "bash"
+            , "path": "bash"
+            , "output": "bin"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "5dr6fgfty3pyi3tad3tsv3sbn2icaih55vo3vvct4ebdf57jy7fa-perl":
+      { "id": "5dr6fgfty3pyi3tad3tsv3sbn2icaih55vo3vvct4ebdf57jy7fa-perl"
+      , "name": "perl"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "2gmbwm7hmynv7bo7toieqvwfon7d47sb5peqrimgmeapxwoeazla-zlib-1.4-r0.apk"
+          , "alias": "zlib_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$script\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "5zqzbtecxd2bwjpypfrcgfmzvuqihlmabhg5jtqztyhjc656maja-perl-5.40.4-r0.apk"
+          , "alias": "perl_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        , { "name": "share" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$out\"/{bin,lib,share}\n"
+              , "\n"
+              , "# Extract all APK packages into current directory\n"
+              , "for apk in \"$perl_apk\" \"$zlib_apk\"; do\n"
+              , "  tar -xzf \"$apk\" 2>/dev/null || true\n"
+              , "done\n"
+              , "\n"
+              , "# Copy package-level shared libraries. Perl extension modules are copied\n"
+              , "# below with their directory layout preserved.\n"
+              , "for lib_dir in ./lib ./usr/lib; do\n"
+              , "  [ -d \"$lib_dir\" ] || continue\n"
+              , "  \"$collect_libraries\" \"$out/lib\" one-level strict \"$lib_dir\"\n"
+              , "done\n"
+              , "\n"
+              , "# Copy perl binary\n"
+              , "cp usr/bin/perl \"$out/bin/perl.bin\"\n"
+              , "chmod +x \"$out/bin/perl.bin\"\n"
+              , "\n"
+              , "# Copy perl libs and modules\n"
+              , "cp -a usr/lib/perl* \"$out/lib/\" 2>/dev/null || true\n"
+              , "cp -a usr/share/perl* \"$out/share/\" 2>/dev/null || true\n"
+              , "if [ -f \"$out/lib/perl5/core_perl/CORE/libperl.so\" ]; then\n"
+              , "  cp -a \"$out/lib/perl5/core_perl/CORE/libperl.so\" \"$out/lib/libperl.so\"\n"
+              , "fi\n"
+              , "\n"
+              , "# Patch perl binary to use ld-musl interpreter\n"
+              , "\"$patchelf\" --set-interpreter \"$ld_musl\" --set-rpath \"$out/lib\" \"$out/bin/perl.bin\"\n"
+              , "\n"
+              , "# Patch shared objects\n"
+              , "find \"$out/lib\" -name \"*.so*\" -type f | while read -r so; do\n"
+              , "  chmod u+w \"$so\"\n"
+              , "  \"$patchelf\" --set-rpath \"$out/lib\" \"$so\"\n"
+              , "done\n"
+              , "\n"
+              , "perl5lib=\"$out/share/perl5/core_perl:$out/lib/perl5/core_perl\"\n"
+              , "{\n"
+              , "  printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\"\n"
+              , "  printf 'export PERL5LIB=%q\"${PERL5LIB:+:$PERL5LIB}\"\\n' \"$perl5lib\"\n"
+              , "} > \"$env\"\n"
+              , "\n"
+              , "# Create wrapper that sets up PERL5LIB\n"
+              , "# OpenSSL Configure sets PERL to perl.real path, so both names must work\n"
+              , "create_perl_wrapper() {\n"
+              , "  local wrapper_path=\"$1\"\n"
+              , "  {\n"
+              , "    printf '%s\\n' \"#!${bash[bin]}/bash\"\n"
+              , "    printf '# Perl wrapper - sets up PERL5LIB\\n'\n"
+              , "    printf 'export PERL5LIB=%q\"${PERL5LIB:+:$PERL5LIB}\"\\n' \"$perl5lib\"\n"
+              , "    printf 'exec %q \"$@\"\\n' \"$out/bin/perl.bin\"\n"
+              , "  } > \"$wrapper_path\"\n"
+              , "  chmod +x \"$wrapper_path\"\n"
+              , "}\n"
+              , "\n"
+              , "create_perl_wrapper \"$out/bin/perl\"\n"
+              , "create_perl_wrapper \"$out/bin/perl.real\"\n"
+              , "\n"
+              , "for command in perl perl.real; do\n"
+              , "  \"$out/bin/$command\" -MFile::Spec -e 'exit(File::Spec->catfile(\"rubble\", \"probe\") eq \"rubble/probe\" ? 0 : 1)'\n"
+              , "done"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "publish_output_directory \"$out/bin\" \"$bin\"\n"
+              , "publish_output_directory \"$out/lib\" \"$lib\"\n"
+              , "publish_output_directory \"$out/share\" \"$share\"\n"
+              , "\n"
+              , "(\n"
+              , "  PATH=\"\"\n"
+              , "  unset PERL5LIB\n"
+              , "  source \"$env\"\n"
+              , "  test \"$(command -v perl)\" = \"$bin/perl\"\n"
+              , "  perl -MFile::Spec -e 'exit(File::Spec->catfile(\"rubble\", \"probe\") eq \"rubble/probe\" ? 0 : 1)'\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "nw7cnwrfrdoxbhraauuusxdupwrvlspj3wmb4qzys7oogydfi3wq-grep":
+      { "id": "nw7cnwrfrdoxbhraauuusxdupwrvlspj3wmb4qzys7oogydfi3wq-grep"
+      , "name": "grep"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "x7pwlzkrrh3cqzsqlvdtwpqpny7mthxe75cr26axhvbzmfui6tra-pcre2-10.43-r1.apk"
+          , "alias": "pcre2_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "ja2gawpefozngsdbmzs5n2a66ujesjats2qcq7homnixclj6iqrq-grep-3.11-r0.apk"
+          , "alias": "grep_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        , { "brick": "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p grep-extract pcre2-extract\n"
+              , "tar -xzf \"$grep_apk\" -C grep-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$pcre2_apk\" -C pcre2-extract 2>/dev/null || true\n"
+              , "\n"
+              , "\"$collect_libraries\" \"$lib\" recursive ignore pcre2-extract\n"
+              , "\"${musl_tools[install]}\" grep-extract/bin/grep \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" grep\n"
+              , "for command in egrep fgrep; do\n"
+              , "  sed -e \"1s|^#!/bin/sh$|#!${bash[bin]}/bash|\" \\\n"
+              , "      -e \"s|^exec grep |exec \\\"$out\\\" |\" \\\n"
+              , "      \"grep-extract/bin/$command\" > \"$bin/$command\"\n"
+              , "  chmod +x \"$bin/$command\"\n"
+              , "done\n"
+              , "\n"
+              , "printf 'rubble42\\n' > \"$TMP/grep-text\"\n"
+              , "\"$out\" -Pq '^rubble\\d+$' \"$TMP/grep-text\"\n"
+              , "\"$bin/grep\" -Iq . \"$TMP/grep-text\"\n"
+              , "printf 'rubble\\0binary\\n' > \"$TMP/grep-binary\"\n"
+              , "status=0\n"
+              , "\"$out\" -Iq . \"$TMP/grep-binary\" || status=$?\n"
+              , "test \"$status\" -eq 1\n"
+              , "rm -f \"$TMP/grep-text\" \"$TMP/grep-binary\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "wekjw6joh2vyzilxpjq7nlsjcwtd73wt57irawpafnuvmy4jooaq-binutils":
+      { "id": "wekjw6joh2vyzilxpjq7nlsjcwtd73wt57irawpafnuvmy4jooaq-binutils"
+      , "name": "binutils"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "pbgxtcqlonizzeuf2xcbpssx4uw7x4fa6vfgistsrqzbkipocn6a-zstd-libs-1.6.0-r1.apk"
+          , "alias": "zstd_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "2gmbwm7hmynv7bo7toieqvwfon7d47sb5peqrimgmeapxwoeazla-zlib-1.4-r0.apk"
+          , "alias": "zlib_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$script\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "ktbdwi3xid4ywlz6il2qlgx67aclu2t5gljy527g7vdnv6h7gaha-jansson-2.14-r4.apk"
+          , "alias": "jansson_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "sgdyuezwsbzpgusurjxb7bvquikinj455qz7q5c2emyrynor4f3q-binutils-2.43.1-r3.apk"
+          , "alias": "binutils_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$out/bin\" \"$out/lib\" extract\n"
+              , "\n"
+              , "for apk in \"$binutils_apk\" \"$zlib_apk\" \"$jansson_apk\" \"$zstd_libs_apk\"; do\n"
+              , "  tar -xzf \"$apk\" -C extract 2>/dev/null || true\n"
+              , "done\n"
+              , "\n"
+              , "\"$collect_libraries\" \"$out/lib\" recursive ignore extract\n"
+              , "\n"
+              , "for f in extract/usr/bin/*; do\n"
+              , "  [ -e \"$f\" ] || [ -L \"$f\" ] || continue\n"
+              , "  if [ -f \"$f\" ] && [ ! -L \"$f\" ]; then\n"
+              , "    cp \"$f\" \"$out/bin/\"\n"
+              , "  elif [ -L \"$f\" ]; then\n"
+              , "    cp -a \"$f\" \"$out/bin/\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Patch every ELF binary in bin/ to use the declared musl interpreter and lib/.\n"
+              , "for f in \"$out/bin/\"*; do\n"
+              , "  if [ -f \"$f\" ] && [ ! -L \"$f\" ]; then\n"
+              , "    if \"$patchelf\" --print-interpreter \"$f\" >/dev/null 2>&1; then\n"
+              , "      \"$patchelf\" --set-interpreter \"$ld_musl\" --set-rpath \"$out/lib\" \"$f\"\n"
+              , "    fi\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Patch shared libraries so intra-lib dependencies stay inside $out/lib.\n"
+              , "find \"$out/lib\" -name \"*.so*\" -type f | while read -r so; do\n"
+              , "  if \"$out/bin/readelf\" -h \"$so\" >/dev/null 2>&1; then\n"
+              , "    chmod u+w \"$so\" 2>/dev/null || true\n"
+              , "    \"$patchelf\" --set-rpath \"$out/lib\" \"$so\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "publish_output_directory \"$out/bin\" \"$bin\"\n"
+              , "publish_output_directory \"$out/lib\" \"$lib\"\n"
+              , "\n"
+              , "for tool in readelf strip ar; do\n"
+              , "  test -x \"$bin/$tool\"\n"
+              , "done\n"
+              , "test \"$(\"$patchelf\" --print-interpreter \"$out/bin/readelf\")\" = \"$ld_musl\"\n"
+              , "test \"$(\"$patchelf\" --print-rpath \"$out/bin/readelf\")\" = \"$out/lib\"\n"
+              , "\"$bin/readelf\" --version | grep -q 'GNU readelf'\n"
+              , "\"$bin/readelf\" -h \"$out/bin/readelf\" >/dev/null\n"
+              , "\"$bin/ar\" --version >/dev/null\n"
+              , "\"$bin/strip\" --version >/dev/null"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq-elf-tools":
+      { "id": "zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq-elf-tools"
+      , "name": "elf-tools"
+      , "rubble_home": "/var/lib/rubble"
+      , "opaque": true
+      , "inputs": [
+          { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "true"
+          }
+        , { "brick": "wekjw6joh2vyzilxpjq7nlsjcwtd73wt57irawpafnuvmy4jooaq-binutils"
+          , "alias": "binutils"
+          , "transitive": "true"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "{\n"
+              , "  printf '# Linux ELF tools setup script\\n'\n"
+              , "  printf 'source %q\\n' \"${binutils[env]}\"\n"
+              , "  printf 'source %q\\n' \"${patchelf[env]}\"\n"
+              , "  printf 'hash -r 2>/dev/null || true\\n'\n"
+              , "} > \"$env\"\n"
+              , "\n"
+              , "(\n"
+              , "  PATH=\"\"\n"
+              , "  source \"$env\"\n"
+              , "  for cmd in patchelf readelf strip ar; do\n"
+              , "    command -v \"$cmd\" >/dev/null\n"
+              , "  done\n"
+              , "  patchelf --version >/dev/null\n"
+              , "  readelf --version >/dev/null\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "7gwdsqgvkrl5q7ztjhu2z65wbjt2eywqrtwg7xc7jewdoolhnmea-acl-libs-2.3.2-r1.apk":
+      { "id": "7gwdsqgvkrl5q7ztjhu2z65wbjt2eywqrtwg7xc7jewdoolhnmea-acl-libs-2.3.2-r1.apk"
+      , "name": "acl-libs-2.3.2-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/acl-libs-2.3.2-r1.apk"
+        , "checksum": "sha256:b0d03f1eed5d5c083a5a11b780a4f89ccdfc5619ebbd822c8c1f09df179b7802"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "xgs7y4vkf5h7kxxvoaauk5y6wxu2sqq2jads2dd2ywn5ea3r2gga-gnu-tar":
+      { "id": "xgs7y4vkf5h7kxxvoaauk5y6wxu2sqq2jads2dd2ywn5ea3r2gga-gnu-tar"
+      , "name": "gnu-tar"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "ptg4o4phfr2eutq2xrcoqi6zx2d2rk4nqoxdm73hvskgosibuh4a-tar-1.35-r2.apk"
+          , "alias": "tar_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "zwdawolcw4fqjnlmmwfrxjwrxcplq7t3jb73x5seskofbtj353na-libattr-2.5.2-r2.apk"
+          , "alias": "libattr_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        , { "brick": "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        , { "brick": "7gwdsqgvkrl5q7ztjhu2z65wbjt2eywqrtwg7xc7jewdoolhnmea-acl-libs-2.3.2-r1.apk"
+          , "alias": "acl_libs_apk"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p tar-extract acl-extract attr-extract\n"
+              , "tar -xzf \"$tar_apk\" -C tar-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$acl_libs_apk\" -C acl-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$libattr_apk\" -C attr-extract 2>/dev/null || true\n"
+              , "\n"
+              , "mkdir -p \"$lib\"\n"
+              , "\n"
+              , "# Copy shared libraries (libacl, libattr)\n"
+              , "\"$collect_libraries\" \"$lib\" recursive ignore acl-extract attr-extract\n"
+              , "\n"
+              , "# out is the tar binary itself\n"
+              , "\"${musl_tools[install]}\" tar-extract/bin/tar \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" tar gtar\n"
+              , "\n"
+              , "mkdir -p \"$TMP/tar-source\" \"$TMP/tar-dest\"\n"
+              , "printf '%s' 'rubble tar probe' > \"$TMP/tar-source/-file with spaces\"\n"
+              , "printf '%s\\0' '-file with spaces' > \"$TMP/tar-members\"\n"
+              , "\"$out\" -c -f \"$TMP/probe.tar\" -C \"$TMP/tar-source\" --null --verbatim-files-from --files-from=\"$TMP/tar-members\"\n"
+              , "\"$bin/gtar\" -x -f \"$TMP/probe.tar\" -C \"$TMP/tar-dest\" --null --verbatim-files-from --files-from=\"$TMP/tar-members\"\n"
+              , "cmp \"$TMP/tar-source/-file with spaces\" \"$TMP/tar-dest/-file with spaces\"\n"
+              , "rm -rf \"$TMP/tar-source\" \"$TMP/tar-dest\" \"$TMP/tar-members\" \"$TMP/probe.tar\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "cx5xtretsfmabispnehsapnefcjoglsrp5n65dsetfqr6bqfz7ua-coreutils":
+      { "id": "cx5xtretsfmabispnehsapnefcjoglsrp5n65dsetfqr6bqfz7ua-coreutils"
+      , "name": "coreutils"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "dxbm5xbf7vkb35noka43so2duja6uw3kitmmhxbybcer6op5bcla-utmps-libs-0.1.2.3-r2.apk"
+          , "alias": "utmps_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "ttxoxb3lfk7t3rzpgq4m42lsl7lmgzt2e5w5pdt6rxna3q6pulra-skalibs-libs-2.14.3.0-r0.apk"
+          , "alias": "skalibs_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$script\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "dvrllqig4vloxhgyjrmpzimbvdcatflu5xsgnfnhez77trxhzbaa-libcrypto3-3.3.7-r2.apk"
+          , "alias": "libcrypto_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "zwdawolcw4fqjnlmmwfrxjwrxcplq7t3jb73x5seskofbtj353na-libattr-2.5.2-r2.apk"
+          , "alias": "libattr_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "5wsmysbedc7wbcb22csq254i5hrsdbwpdwuzyi5seacce7a4iaoa-coreutils-sha512sum-9.5-r2.apk"
+          , "alias": "coreutils_sha512sum_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "k2sq3ksyc4xg4n3byfvtc2xp2by5lw3uus2pjw4ro7y4ad54uo4q-coreutils-fmt-9.5-r2.apk"
+          , "alias": "coreutils_fmt_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "cnsuk57bulhj544m3skp3wwq4lsh5qegyneycg7bgfo2zzu5z7ua-coreutils-env-9.5-r2.apk"
+          , "alias": "coreutils_env_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "esh7pawc46nsh5b2uuykm4qsjsoowbes5uu4nt2kcg6hocags6vq-coreutils-9.5-r2.apk"
+          , "alias": "coreutils_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        , { "brick": "7gwdsqgvkrl5q7ztjhu2z65wbjt2eywqrtwg7xc7jewdoolhnmea-acl-libs-2.3.2-r1.apk"
+          , "alias": "acl_libs_apk"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$out/bin\" \"$out/lib\" extract\n"
+              , "\n"
+              , "for apk in \"$coreutils_apk\" \"$coreutils_env_apk\" \"$coreutils_fmt_apk\" \\\n"
+              , "           \"$coreutils_sha512sum_apk\" \"$acl_libs_apk\" \"$libattr_apk\" \\\n"
+              , "           \"$utmps_libs_apk\" \"$skalibs_libs_apk\" \"$libcrypto_apk\"; do\n"
+              , "  tar -xzf \"$apk\" -C extract 2>/dev/null || true\n"
+              , "done\n"
+              , "\n"
+              , "# Copy shared libraries (acl, attr, utmps, skalibs, libcrypto)\n"
+              , "\"$collect_libraries\" \"$out/lib\" recursive ignore extract\n"
+              , "\n"
+              , "# Copy the multicall binary\n"
+              , "cp extract/usr/bin/coreutils \"$out/bin/coreutils\"\n"
+              , "chmod +x \"$out/bin/coreutils\"\n"
+              , "\n"
+              , "# Copy sub-package binaries (env, fmt, sha512sum are separate ELF binaries)\n"
+              , "for cmd in env fmt sha512sum; do\n"
+              , "  if [ -f \"extract/usr/bin/$cmd\" ] && [ ! -L \"extract/usr/bin/$cmd\" ]; then\n"
+              , "    cp \"extract/usr/bin/$cmd\" \"$out/bin/${cmd}\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Patch ELF binaries to use musl interpreter from runtime home\n"
+              , "for f in \"$out/bin/\"*; do\n"
+              , "  if [ -f \"$f\" ] && [ ! -L \"$f\" ]; then\n"
+              , "    if \"$patchelf\" --print-interpreter \"$f\" >/dev/null 2>&1; then\n"
+              , "      \"$patchelf\" --set-interpreter \"$ld_musl\" --set-rpath \"$out/lib\" \"$f\"\n"
+              , "    fi\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Create symlinks for all coreutils commands pointing to the multicall binary\n"
+              , "for cmd in \\\n"
+              , "  base64 basename basenc b2sum base32 cat chcon chgrp chmod chown chroot \\\n"
+              , "  cksum comm cp csplit cut date dd df dir dircolors dirname du echo \\\n"
+              , "  expand expr factor false fold head hostid id install join link \\\n"
+              , "  ln logname ls md5sum mkdir mkfifo mknod mktemp mv nice nl nohup \\\n"
+              , "  nproc numfmt od paste pathchk pinky pr printenv printf ptx pwd \\\n"
+              , "  readlink realpath rm rmdir runcon seq sha1sum sha224sum sha256sum \\\n"
+              , "  sha384sum shred shuf sleep sort split stat stdbuf stty sum \\\n"
+              , "  sync tac tail tee test timeout touch tr true truncate tsort tty \\\n"
+              , "  uname unexpand uniq unlink users vdir wc who whoami yes\n"
+              , "do\n"
+              , "  if [ ! -e \"$out/bin/$cmd\" ]; then\n"
+              , "    ln -s coreutils \"$out/bin/$cmd\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Let stdbuf find its compatible preload module beside the executable.\n"
+              , "ln -s ../lib/libstdbuf.so \"$out/bin/libstdbuf.so\"\n"
+              , "\n"
+              , "printf 'b\\0a\\0' | \"$out/bin/sort\" -z > \"$TMP/sorted\"\n"
+              , "mapfile -d '' -t values < \"$TMP/sorted\"\n"
+              , "test \"${#values[@]}\" -eq 2\n"
+              , "test \"${values[0]}\" = a\n"
+              , "test \"${values[1]}\" = b\n"
+              , "rm -f \"$TMP/sorted\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "publish_output_directory \"$out/bin\" \"$bin\"\n"
+              , "publish_output_directory \"$out/lib\" \"$lib\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "zt7f3pe7qllylmenhsmq3ba3u3gc7uabydmgzz75dgflytqhyv5a-stdenv":
+      { "id": "zt7f3pe7qllylmenhsmq3ba3u3gc7uabydmgzz75dgflytqhyv5a-stdenv"
+      , "name": "stdenv"
+      , "rubble_home": "/var/lib/rubble"
+      , "opaque": true
+      , "inputs": [
+          { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "3l25kr6t3knqyp5bzisxkzfa4whmguvrimgrilr7sjybt4vy6deq-zstd"
+          , "alias": "zstd"
+          , "transitive": "true"
+          }
+        , { "brick": "fdfmhtyr73ijlfpulvv43yztvkq7amophxavdxmmctny56zxpwxq-xz"
+          , "alias": "xz"
+          , "transitive": "true"
+          }
+        , { "brick": "oyien4rcijgiojjqscdktp6lvaidb5i7s53krl7dbpsvn7lpsmlq-unzip"
+          , "alias": "unzip"
+          , "transitive": "true"
+          }
+        , { "brick": "i4ce2yfsfbdvjsuulcs4q436m74juyoupiatcajwxhnomgov6x4a-gzip"
+          , "alias": "gzip"
+          , "transitive": "true"
+          }
+        , { "brick": "nc524l4omesclvzi2qgqepfcx5egmhzzqmd7voxabojmwur2x2kq-gnu-sed"
+          , "alias": "gnu_sed"
+          , "transitive": "true"
+          }
+        , { "brick": "otjrznjkbe25casyfp4qmylmfjbgdmj6kbqx6y4rzvjetydcysaq-gawk"
+          , "alias": "gawk"
+          , "transitive": "true"
+          }
+        , { "brick": "lrs6kkmpkg3r4k3q2a2nqadc7g3pzdldfufejbdfl2lx3sxjr54q-findutils"
+          , "alias": "findutils"
+          , "transitive": "true"
+          }
+        , { "brick": "nw7cnwrfrdoxbhraauuusxdupwrvlspj3wmb4qzys7oogydfi3wq-grep"
+          , "alias": "grep"
+          , "transitive": "true"
+          }
+        , { "brick": "xgs7y4vkf5h7kxxvoaauk5y6wxu2sqq2jads2dd2ywn5ea3r2gga-gnu-tar"
+          , "alias": "gnu_tar"
+          , "transitive": "true"
+          }
+        , { "brick": "cx5xtretsfmabispnehsapnefcjoglsrp5n65dsetfqr6bqfz7ua-coreutils"
+          , "alias": "coreutils"
+          , "transitive": "true"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "{\n"
+              , "  printf '# Standard Linux environment setup script\\n'\n"
+              , "  printf 'source %q\\n' \"${bash[env]}\"\n"
+              , "  printf 'source %q\\n' \"${coreutils[env]}\"\n"
+              , "  printf 'source %q\\n' \"${findutils[env]}\"\n"
+              , "  printf 'source %q\\n' \"${gnu_sed[env]}\"\n"
+              , "  printf 'source %q\\n' \"${grep[env]}\"\n"
+              , "  printf 'source %q\\n' \"${gawk[env]}\"\n"
+              , "  printf 'source %q\\n' \"${gnu_tar[env]}\"\n"
+              , "  printf 'source %q\\n' \"${gzip[env]}\"\n"
+              , "  printf 'source %q\\n' \"${xz[env]}\"\n"
+              , "  printf 'source %q\\n' \"${zstd[env]}\"\n"
+              , "  printf 'source %q\\n' \"${unzip[env]}\"\n"
+              , "  printf 'hash -r 2>/dev/null || true\\n'\n"
+              , "} > \"$env\"\n"
+              , "\n"
+              , "(\n"
+              , "  PATH=\"\"\n"
+              , "  source \"$env\"\n"
+              , "  for cmd in bash sh ls find xargs sed grep awk tar gzip xz zstd unzip; do\n"
+              , "    command -v \"$cmd\" >/dev/null\n"
+              , "  done\n"
+              , "  printf %s \"rubble stdenv probe\" | gzip -c > \"$TMP/stdenv-probe.gz\"\n"
+              , "  actual=\"$(gunzip -c \"$TMP/stdenv-probe.gz\")\"\n"
+              , "  test \"$actual\" = \"rubble stdenv probe\"\n"
+              , "  rm -f \"$TMP/stdenv-probe.gz\"\n"
+              , "  for excluded in perl gcc g++ readelf strip ar patchelf git curl make patch bison m4; do\n"
+              , "    if command -v \"$excluded\" >/dev/null 2>&1; then\n"
+              , "      echo \"Unexpected tool in stdenv: $excluded\" >&2\n"
+              , "      exit 1\n"
+              , "    fi\n"
+              , "  done\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "k4ozpaknnhxuaupylyhx5fs7y3orb2js5yn2jpeuhh6qusg5aldq-glibc-runtime-audit":
+      { "id": "k4ozpaknnhxuaupylyhx5fs7y3orb2js5yn2jpeuhh6qusg5aldq-glibc-runtime-audit"
+      , "name": "glibc-runtime-audit"
+      , "rubble_home": "/var/lib/rubble"
+      , "opaque": true
+      , "inputs": [
+          { "brick": "55c4dcemtv3uglhsxzgpuohz33hpcpgltpycp2ujpekaezq7327a-glibc-runtime-audit.git"
+          , "alias": "src"
+          , "transitive": "false"
+          , "hooks": {
+              "post-checkout": [
+                { "install-to": [
+                    { "output": "dir"
+                    , "dir": "./" }
+                  ]
+                }
+              , { "shell": {
+                    "value": [
+                      "rubble-exec rm -f -- \"${TMP}/rubble-source.env\"\n"
+                    , "( source \"${script}\" \"${dir}\" --env-file \"${TMP}/rubble-source.env\" )\n"
+                    , "__rubble_import_source_environment \"${TMP}/rubble-source.env\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "cx5xtretsfmabispnehsapnefcjoglsrp5n65dsetfqr6bqfz7ua-coreutils"
+          , "alias": "coreutils"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "\"${coreutils[bin]}/mkdir\" -p \"$out\"\n"
+              , "for file in probe.c external-nss.c external-gconv.c passwd-namespace.c \\\n"
+              , "  audit.bash README.md; do\n"
+              , "  \"${coreutils[bin]}/cp\" \"$file\" \"$out/$file\"\n"
+              , "done"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "p7otuw4epggsazgy5fdcpxd5l7dblbsl4dybknaufzjqrosnxvja-gcc-glibc":
+      { "id": "p7otuw4epggsazgy5fdcpxd5l7dblbsl4dybknaufzjqrosnxvja-gcc-glibc"
+      , "name": "gcc-glibc"
+      , "platform": "aarch64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "opaque": true
+      , "inputs": [
+          { "brick": "dkctajvl2il4pypc32olxna3wh7rq2dnch3in6y6qkziz74prrka-zlib1g_1.3.dfsg_really1.3.1-1_b1_arm64.deb"
+          , "alias": "zlib1g_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$script\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "eay2yd76jtq2n72kafauwkofupanezwq2muobm7bjlf6mfojk4ma-linux-libc-dev_6.12.86-1_all.deb"
+          , "alias": "linux_libc_dev_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "kpe7kma33nmt3mijbihbuzazuupuiq4ffqabvfgogzgs2rdp2rfa-libzstd1_1.5.7_dfsg-1_arm64.deb"
+          , "alias": "libzstd1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "zab7x4pj4e4cmrnw753rp5hyl7jadtxtfddargzdbkkqoq2k7uwq-libubsan1_14.2.0-19_arm64.deb"
+          , "alias": "libubsan1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "qn3lywhoc2dno3mvjvoq3mihzjcc6yz76oy3bvxnhgrsw5ewd7xq-libtsan2_14.2.0-19_arm64.deb"
+          , "alias": "libtsan2_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "gb4dlxkuu36d4olrckbxrdwlkvocpv2amucqerzpih2nv5w3uxuq-libstdc__6_14.2.0-19_arm64.deb"
+          , "alias": "libstdcpp6_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "sl7zsbzcfjdoz6ohe72ecirudxewciohnjumdqn7bkuunn2hp5lq-libstdc__-14-dev_14.2.0-19_arm64.deb"
+          , "alias": "libstdcpp_dev_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "e7aw53vitgjqbosohujzxudnmbfqylyi27ehtmvbucoevvgocfoq-libsframe1_2.44-3_arm64.deb"
+          , "alias": "libsframe1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "mfwkvtv3n6hvvrci2nxbilte5df2wpayqreolg3t5xnlwedydz2q-libmpfr6_4.2.2-1_arm64.deb"
+          , "alias": "libmpfr6_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "exwhj5vebfaduvvhd7f6xtppocqwgqam7csyi3u5434k3ypqofpq-libmpc3_1.3.1-1_b3_arm64.deb"
+          , "alias": "libmpc3_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "pj6ok275ispcmivb4gpez2bzug46p2ge6a7pd3dncpfzelwebihq-liblsan0_14.2.0-19_arm64.deb"
+          , "alias": "liblsan0_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "3oothg4a44icdojzlibmxrxhn2xs6hase67u2pgy4z77l7gj6kgq-libjansson4_2.14-2_b3_arm64.deb"
+          , "alias": "libjansson4_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "qxxt6f726go3553r3bhxadzrgj637yghleeivlrsywklrpcr3pnq-libitm1_14.2.0-19_arm64.deb"
+          , "alias": "libitm1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "3isljfsdiufidx6nanfu323k7zozw2mkua3ht56d2dlnq6eideca-libisl23_0.27-1_arm64.deb"
+          , "alias": "libisl23_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "hr3gsmedt3iyx26xhety6rvbs2nzhv6o4oyscyt7qvuuixa7fbfa-libhwasan0_14.2.0-19_arm64.deb"
+          , "alias": "libhwasan0_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "ks6e3u26mzxm5dwrtt4v2y5z6hltzyyoqnn5v36ctpuvq3z5ebga-libgomp1_14.2.0-19_arm64.deb"
+          , "alias": "libgomp1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "i3vzwzq5ceekylzear5wrwz4teano37g32htjtcd4rma3zvjzz3a-libgmp10_6.3.0_dfsg-3_arm64.deb"
+          , "alias": "libgmp10_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "3n3bc5ncagillpn2mz3jicaeyjvq6myp5b2prh2kn6tllwded3qa-libgcc-s1_14.2.0-19_arm64.deb"
+          , "alias": "libgcc_s1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "rm4zxsn5qycajrfwexlu4perkspongbyp6ae77564am5knq453wa-libgcc-14-dev_14.2.0-19_arm64.deb"
+          , "alias": "libgcc_dev_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "xavn33v6xwtxgf7j7snhvwd5urqxswa4c2d2hxtjxjza37nizg4a-libctf0_2.44-3_arm64.deb"
+          , "alias": "libctf0_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "vswqqehwz73whpxezmbr7nf4anbs7slwoknh6pi76q7askntz5iq-libctf-nobfd0_2.44-3_arm64.deb"
+          , "alias": "libctf_nobfd0_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "yb6tefhslyriibghffdurwb2wvapj6x3xizoboao2doaj7v7xgda-libcc1-0_14.2.0-19_arm64.deb"
+          , "alias": "libcc1_0_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "odlzblejigvixnek4zw3qpf6kdmpduizlfdol6phkrwrrltm3kdq-libc6_2.41-12_deb13u3_arm64.deb"
+          , "alias": "libc6_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "lb7vuv6w3fr43o73swpjgwfuwdhyi7l2xskuuisw3eaekunxv3ia-libc6-dev_2.41-12_deb13u3_arm64.deb"
+          , "alias": "libc6_dev_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "3pwyzin2s6znyulfwpta6mbiky3ksdwnmvi4k4oblrddcyccpbkq-libbinutils_2.44-3_arm64.deb"
+          , "alias": "libbinutils_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "wx522xces6aeljkz5y55o6kdkgi6zgyvebi63xgqxclodxabs56q-libatomic1_14.2.0-19_arm64.deb"
+          , "alias": "libatomic1_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "fbxgu4t24gr47iq2yhyaygays2hvcmyidx4tkwjmlx52pttyr6yq-libasan8_14.2.0-19_arm64.deb"
+          , "alias": "libasan8_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "nkyeip4ggwqcz7yhvadv5fvx63ed7hlybg6vk3hwqvt33wzh2rka-glibc-gconv-initializer"
+          , "alias": "glibc_initializer"
+          , "transitive": "false"
+          }
+        , { "brick": "rgdskue4seruek4fxopdeftkm4uf7jxa7nxjyqkhkj5yak2ebc4a-gcc-14-base_14.2.0-19_arm64.deb"
+          , "alias": "gcc_base_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "q66xooc3uyetlxp6565oyihya5babf4sn3opal27qo6em5wjkuca-gcc-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+          , "alias": "gcc_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "mgvpjsbz7sujl5qdndfmqhtclpxfhlytkeyidejyjfez5jloit7a-g__-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+          , "alias": "gpp_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "nwjntcya5bc7tfxrl5i22jo3v2rnlixwjc6ri3r4kwupxtwlaqsa-cpp-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+          , "alias": "cpp_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "4gbejr52ozzofmznelc52fgic4nsoasxjr6i4phtf6utztaoz6la-binutils-common_2.44-3_arm64.deb"
+          , "alias": "binutils_common_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "ecxkum7thkjwggmltz3jlz67amewczlvf6ybucueqawsamou6t4a-binutils-aarch64-linux-gnu_2.44-3_arm64.deb"
+          , "alias": "binutils_deb"
+          , "transitive": "false"
+          }
+        , { "brick": "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "5dr6fgfty3pyi3tad3tsv3sbn2icaih55vo3vvct4ebdf57jy7fa-perl"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$env\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq-elf-tools"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$env\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "cx5xtretsfmabispnehsapnefcjoglsrp5n65dsetfqr6bqfz7ua-coreutils"
+          , "alias": "coreutils"
+          , "transitive": "false"
+          }
+        , { "brick": "zt7f3pe7qllylmenhsmq3ba3u3gc7uabydmgzz75dgflytqhyv5a-stdenv"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$env\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "k4ozpaknnhxuaupylyhx5fs7y3orb2js5yn2jpeuhh6qusg5aldq-glibc-runtime-audit"
+          , "alias": "glibc_audit"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "gnu_triple"
+          , "value": "aarch64-linux-gnu"
+          }
+        , { "name": "ld_linux_dir"
+          , "value": "lib"
+          }
+        , { "name": "ld_linux_name"
+          , "value": "ld-linux-aarch64.so.1"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "include" }
+        , { "name": "lib" }
+        , { "name": "libexec" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "staging=\"$PWD/staging\"\n"
+              , "mkdir -p \"$out/bin\" \"$out/lib\" \"$out/$ld_linux_dir\" \"$out/include\" \\\n"
+              , "         \"$out/libexec/gcc/${gnu_triple}/14\" \\\n"
+              , "         \"$out/lib/gcc/${gnu_triple}/14\" \\\n"
+              , "         \"$staging\"\n"
+              , "\n"
+              , "extract_deb() {\n"
+              , "  local deb=\"$1\"\n"
+              , "  local tmp=\"$PWD/extract_tmp\"\n"
+              , "  rm -rf \"$tmp\" && mkdir -p \"$tmp\"\n"
+              , "  (\n"
+              , "    cd \"$tmp\"\n"
+              , "    ar x \"$deb\"\n"
+              , "    for data in data.tar.*; do\n"
+              , "      tar xf \"$data\" -C \"$staging\"\n"
+              , "    done\n"
+              , "  )\n"
+              , "  rm -rf \"$tmp\"\n"
+              , "}\n"
+              , "\n"
+              , "for deb in \"$gcc_deb\" \"$cpp_deb\" \"$gpp_deb\" \"$gcc_base_deb\" \\\n"
+              , "           \"$libgcc_dev_deb\" \"$libgcc_s1_deb\" \"$libstdcpp6_deb\" \\\n"
+              , "           \"$libstdcpp_dev_deb\" \"$binutils_deb\" \"$binutils_common_deb\" \\\n"
+              , "           \"$libbinutils_deb\" \"$libctf0_deb\" \"$libctf_nobfd0_deb\" \\\n"
+              , "           \"$libsframe1_deb\" \"$libjansson4_deb\" \"$libc6_deb\" \\\n"
+              , "           \"$libc6_dev_deb\" \"$linux_libc_dev_deb\" \"$libgmp10_deb\" \\\n"
+              , "           \"$libisl23_deb\" \"$libmpc3_deb\" \"$libmpfr6_deb\" \\\n"
+              , "           \"$libzstd1_deb\" \"$zlib1g_deb\" \\\n"
+              , "           \"$libgomp1_deb\" \"$libitm1_deb\" \"$libatomic1_deb\" \\\n"
+              , "           \"$libasan8_deb\" \"$liblsan0_deb\" \"$libtsan2_deb\" \\\n"
+              , "           \"$libubsan1_deb\" \"$libhwasan0_deb\" \"$libcc1_0_deb\"; do\n"
+              , "  extract_deb \"$deb\"\n"
+              , "done\n"
+              , "\n"
+              , "if [ -n \"${libquadmath0_deb:-}\" ]; then\n"
+              , "  extract_deb \"$libquadmath0_deb\"\n"
+              , "fi\n"
+              , "\n"
+              , "# --- GCC compiler binaries ---\n"
+              , "cp \"$staging/usr/bin/${gnu_triple}-gcc-14\" \"$out/bin/gcc\"\n"
+              , "cp \"$staging/usr/bin/${gnu_triple}-gcc-ar-14\" \"$out/bin/gcc-ar\"\n"
+              , "cp \"$staging/usr/bin/${gnu_triple}-gcc-nm-14\" \"$out/bin/gcc-nm\"\n"
+              , "cp \"$staging/usr/bin/${gnu_triple}-gcc-ranlib-14\" \"$out/bin/gcc-ranlib\"\n"
+              , "ln -s gcc \"$out/bin/cc\"\n"
+              , "# G++\n"
+              , "cp \"$staging/usr/bin/${gnu_triple}-g++-14\" \"$out/bin/g++\"\n"
+              , "ln -s g++ \"$out/bin/c++\"\n"
+              , "\n"
+              , "# --- Binutils ---\n"
+              , "for tool in ar as ld ld.bfd nm objcopy objdump ranlib readelf size \\\n"
+              , "            strings strip addr2line c++filt elfedit gprof; do\n"
+              , "  src_bin=\"$staging/usr/bin/${gnu_triple}-${tool}\"\n"
+              , "  if [ -f \"$src_bin\" ]; then\n"
+              , "    cp \"$src_bin\" \"$out/bin/$tool\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# --- GCC internal executables (cc1, cc1plus, collect2, lto-wrapper) ---\n"
+              , "gcc_libexec=\"$staging/usr/libexec/gcc/${gnu_triple}/14\"\n"
+              , "for f in cc1 cc1plus collect2 lto-wrapper lto1; do\n"
+              , "  if [ -f \"$gcc_libexec/$f\" ]; then\n"
+              , "    cp \"$gcc_libexec/$f\" \"$out/libexec/gcc/${gnu_triple}/14/\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "# LTO plugin\n"
+              , "for f in \"$gcc_libexec\"/liblto_plugin.so*; do\n"
+              , "  [ -e \"$f\" ] && cp -a \"$f\" \"$out/libexec/gcc/${gnu_triple}/14/\"\n"
+              , "done\n"
+              , "\n"
+              , "# --- GCC lib directory (crt objects, libgcc, specs) ---\n"
+              , "gcc_lib=\"$staging/usr/lib/gcc/${gnu_triple}/14\"\n"
+              , "if [ -d \"$gcc_lib\" ]; then\n"
+              , "  cp -a \"$gcc_lib\"/*.o \"$out/lib/gcc/${gnu_triple}/14/\" 2>/dev/null || true\n"
+              , "  cp -a \"$gcc_lib\"/*.a \"$out/lib/gcc/${gnu_triple}/14/\" 2>/dev/null || true\n"
+              , "  cp -a \"$gcc_lib\"/*.so* \"$out/lib/gcc/${gnu_triple}/14/\" 2>/dev/null || true\n"
+              , "  cp -a \"$gcc_lib\"/*.spec \"$out/lib/gcc/${gnu_triple}/14/\" 2>/dev/null || true\n"
+              , "  # GCC internal headers (stddef.h, stdarg.h, etc.)\n"
+              , "  [ -d \"$gcc_lib/include\" ] && cp -a \"$gcc_lib/include\" \"$out/lib/gcc/${gnu_triple}/14/\"\n"
+              , "  [ -d \"$gcc_lib/include-fixed\" ] && cp -a \"$gcc_lib/include-fixed\" \"$out/lib/gcc/${gnu_triple}/14/\"\n"
+              , "fi\n"
+              , "\n"
+              , "# --- Shared libraries ---\n"
+              , "for libdir in \"$staging/usr/lib/${gnu_triple}\" \"$staging/lib/${gnu_triple}\"; do\n"
+              , "  if [ -d \"$libdir\" ]; then\n"
+              , "    find \"$libdir\" -maxdepth 1 \\( -name \"*.so*\" -o -name \"*.a\" -o -name \"*.o\" \\) \\\n"
+              , "      -exec cp -a {} \"$out/lib/\" \\;\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# glibc loads encoding modules at runtime; retain the complete declared tree.\n"
+              , "cp -a \"$staging/usr/lib/${gnu_triple}/gconv\" \"$out/lib/\"\n"
+              , "\n"
+              , "# libstdc++ dev files (headers)\n"
+              , "if [ -d \"$staging/usr/include/c++/14\" ]; then\n"
+              , "  mkdir -p \"$out/include/c++/14\"\n"
+              , "  cp -a \"$staging/usr/include/c++/14/\"* \"$out/include/c++/14/\"\n"
+              , "fi\n"
+              , "mkdir -p \"$out/include/c++/14/${gnu_triple}\"\n"
+              , "cp -a \"$staging/usr/include/${gnu_triple}/c++/14/.\" \"$out/include/c++/14/${gnu_triple}/\"\n"
+              , "\n"
+              , "# Debian's GCC linker symlinks refer to its multiarch library directory.\n"
+              , "# The assembled prefix places those runtime libraries directly under lib/.\n"
+              , "for link in \"$out/lib/gcc/${gnu_triple}/14/\"*.so; do\n"
+              , "  [ -L \"$link\" ] || continue\n"
+              , "  case \"$(readlink \"$link\")\" in\n"
+              , "    \"../../../${gnu_triple}/\"*)\n"
+              , "      soname=$(basename \"$(readlink \"$link\")\")\n"
+              , "      test -f \"$out/lib/$soname\"\n"
+              , "      ln -sf \"../../../$soname\" \"$link\"\n"
+              , "      ;;\n"
+              , "    *) test -e \"$link\" ;;\n"
+              , "  esac\n"
+              , "done\n"
+              , "\n"
+              , "# --- glibc dynamic linker ---\n"
+              , "# For x86_64: linker is in lib64/, symlink to ../lib/\n"
+              , "# For aarch64: linker is in lib/, no symlink needed\n"
+              , "if [ \"$ld_linux_dir\" != \"lib\" ]; then\n"
+              , "  ln -sf \"../lib/${ld_linux_name}\" \"$out/${ld_linux_dir}/${ld_linux_name}\"\n"
+              , "fi\n"
+              , "\n"
+              , "# --- glibc crt objects ---\n"
+              , "for crt in \"$staging/usr/lib/${gnu_triple}\"/*.o; do\n"
+              , "  [ -f \"$crt\" ] && cp -a \"$crt\" \"$out/lib/\"\n"
+              , "done\n"
+              , "\n"
+              , "# --- System headers ---\n"
+              , "# glibc headers\n"
+              , "if [ -d \"$staging/usr/include\" ]; then\n"
+              , "  # Copy everything except c++ (already handled above)\n"
+              , "  find \"$staging/usr/include\" -maxdepth 1 -not -name \"c++\" -not -path \"$staging/usr/include\" \\\n"
+              , "    -exec cp -a {} \"$out/include/\" \\;\n"
+              , "fi\n"
+              , "# Multiarch glibc headers (bits/, gnu/, sys/, etc.)\n"
+              , "if [ -d \"$staging/usr/include/${gnu_triple}\" ]; then\n"
+              , "  find \"$staging/usr/include/${gnu_triple}\" -mindepth 1 -maxdepth 1 -not -name c++ \\\n"
+              , "    -exec cp -a {} \"$out/include/\" \\;\n"
+              , "fi\n"
+              , "# linux-libc-dev UAPI headers (symlink targets for asm/ headers)\n"
+              , "if [ -d \"$staging/usr/lib/linux\" ]; then\n"
+              , "  cp -a \"$staging/usr/lib/linux\" \"$out/lib/\"\n"
+              , "fi\n"
+              , "# Fix asm/ symlinks: Debian layout is usr/include/{triple}/asm/ (3 levels to usr/)\n"
+              , "# but we flatten into include/asm/ (2 levels to $out), so adjust ../../../ to ../../\n"
+              , "if [ -d \"$out/include/asm\" ]; then\n"
+              , "  find \"$out/include/asm\" -type l | while read -r lnk; do\n"
+              , "    target=\"$(readlink \"$lnk\")\"\n"
+              , "    case \"$target\" in\n"
+              , "      ../../../*) ln -sf \"../../${target#../../../}\" \"$lnk\" ;;\n"
+              , "    esac\n"
+              , "  done\n"
+              , "fi\n"
+              , "\n"
+              , "# === Patchelf binaries ===\n"
+              , "# Preserve program-header order when relocating large GCC executables.\n"
+              , "# Wrappers do not make a host interpreter in an executable .real file safe.\n"
+              , "ld_interp=\"$out/lib/${ld_linux_name}\"\n"
+              , "rpath=\"$out/lib:$out/lib/gcc/${gnu_triple}/14\"\n"
+              , "\n"
+              , "is_elf() {\n"
+              , "  [ \"$(LC_ALL=C head -c 4 \"$1\")\" = \"$(printf '\\177ELF')\" ]\n"
+              , "}\n"
+              , "\n"
+              , "# Relocate every executable, including the internal compiler and LTO tools.\n"
+              , "for bin in \"$out/bin\"/* \"$out/libexec/gcc/${gnu_triple}/14\"/*; do\n"
+              , "  [ -f \"$bin\" ] || continue\n"
+              , "  if \"$patchelf\" --print-interpreter \"$bin\" >/dev/null 2>&1; then\n"
+              , "    \"$patchelf\" --no-sort --set-interpreter \"$ld_interp\" --set-rpath \"$rpath\" \"$bin\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Relocate shared libraries and the complete gconv module closure.\n"
+              , "find \"$out/lib\" -name \"*.so*\" -type f | while read -r so; do\n"
+              , "  case \"$(basename \"$so\")\" in\n"
+              , "    ld-linux*|ld-*.so*) continue ;;\n"
+              , "  esac\n"
+              , "  if is_elf \"$so\"; then\n"
+              , "    library_rpath=\"$rpath\"\n"
+              , "    case \"$so\" in\n"
+              , "      \"$out/lib/gconv/\"*) library_rpath=\"\\$ORIGIN:$rpath\" ;;\n"
+              , "    esac\n"
+              , "    if \"$patchelf\" --print-interpreter \"$so\" >/dev/null 2>&1; then\n"
+              , "      \"$patchelf\" --no-sort --set-interpreter \"$ld_interp\" --set-rpath \"$library_rpath\" \"$so\"\n"
+              , "    else\n"
+              , "      \"$patchelf\" --no-sort --set-rpath \"$library_rpath\" \"$so\"\n"
+              , "    fi\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# === Wrapper scripts for gcc/g++/cpp and internal tools ===\n"
+              , "# ELF interpreter/RUNPATH already supply defaults; preserve caller overrides.\n"
+              , "create_wrapper() {\n"
+              , "  local wrapper=\"$1\" real_bin=\"$2\" extra_args=\"${3:-}\"\n"
+              , "  printf '#!%s\\nexec \"%s\" %s\"$@\"\\n' \\\n"
+              , "    \"${bash[bin]}/bash\" \"$real_bin\" \"$extra_args\" > \"$wrapper\"\n"
+              , "  chmod +x \"$wrapper\"\n"
+              , "}\n"
+              , "\n"
+              , "for tool in gcc g++ cc c++; do\n"
+              , "  real=\"$out/bin/$tool\"\n"
+              , "  [ -f \"$real\" ] || [ -L \"$real\" ] || continue\n"
+              , "  # If symlink (e.g. cc -> gcc), re-target to the .real binary\n"
+              , "  if [ -L \"$real\" ]; then\n"
+              , "    target=\"$(readlink \"$real\")\"\n"
+              , "    rm \"$real\"\n"
+              , "    ln -s \"${target}.real\" \"$out/bin/${tool}.real\"\n"
+              , "  else\n"
+              , "    mv \"$real\" \"$out/bin/${tool}.real\"\n"
+              , "  fi\n"
+              , "  create_wrapper \"$real\" \"$out/bin/${tool}.real\"\n"
+              , "done\n"
+              , "# cpp: invoke gcc.real -E\n"
+              , "rm -f \"$out/bin/cpp\"\n"
+              , "create_wrapper \"$out/bin/cpp\" \"$out/bin/gcc.real\" \"-E \"\n"
+              , "\n"
+              , "# Keep the same entrypoint layout for internal GCC executables.\n"
+              , "for f in cc1 cc1plus collect2 lto-wrapper lto1; do\n"
+              , "  real=\"$out/libexec/gcc/${gnu_triple}/14/$f\"\n"
+              , "  [ -f \"$real\" ] || continue\n"
+              , "  mv \"$real\" \"${real}.real\"\n"
+              , "  create_wrapper \"$real\" \"${real}.real\"\n"
+              , "done\n"
+              , "\n"
+              , "# Symlink bundled binutils (ld, as, etc.) into libexec so collect2 can find them\n"
+              , "for tool in ld as nm ar ranlib objcopy objdump strip; do\n"
+              , "  if [ -f \"$out/bin/$tool\" ] && [ ! -e \"$out/libexec/gcc/${gnu_triple}/14/$tool\" ]; then\n"
+              , "    ln -s \"$out/bin/$tool\" \"$out/libexec/gcc/${gnu_triple}/14/$tool\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# === Create GCC specs to use bundled paths ===\n"
+              , "gcc_specs=\"$out/lib/gcc/${gnu_triple}/14/specs\"\n"
+              , "\"$out/bin/gcc\" -dumpspecs > \"$gcc_specs\"\n"
+              , "# Patch the dynamic linker path in specs\n"
+              , "# Use exact path match to avoid greedy .* destroying nested spec conditionals\n"
+              , "sed -i \"s|/${ld_linux_dir}/${ld_linux_name}|$out/lib/${ld_linux_name}|g\" \"$gcc_specs\"\n"
+              , "# AArch64 spells the native loader with optional ABI/endian spec fragments.\n"
+              , "sed -i 's|/lib/ld-linux-aarch64%{mbig-endian:_be}%{mabi=ilp32:_ilp32}.so.1|'\"$ld_interp\"'|g' \"$gcc_specs\"\n"
+              , "sed -i \"s|/usr/lib/${gnu_triple}/||g; s|/lib/${gnu_triple}/||g\" \"$gcc_specs\"\n"
+              , "# Direct rustc calls do not read RUSTFLAGS; compiler defaults must pair the\n"
+              , "# bundled loader with its libraries even without the environment facade.\n"
+              , "sed -i \"/^\\\\*link:$/ { n; s|^|-rpath $out/lib |; }\" \"$gcc_specs\"\n"
+              , "\n"
+              , "# === Fix linker scripts to use bundled paths ===\n"
+              , "# Debian linker scripts (libc.so, libm.so) contain absolute paths like\n"
+              , "# /lib/aarch64-linux-gnu/libc.so.6 which don't exist in non-Debian systems.\n"
+              , "# Rewrite them to reference our bundled libraries.\n"
+              , "find \"$out/lib\" -maxdepth 1 -name \"*.so\" -type f | while read -r script; do\n"
+              , "  if head -1 \"$script\" | grep -q \"GNU ld script\\|/\\*\"; then\n"
+              , "    sed -i \"s|/usr/lib/${gnu_triple}/||g; s|/lib/${gnu_triple}/||g; s|/${ld_linux_dir}/${ld_linux_name}|$out/lib/${ld_linux_name}|g\" \"$script\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# NSS retains normal name lookup through the relocated libc RUNPATH.\n"
+              , "\n"
+              , "# Build with this provider's own ABI inputs. Shared code contains no binary\n"
+              , "# or compiler dependency; Debian-specific relocation remains here.\n"
+              , "source \"$glibc_initializer/build-initializer.bash\"\n"
+              , "glibc_runtime_build_initializer \"$glibc_initializer/initialize.c\" \\\n"
+              , "  \"$out/lib/librubble-glibc-paths.so\" \"$out/bin/gcc\" \\\n"
+              , "  -B\"$out/lib/gcc/${gnu_triple}/14\" \\\n"
+              , "  -nostdinc -isystem \"$out/lib/gcc/${gnu_triple}/14/include\" -isystem \"$out/include\" \\\n"
+              , "  -L\"$out/lib\" -L\"$out/lib/gcc/${gnu_triple}/14\"\n"
+              , "\"$patchelf\" --no-sort --set-rpath '$ORIGIN' \"$out/lib/librubble-glibc-paths.so\"\n"
+              , "\n"
+              , "# Disable the compiled host gconv directory/cache. The initializer supplies\n"
+              , "# our local default after any caller-configured GCONV_PATH entries.\n"
+              , "# These fixed-version, NUL-terminated data strings\n"
+              , "# are replaced in place; reject different upstream layouts instead of\n"
+              , "# silently patching an unknown binary. /dev/null cannot contain modules.\n"
+              , "perl - \"$out/lib/libc.so.6\" \"$gnu_triple\" <<'EOF'\n"
+              , "use strict;\n"
+              , "use warnings;\n"
+              , "my ($path, $triple) = @ARGV;\n"
+              , "open my $input, '<:raw', $path or die \"$path: $!\";\n"
+              , "local $/;\n"
+              , "my $data = <$input>;\n"
+              , "close $input or die \"$path: $!\";\n"
+              , "my $size = length $data;\n"
+              , "for my $replacement (\n"
+              , "  [\"/usr/lib/$triple/gconv/gconv-modules.cache\\0\", \"/dev/null/gconv-cache\\0\"],\n"
+              , "  [\"/usr/lib/$triple/gconv\\0\", \"/dev/null/gconv\\0\"],\n"
+              , ") {\n"
+              , "  my ($old, $new) = @$replacement;\n"
+              , "  my $offset = index($data, $old);\n"
+              , "  die \"Expected one glibc path pattern: $old\" if $offset < 0 || rindex($data, $old) != $offset;\n"
+              , "  die \"glibc replacement does not fit\" if length($new) > length($old);\n"
+              , "  my $padded = $new . \"\\0\" x (length($old) - length($new));\n"
+              , "  substr($data, $offset, length($old), $padded);\n"
+              , "  die \"glibc replacement failed\" if index($data, $old) >= 0 || substr($data, $offset, length($padded)) ne $padded;\n"
+              , "}\n"
+              , "die \"glibc size changed\" if length($data) != $size;\n"
+              , "open my $output, '>:raw', $path or die \"$path: $!\";\n"
+              , "print {$output} $data or die \"$path: $!\";\n"
+              , "close $output or die \"$path: $!\";\n"
+              , "EOF\n"
+              , "\"$patchelf\" --no-sort --add-needed '$ORIGIN/librubble-glibc-paths.so' \"$out/lib/libc.so.6\"\n"
+              , "\n"
+              , "# === Verification ===\n"
+              , "\n"
+              , "test \"$(readlink -f \"$(\"$out/bin/gcc\" -print-prog-name=cc1)\")\" = \"$out/libexec/gcc/${gnu_triple}/14/cc1\"\n"
+              , "\n"
+              , "test_source=\"${TMP}/test_gcc_glibc.c\"\n"
+              , "test_binary=\"${TMP}/test_gcc_glibc\"\n"
+              , "printf '#include <stdio.h>\\nint main() { printf(\"Hello!\\\\n\"); return 0; }\\n' > \"$test_source\"\n"
+              , "\"$out/bin/gcc\" -B\"$out/lib/gcc/${gnu_triple}/14\" \\\n"
+              , "  -nostdinc -isystem \"$out/lib/gcc/${gnu_triple}/14/include\" -isystem \"$out/include\" \\\n"
+              , "  -L\"$out/lib\" -L\"$out/lib/gcc/${gnu_triple}/14\" \\\n"
+              , "  \"$test_source\" -o \"$test_binary\"\n"
+              , "\"$test_binary\" >/dev/null\n"
+              , "test \"$(\"$patchelf\" --print-interpreter \"$test_binary\")\" = \"$ld_interp\"\n"
+              , "test \"$(\"$patchelf\" --print-rpath \"$test_binary\")\" = \"$out/lib\"\n"
+              , "\n"
+              , "printf '#include <iostream>\\n#include <vector>\\nint main() { std::vector<int> v{14}; std::cout << v.at(0) << \"\\\\n\"; }\\n' > \"$test_source.cpp\"\n"
+              , "\"$out/bin/g++\" -B\"$out/lib/gcc/${gnu_triple}/14\" \\\n"
+              , "  -nostdinc -nostdinc++ \\\n"
+              , "  -isystem \"$out/include/c++/14\" -isystem \"$out/include/c++/14/${gnu_triple}\" \\\n"
+              , "  -isystem \"$out/lib/gcc/${gnu_triple}/14/include\" -isystem \"$out/include\" \\\n"
+              , "  -L\"$out/lib\" -L\"$out/lib/gcc/${gnu_triple}/14\" \\\n"
+              , "  -flto \"$test_source.cpp\" -o \"$test_binary.cpp\"\n"
+              , "test \"$(\"$test_binary.cpp\")\" = 14\n"
+              , "test \"$(\"$patchelf\" --print-interpreter \"$test_binary.cpp\")\" = \"$ld_interp\"\n"
+              , "for tool in cc1 cc1plus collect2 lto-wrapper lto1; do\n"
+              , "  test \"$(\"$patchelf\" --print-interpreter \"$out/libexec/gcc/${gnu_triple}/14/$tool.real\")\" = \"$ld_interp\"\n"
+              , "  test \"$(\"$patchelf\" --print-rpath \"$out/libexec/gcc/${gnu_triple}/14/$tool.real\")\" = \"$rpath\"\n"
+              , "done\n"
+              , "rm -f \"$test_source.cpp\" \"$test_binary.cpp\"\n"
+              , "rm -f \"$test_source\" \"$test_binary\"\n"
+              , "\n"
+              , "# Behavior, including glibc's dynamic module paths, is a shared contract.\n"
+              , "source \"$glibc_audit/audit.bash\"\n"
+              , "declare -A glibc_runtime_tools=()\n"
+              , "for tool in env mkdir realpath sha256sum uname; do\n"
+              , "  glibc_runtime_tools[$tool]=\"${coreutils[bin]}/$tool\"\n"
+              , "done\n"
+              , "glibc_runtime_tool() { local tool=$1; shift; \"${glibc_runtime_tools[$tool]}\" \"$@\"; }\n"
+              , "glibc_runtime_audit \"$glibc_audit\" \\\n"
+              , "  --target \"$out\" --allow-output \"$out\" \\\n"
+              , "  --loader \"$out/lib/$ld_linux_name\" --library-dir \"$out/lib\" \\\n"
+              , "  --nss-module \"$out/lib/libnss_hesiod.so.2\" \\\n"
+              , "  --nss-module \"$out/lib/libnss_dns.so.2\" \\\n"
+              , "  --cc \"$out/bin/gcc\" --compiler-path \"$out/bin\" \\\n"
+              , "  --cc-arg \"-B$out/lib/gcc/$gnu_triple/14\" \\\n"
+              , "  --cc-arg -nostdinc --cc-arg -isystem --cc-arg \"$out/lib/gcc/$gnu_triple/14/include\" \\\n"
+              , "  --cc-arg -isystem --cc-arg \"$out/include\" \\\n"
+              , "  --cc-arg \"-L$out/lib\" --cc-arg \"-L$out/lib/gcc/$gnu_triple/14\" \\\n"
+              , "  --patchelf \"$patchelf\" --output-dir \"$TMP/glibc-runtime-audit\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "publish_output_directory \"$out/bin\" \"$bin\"\n"
+              , "publish_output_directory \"$out/lib\" \"$lib\"\n"
+              , "publish_output_directory \"$out/include\" \"$include\"\n"
+              , "publish_output_directory \"$out/libexec\" \"$libexec\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

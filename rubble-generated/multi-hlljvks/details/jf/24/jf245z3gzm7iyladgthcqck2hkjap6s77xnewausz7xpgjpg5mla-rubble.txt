@@ -1,0 +1,28 @@
+=== Brick Details: jf245z3-rubble ===
+ID:             jf245z3gzm7iyladgthcqck2hkjap6s77xnewausz7xpgjpg5mla-rubble
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> xfwlu7r-patchelf
+  - perl -> v7xmgau-perl                     [pre-build]
+  - glibc_audit -> ifletzi-glibc-runtime-audit
+  - bootstrap -> n3u4tio-rubble-runtime-env  [transitive, pre-checkout]
+  - rubble_elf_runtime -> i4wpuod-rubble-elf-runtime  [transitive]
+  - yv5d5hn-rust-toolchain                   [after: bootstrap, pre-build]
+  - bun -> oemwaek-bun-1.4.3                 [transitive]
+  - deps_cache -> qtdw4yv-rubble-deps-cache
+  - web_assets -> k7tccli-rubble-web-assets
+  - src -> t6wytsx-RubbleR.git               [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (7 lines)
+  2. shell (301 lines)
+=====================================

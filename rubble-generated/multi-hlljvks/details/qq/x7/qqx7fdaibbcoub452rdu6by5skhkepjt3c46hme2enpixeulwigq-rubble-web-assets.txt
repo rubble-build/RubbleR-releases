@@ -1,0 +1,30 @@
+=== Brick Details: qqx7fda-rubble-web-assets ===
+ID:             qqx7fdaibbcoub452rdu6by5skhkepjt3c46hme2enpixeulwigq-rubble-web-assets
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque
+
+Inputs (10):
+  - bootstrap -> zt7f3pe-stdenv         [pre-checkout]
+  - 76lao3b-wasm-pack-0.15.0            [after: bootstrap, pre-build]
+  - tacnuuf-binaryen-117                [after: bootstrap, pre-build]
+  - 5dr6fgf-perl                        [after: bootstrap, pre-build]
+  - 73fxhnb-wasm-bindgen-cli-0.2.130    [after: bootstrap, pre-build]
+  - fz4mlhd-nodejs                      [after: bootstrap, pre-build]
+  - yuojtx4-rust-web-wasm-toolchain     [after: bootstrap, pre-build]
+  - deps_cache -> 7k4t7tw-rubble-deps-cache
+  - node_modules -> 7shzcrq-rubble-web-node-modules  [install-to: ./rubble-web/ui/node_modules/]
+  - src -> 2zsuubz-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Vars (4):
+  lightningcss_binding=lightningcss-linux-arm64-gnu/lightningcss.linux-arm64-gnu.node
+  lightningcss_compat_binding=lightningcss-linux-arm64-gnu/lightningcss.linux-arm64-gnu.node
+  rolldown_binding_platform=linux-arm64-gnu
+  wasm_pack_mode=no-install
+
+Actions (2):
+  1. shell (1 line)
+  2. shell (85 lines)
+================================================

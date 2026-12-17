@@ -1,0 +1,28 @@
+=== Brick Details: ezmlurg-rubble ===
+ID:             ezmlurgebhivpthobbv5ot22zophxdx5ihq2lsheilz7st2cvn5a-rubble
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> acziqgd-patchelf
+  - perl -> 5dr6fgf-perl                     [pre-build]
+  - glibc_audit -> k4ozpak-glibc-runtime-audit
+  - bootstrap -> j65l3ek-rubble-runtime-env  [transitive, pre-checkout]
+  - rubble_elf_runtime -> 7bwfyzm-rubble-elf-runtime  [transitive]
+  - fwe6sq4-rust-toolchain                   [after: bootstrap, pre-build]
+  - bun -> li5cnih-bun-1.4.3                 [transitive]
+  - deps_cache -> 7k4t7tw-rubble-deps-cache
+  - web_assets -> qqx7fda-rubble-web-assets
+  - src -> qcrh5hg-RubbleR.git               [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (7 lines)
+  2. shell (301 lines)
+=====================================
