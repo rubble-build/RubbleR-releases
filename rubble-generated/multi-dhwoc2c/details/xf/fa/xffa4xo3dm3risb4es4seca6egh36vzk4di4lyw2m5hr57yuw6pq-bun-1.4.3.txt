@@ -1,0 +1,25 @@
+=== Brick Details: xffa4xo-bun-1.4.3 ===
+ID:             xffa4xo3dm3risb4es4seca6egh36vzk4di4lyw2m5hr57yuw6pq-bun-1.4.3
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (6):
+  - cmdaozr-publish-output-directory           [pre-build]
+  - src -> 2btooo6-bun-linux-aarch64.zip
+  - 5dr6fgf-perl                               [pre-build]
+  - zu526cv-elf-tools                          [pre-build]
+  - zt7f3pe-stdenv                             [pre-build]
+  - elf_runtime -> jurjcfp-rubble-elf-runtime  [transitive]
+
+Outputs (2):
+  out, bin
+
+Vars (3):
+  archive_dir=bun-linux-aarch64
+  binary_name=bun
+  loader_name=ld-linux-aarch64.so.1
+
+Actions (2):
+  1. shell (87 lines)
+  2. shell (1 line)
+========================================

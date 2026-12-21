@@ -1,0 +1,57 @@
+{ "id": "nkyeip4ggwqcz7yhvadv5fvx63ed7hlybg6vk3hwqvt33wzh2rka-glibc-gconv-initializer"
+, "name": "glibc-gconv-initializer"
+, "rubble_home": "/var/lib/rubble"
+, "opaque": true
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "write": {
+    "path": "initialize.c"
+  , "output": "out"
+  , "template": "{content}"
+  , "values": {
+      "content": {
+      "checksum": "sha256:f84c44020e2f431446ebcbf890a51004f36aca253b678fead4778dbee78563a1"
+      , "value": [
+        "KLUv/WS0Aw0RAMbcVybwklQHqhK5tzjXEMj/ac0UUyu19Egw90APJfoGFg6RCYvDYJ6PBk0ASQBPAIdmdypbr"
+      , "tIZNPtDou+Vb3S/cnKR4SvD7tAqnaN7vpPEoY8rXsE88NqeEzS7blrCaxOiy3xRQoQznOSbDfA4MFRgTFg0DI"
+      , "mHdp4dGQIEIiJfAWcBq3JVIXQSStRjH5zG2U02/P8T8qU6kz6oSfeoPGza+evrrv1ald431WsnfUq1xnfadL3"
+      , "XtfZgKr9UhpU+etWxfWU7BVLmFo+OAzf4UgptAnGxQNEyJCYYHiaqM/kyxHWCOl5ALXXNowtNlr+NQdrCyYuC"
+      , "oZypGr1ar73mcHLl1UXvq4Ago257cPtijpuxtYQXyQPPyHOwmGscuEbylTmzjJ1Z/oxQDCjXfEODMfUhPQ5zP"
+      , "q7E4dv+tS0nRx1/mLUdVEoaz1zvGWTZt5S3aQmdOTriFcwEM3mkt6hHpXQcF0+ogalDaooyWppkmQMgAmKQoq"
+      , "oHMUTnBIQZhgKTUbVsBr/Mc7Gbc0YoPjhbWOyabNolVbV64kEq5cInqMwhcQzNLTVSjt4F36TBDyYNdEti+Ve"
+      , "SZyNor8jUIyBeR2TGZPu+SYlLR9LRpPnkFiycTPVUnUmnBaZZuO2tN0OWLI2hSuyGg/JPF/M5XUVlTSt+XHUm"
+      , "g7UvKExYdl6KJWmiOxIm+55C6Rfkfs2GXguq41LVmMBNCOIU4EKhGzZtolIDod5usQ=="
+      ]
+    , "format": "compressed-text"
+      }
+    }
+  }
+}
+  , { "write": {
+    "path": "build-initializer.bash"
+  , "output": "out"
+  , "template": "{content}"
+  , "values": {
+      "content": {
+      "checksum": "sha256:97fc5da1f7969e48591f44d7084739de000d424e056fc8769892b772b287e6d3"
+      , "value": [
+        "KLUv/WQMAb0KAIaWQyAQlXM7hS3sNJQwjVW+sx4OHQSL7QIQBvhh2ogAAKruBjkAOAA5AIZKN4O7ZfyZlDtga"
+      , "rj1G9u49V27zusGRu10I3OdGflhqxDybCmM2GavAroxQuy79bdm0Bej3awcEAO6Io6QmyVrssjdpdkOt+yoBr"
+      , "s4bqZD82e/buSMe11ObojNuPSNukwhvTg+k/C1seVc81zXFHZ9nWdpM8aRC+0ZF1xryZS75P5JpGcyr66F3gO"
+      , "BFxC3rFe/XN4ab/WfFpWFXVFZ3XHdzScqqz7+0+iEU2miKurzfeWUVsbvzXqoW0PuvY3X1Rm2A+WszxAtD3OK"
+      , "2up7RELR3hWTd+pBUf9UuqRdL1UEHBdITLaUAxwoEBxmUB8gzpvSHDasS3QXfT69fDUVM55/Ta7YD3cxGti4z"
+      , "Oq89GIxEWp6UU+KwHClZJ7ZASmZviLFRPZqtA4NREi/hjNX0NMt"
+      ]
+    , "format": "compressed-text"
+      }
+    }
+  }
+}
+  ]
+}

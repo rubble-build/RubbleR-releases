@@ -1,0 +1,17 @@
+=== Brick Details: x6m3rqy-ld-musl.so ===
+ID:             x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so
+Platform:       aarch64-linux
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> nu72a7z-musl-1.2.5-r12.apk
+
+Outputs (1):
+  out
+
+Vars (1):
+  musl_interpreter=ld-musl-aarch64.so.1
+
+Actions (1):
+  1. shell (3 lines)
+=========================================

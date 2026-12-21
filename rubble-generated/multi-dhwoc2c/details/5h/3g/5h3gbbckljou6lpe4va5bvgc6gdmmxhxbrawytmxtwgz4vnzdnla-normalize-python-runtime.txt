@@ -1,0 +1,14 @@
+=== Brick Details: 5h3gbbc-normalize-python-runtime ===
+ID:             5h3gbbckljou6lpe4va5bvgc6gdmmxhxbrawytmxtwgz4vnzdnla-normalize-python-runtime
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> f5nai5y-bash  [transitive]
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+=======================================================
