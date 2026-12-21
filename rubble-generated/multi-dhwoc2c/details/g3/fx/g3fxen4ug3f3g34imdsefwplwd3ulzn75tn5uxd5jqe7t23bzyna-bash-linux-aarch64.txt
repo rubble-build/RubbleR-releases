@@ -1,0 +1,16 @@
+=== Brick Details: g3fxen4-bash-linux-aarch64 ===
+ID:             g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64
+Platform:       neutral
+
+Sources (1):
+  - [url] https://github.com/robxu9/bash-static/releases/download/5.2.015-1.2.3-2/bash-linux-aarch64 (sha256:8877ad33344a...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=================================================

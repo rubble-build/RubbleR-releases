@@ -1,0 +1,16 @@
+=== Brick Details: qbrlu37-patchelf-0.18.0-aarch64.tar.gz ===
+ID:             qbrlu376mq3m5jhng65mdeobdbrpjzv3thrthfrpvoam77zovt3q-patchelf-0.18.0-aarch64.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0-aarch64.tar.gz (sha256:ae13e2effe07...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=============================================================

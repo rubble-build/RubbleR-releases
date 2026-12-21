@@ -1,0 +1,16 @@
+=== Brick Details: j6azokd-rustc-1.99.1-aarch64-unknown-linux-gnu.tar.xz ===
+ID:             j6azokdcg4c72ggjyopfahoks5fxc5duku2fwhqxerrggqa4w4wq-rustc-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://static.rust-lang.org/dist/2026-10-15/rustc-1.99.1-aarch64-unknown-linux-gnu.tar.xz (sha256:acdcdfe09ae1...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+============================================================================

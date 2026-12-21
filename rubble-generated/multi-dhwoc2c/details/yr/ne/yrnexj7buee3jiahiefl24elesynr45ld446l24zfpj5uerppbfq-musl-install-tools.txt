@@ -1,0 +1,15 @@
+=== Brick Details: yrnexj7-musl-install-tools ===
+ID:             yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> f5nai5y-bash  [transitive]
+
+Outputs (2):
+  install, link_commands
+
+Actions (2):
+  1. write -> $install
+  2. write -> $link_commands
+=================================================

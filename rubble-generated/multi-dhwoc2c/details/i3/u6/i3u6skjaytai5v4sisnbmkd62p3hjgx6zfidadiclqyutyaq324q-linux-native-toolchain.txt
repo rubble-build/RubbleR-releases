@@ -1,0 +1,19 @@
+=== Brick Details: i3u6skj-linux-native-toolchain ===
+ID:             i3u6skjaytai5v4sisnbmkd62p3hjgx6zfidadiclqyutyaq324q-linux-native-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - binutils -> wekjw6j-binutils
+  - zt7f3pe-stdenv            [pre-build]
+  - gcc -> yaarrab-gcc-glibc  [transitive]
+
+Outputs (1):
+  glibc_env
+
+Vars (1):
+  ld_linux_name=ld-linux-aarch64.so.1
+
+Actions (1):
+  1. shell (115 lines)
+=====================================================

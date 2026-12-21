@@ -1,0 +1,17 @@
+=== Brick Details: xnei5lk-gnu-make ===
+ID:             xnei5lkoec74s6irpultomab5c7bep63wahuhjpgetnd5fzzlwdq-gnu-make
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> acziqgd-patchelf
+  - src -> hdhimha-make-4.4.1-r2.apk
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (8 lines)
+=======================================

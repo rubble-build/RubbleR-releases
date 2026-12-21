@@ -1,0 +1,15 @@
+=== Brick Details: w664xv3-rust-std-1.99.1 ===
+ID:             w664xv3i7l4c2vahfdto6wouwerljg7pgln6evk6d4icuwvi4xoa-rust-std-1.99.1
+Platform:       aarch64-linux
+
+Inputs (2):
+  - src -> sfxfw5y-rust-std-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+  - cmdaozr-publish-output-directory  [pre-build]
+
+Outputs (2):
+  out, lib
+
+Actions (2):
+  1. shell (5 lines)
+  2. shell (1 line)
+==============================================
