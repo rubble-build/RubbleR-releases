@@ -1,0 +1,23 @@
+=== Brick Details: vndqsmp-rubble-deps-cache ===
+ID:             vndqsmp4263qu3twlph64pkrw2qcdqamow6kpp2mtmuhmawmvckq-rubble-deps-cache
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+
+Inputs (4):
+  - ca_certs -> 2bdie3s-ca-certificates.pem  [pre-build]
+  - 5dr6fgf-perl                             [pre-build]
+  - dryzoqt-rust-toolchain                   [pre-build]
+  - src -> dpe4e7e-RubbleR.git.partial       [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (8):
+  1. write -> build.rs
+  2. write -> src/lib.rs
+  3. write -> src/main.rs
+  4. write -> src/bin/rubble-web.rs
+  5. write -> src/bin/rubble-exec.rs
+  6. write -> rubble_derive/src/lib.rs
+  7. write -> .rubble-tools/cargo-launcher.rs
+  8. shell (94 lines)
+================================================

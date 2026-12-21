@@ -1,0 +1,18 @@
+=== Brick Details: dryzoqt-rust-toolchain ===
+ID:             dryzoqtxsih75fmjcbk3c4e5yc5eiayxz4zdyel2hm4ehw4gk4fq-rust-toolchain
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+
+Inputs (6):
+  - odqbahe-rubble-canonical-script          [pre-build]
+  - w664xv3-rust-std-1.99.1
+  - rustc -> 3t3wota-rustc-1.99.1            [transitive]
+  - llvm_tools -> vl2cigf-llvm-tools-1.99.1  [transitive]
+  - native_toolchain -> i3u6skj-linux-native-toolchain  [transitive]
+  - cargo -> r6l2ffs-cargo-1.99.1            [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (121 lines)
+=============================================

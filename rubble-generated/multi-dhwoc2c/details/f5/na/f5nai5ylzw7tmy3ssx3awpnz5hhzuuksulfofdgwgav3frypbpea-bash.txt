@@ -1,0 +1,17 @@
+=== Brick Details: f5nai5y-bash ===
+ID:             f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash
+Platform:       aarch64-linux
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> g3fxen4-bash-linux-aarch64
+
+Outputs (2):
+  bin, env
+
+Vars (1):
+  version=5.2.015
+
+Actions (1):
+  1. shell (6 lines)
+===================================

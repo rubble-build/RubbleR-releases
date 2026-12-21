@@ -1,0 +1,15 @@
+=== Brick Details: zu526cv-elf-tools ===
+ID:             zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq-elf-tools
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (2):
+  - patchelf -> acziqgd-patchelf  [transitive]
+  - binutils -> wekjw6j-binutils  [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (16 lines)
+========================================
