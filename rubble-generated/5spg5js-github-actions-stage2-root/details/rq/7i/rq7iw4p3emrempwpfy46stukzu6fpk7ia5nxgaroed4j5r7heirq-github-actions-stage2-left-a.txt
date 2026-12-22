@@ -1,0 +1,13 @@
+=== Brick Details: rq7iw4p-github-actions-stage2-left-a ===
+ID:             rq7iw4p3emrempwpfy46stukzu6fpk7ia5nxgaroed4j5r7heirq-github-actions-stage2-left-a
+Platform:       neutral
+
+Inputs (1):
+  - seed -> 4zkzn2y-github-actions-stage2-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+===========================================================

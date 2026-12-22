@@ -1,0 +1,13 @@
+=== Brick Details: sbjn5ne-github-actions-stage2-right-b ===
+ID:             sbjn5ne5aipisdez34nfayc6dugslc4vpoi6qwadczmasy5ye33a-github-actions-stage2-right-b
+Platform:       neutral
+
+Inputs (1):
+  - seed -> 4zkzn2y-github-actions-stage2-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+============================================================

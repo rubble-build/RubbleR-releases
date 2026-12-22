@@ -1,0 +1,13 @@
+=== Brick Details: hraiyas-github-actions-stage2-right-a ===
+ID:             hraiyasio6ddgyqxshuqn6lap2lfzq6k6q7zjy2du5rrlgik7oga-github-actions-stage2-right-a
+Platform:       neutral
+
+Inputs (1):
+  - seed -> 4zkzn2y-github-actions-stage2-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+============================================================

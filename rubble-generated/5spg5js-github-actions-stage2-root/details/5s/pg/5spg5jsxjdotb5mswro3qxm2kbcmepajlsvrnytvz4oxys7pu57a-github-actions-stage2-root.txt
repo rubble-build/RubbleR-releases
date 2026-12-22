@@ -1,0 +1,14 @@
+=== Brick Details: 5spg5js-github-actions-stage2-root ===
+ID:             5spg5jsxjdotb5mswro3qxm2kbcmepajlsvrnytvz4oxys7pu57a-github-actions-stage2-root
+Platform:       neutral
+
+Inputs (2):
+  - right -> j4wv4qs-github-actions-stage2-merge-right
+  - left -> vvidum5-github-actions-stage2-merge-left
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+=========================================================

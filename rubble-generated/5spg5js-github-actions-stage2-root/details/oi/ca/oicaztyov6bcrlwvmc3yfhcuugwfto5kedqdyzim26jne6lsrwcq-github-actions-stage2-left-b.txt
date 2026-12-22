@@ -1,0 +1,13 @@
+=== Brick Details: oicazty-github-actions-stage2-left-b ===
+ID:             oicaztyov6bcrlwvmc3yfhcuugwfto5kedqdyzim26jne6lsrwcq-github-actions-stage2-left-b
+Platform:       neutral
+
+Inputs (1):
+  - seed -> 4zkzn2y-github-actions-stage2-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+===========================================================

@@ -1,0 +1,10 @@
+=== Brick Details: 4zkzn2y-github-actions-stage2-seed ===
+ID:             4zkzn2ytorf4seiuk64ffjrwj4h3pgh4yowwp7fm7fp5tukie34q-github-actions-stage2-seed
+Platform:       neutral
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+=========================================================

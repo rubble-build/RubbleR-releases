@@ -1,0 +1,14 @@
+=== Brick Details: vvidum5-github-actions-stage2-merge-left ===
+ID:             vvidum5gqlzozgzt3m23oadbyvfnvq6klg64zjvxhzh5bsw5fdcq-github-actions-stage2-merge-left
+Platform:       neutral
+
+Inputs (2):
+  - b -> oicazty-github-actions-stage2-left-b
+  - a -> rq7iw4p-github-actions-stage2-left-a
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+===============================================================
