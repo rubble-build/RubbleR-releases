@@ -1,0 +1,13 @@
+=== Brick Details: pymb45s-dag-contraction-live-right-a ===
+ID:             pymb45s23lt27gh57lkpkhxgd2rol7v37w4u3u5wtvmftuwep6sq-dag-contraction-live-right-a
+Platform:       neutral
+
+Inputs (1):
+  - seed -> c66l25r-dag-contraction-live-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+===========================================================

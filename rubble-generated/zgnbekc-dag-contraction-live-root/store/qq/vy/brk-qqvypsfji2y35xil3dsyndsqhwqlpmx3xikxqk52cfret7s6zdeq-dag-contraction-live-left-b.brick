@@ -1,0 +1,47 @@
+{ "id": "qqvypsfji2y35xil3dsyndsqhwqlpmx3xikxqk52cfret7s6zdeq-dag-contraction-live-left-b"
+, "name": "dag-contraction-live-left-b"
+, "inputs": [
+    { "brick": "c66l25rcccknsy2kfi5swzpn4kbcobvtqncjqwpewkpbn2lq3cva-dag-contraction-live-seed"
+    , "alias": "seed"
+    , "transitive": "false"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "printf 'left-b:%s\\n' \"$(cat \"$seed\")\" > \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "c66l25rcccknsy2kfi5swzpn4kbcobvtqncjqwpewkpbn2lq3cva-dag-contraction-live-seed":
+      { "id": "c66l25rcccknsy2kfi5swzpn4kbcobvtqncjqwpewkpbn2lq3cva-dag-contraction-live-seed"
+      , "name": "dag-contraction-live-seed"
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "printf 'seed-80da853d-20261222\\n' > \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

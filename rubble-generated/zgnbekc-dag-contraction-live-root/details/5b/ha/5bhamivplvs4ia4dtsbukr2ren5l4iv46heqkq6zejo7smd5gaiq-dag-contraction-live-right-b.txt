@@ -1,0 +1,13 @@
+=== Brick Details: 5bhamiv-dag-contraction-live-right-b ===
+ID:             5bhamivplvs4ia4dtsbukr2ren5l4iv46heqkq6zejo7smd5gaiq-dag-contraction-live-right-b
+Platform:       neutral
+
+Inputs (1):
+  - seed -> c66l25r-dag-contraction-live-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+===========================================================

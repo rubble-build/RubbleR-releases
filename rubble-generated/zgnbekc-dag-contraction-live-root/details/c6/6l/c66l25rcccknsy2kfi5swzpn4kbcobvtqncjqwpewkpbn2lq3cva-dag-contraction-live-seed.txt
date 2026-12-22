@@ -1,0 +1,10 @@
+=== Brick Details: c66l25r-dag-contraction-live-seed ===
+ID:             c66l25rcccknsy2kfi5swzpn4kbcobvtqncjqwpewkpbn2lq3cva-dag-contraction-live-seed
+Platform:       neutral
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+========================================================

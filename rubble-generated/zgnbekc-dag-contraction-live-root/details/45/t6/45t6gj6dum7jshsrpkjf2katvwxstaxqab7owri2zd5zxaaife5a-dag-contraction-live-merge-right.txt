@@ -1,0 +1,14 @@
+=== Brick Details: 45t6gj6-dag-contraction-live-merge-right ===
+ID:             45t6gj6dum7jshsrpkjf2katvwxstaxqab7owri2zd5zxaaife5a-dag-contraction-live-merge-right
+Platform:       neutral
+
+Inputs (2):
+  - b -> 5bhamiv-dag-contraction-live-right-b
+  - a -> pymb45s-dag-contraction-live-right-a
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+===============================================================

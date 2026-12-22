@@ -1,0 +1,14 @@
+=== Brick Details: zgnbekc-dag-contraction-live-root ===
+ID:             zgnbekckhm5ovrbtknwgolz4iexkkvblbs257mmh4jikv76ejw4q-dag-contraction-live-root
+Platform:       neutral
+
+Inputs (2):
+  - right -> 45t6gj6-dag-contraction-live-merge-right
+  - left -> vzw6kkk-dag-contraction-live-merge-left
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+========================================================

@@ -1,0 +1,13 @@
+=== Brick Details: qqvypsf-dag-contraction-live-left-b ===
+ID:             qqvypsfji2y35xil3dsyndsqhwqlpmx3xikxqk52cfret7s6zdeq-dag-contraction-live-left-b
+Platform:       neutral
+
+Inputs (1):
+  - seed -> c66l25r-dag-contraction-live-seed
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (1 line)
+==========================================================
