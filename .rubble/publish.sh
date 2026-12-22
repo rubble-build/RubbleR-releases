@@ -34,7 +34,7 @@ fi
 rubble="${rubble_publish_config[rubble]}"
 remote_store="${rubble_publish_config[remote_store]}"
 
-# First, upload locally available Bricks in one DAG union. Ordinary failures warn and continue.
+# First, upload locally available Bricks in one DAG union. Any upload failure stops publication.
 declare -a _brick_paths=()
 for root in "${rubble_roots[@]}"; do
     _brick_paths+=("${rubble_root_bricks[$root]}")
@@ -44,11 +44,9 @@ if "$rubble" push --depth 0 --expand-opaque \
     printf '[publish] Uploaded %s\n' "${rubble_roots[@]}" >&2
 else
     status=$?
-    if [[ "$status" -eq 130 ]]; then
-        exit "$status"
-    fi
-    printf '[publish] WARNING: upload failed for %s (exit %s); continuing\n' \
+    printf '[publish] ERROR: upload failed for %s (exit %s)\n' \
         "${rubble_roots[*]}" "$status" >&2
+    exit "$status"
 fi
 
 branch="${rubble_publish_config[suggested_branch]}"
