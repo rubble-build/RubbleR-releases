@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "planId": "multi-5ap2wr4n6avnxifliwjz3ernlwiuzn37yuoawndeoq5bysas2lza",
+  "planTitle": "2 bricks: aarch64-linux-42c42rr-rubble-inventory-bundle-import, x86_64-linux-ce53jm2-rubble-inventory-bundle-import",
+  "pipelineId": "e7e781f3-06e6-40ec-a69f-a0ea5822552f",
+  "strategy": "shared",
+  "remoteStore": "default",
+  "wait": true,
+  "suggestedBranch": "runs/e7e781f3-06e6-40ec-a69f-a0ea5822552f",
+  "commitMessage": "Run Rubble workflow for multi-5ap2wr4n6avnxifliwjz3ernlwiuzn37yuoawndeoq5bysas2lza",
+  "generatedRoot": "rubble-generated/multi-5ap2wr4",
+  "generatedTree": "rubble-generated",
+  "managedPaths": [
+    ".github/workflows/rubble.yml",
+    ".rubble/hooks",
+    ".rubble/publish.sh",
+    ".rubble/release.sh",
+    "rubble-generated"
+  ],
+  "roots": [
+    {
+      "id": "42c42rrbdx6uv4ts5dcqbkilwi6jxq2hdgub4zzdgqd2hsda23hq-rubble-inventory-bundle-import",
+      "short": "42c42rr-rubble-inventory-bundle-import",
+      "name": "rubble-inventory-bundle-import",
+      "platform": "aarch64-linux",
+      "brickPath": "rubble-generated/multi-5ap2wr4/store/42/c4/brk-42c42rrbdx6uv4ts5dcqbkilwi6jxq2hdgub4zzdgqd2hsda23hq-rubble-inventory-bundle-import.brick"
+    },
+    {
+      "id": "ce53jm2lyrljix35v34fluchanoruthqv55d5dpykiak6ltkooxa-rubble-inventory-bundle-import",
+      "short": "ce53jm2-rubble-inventory-bundle-import",
+      "name": "rubble-inventory-bundle-import",
+      "platform": "x86_64-linux",
+      "brickPath": "rubble-generated/multi-5ap2wr4/store/ce/53/brk-ce53jm2lyrljix35v34fluchanoruthqv55d5dpykiak6ltkooxa-rubble-inventory-bundle-import.brick"
+    }
+  ],
+  "polling": {
+    "registrationTimeoutSeconds": 300,
+    "registrationIntervalSeconds": 5,
+    "buildTimeoutSeconds": 0,
+    "statusIntervalSeconds": 10
+  },
+  "authentication": {
+    "usesEncryptedLocalFiles": true
+  },
+  "service": {
+    "adapter": "github-actions",
+    "workflowPath": ".github/workflows/rubble.yml",
+    "environment": "rubble-pipeline-e7e781f3-06e6-40ec-a69f-a0ea5822552f"
+  }
+}

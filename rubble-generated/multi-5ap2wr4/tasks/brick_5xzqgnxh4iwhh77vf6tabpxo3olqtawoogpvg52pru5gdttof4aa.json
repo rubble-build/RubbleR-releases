@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_5xzqgnxh4iwhh77vf6tabpxo3olqtawoogpvg52pru5gdttof4aa",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "5xzqgnxh4iwhh77vf6tabpxo3olqtawoogpvg52pru5gdttof4aa-RubbleR.git.partial"
+  ],
+  "members": [
+    "5xzqgnxh4iwhh77vf6tabpxo3olqtawoogpvg52pru5gdttof4aa-RubbleR.git.partial"
+  ],
+  "required_cached": []
+}

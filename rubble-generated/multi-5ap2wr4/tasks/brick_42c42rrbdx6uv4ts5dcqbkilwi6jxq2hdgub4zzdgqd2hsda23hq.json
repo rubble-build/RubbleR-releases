@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_42c42rrbdx6uv4ts5dcqbkilwi6jxq2hdgub4zzdgqd2hsda23hq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "42c42rrbdx6uv4ts5dcqbkilwi6jxq2hdgub4zzdgqd2hsda23hq-rubble-inventory-bundle-import"
+  ],
+  "members": [
+    "42c42rrbdx6uv4ts5dcqbkilwi6jxq2hdgub4zzdgqd2hsda23hq-rubble-inventory-bundle-import"
+  ],
+  "required_cached": []
+}

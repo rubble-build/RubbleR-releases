@@ -1,0 +1,19 @@
+=== Brick Details: ce53jm2-rubble-inventory-bundle-import ===
+ID:             ce53jm2lyrljix35v34fluchanoruthqv55d5dpykiak6ltkooxa-rubble-inventory-bundle-import
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - ld_musl -> wkmpl2h-ld-musl.so
+  - bash -> t2mw5cf-bash
+  - zstd -> 3wwtx5i-zstd
+  - gnu_tar -> lu2mnz4-gnu-tar
+  - coreutils -> 7eur3qz-coreutils
+  - src -> 5xzqgnx-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (38 lines)
+=============================================================
