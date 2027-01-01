@@ -1,0 +1,23 @@
+=== Brick Details: m65gzvw-zlib-glibc-prebuilt-runtime ===
+ID:             m65gzvwsh22otv63d7gqvmyr7yuejtut7r2yme5bsldx72dmvpyq-zlib-glibc-prebuilt-runtime
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (6):
+  - zlib1g_deb -> dkctajv-zlib1g_1.3.dfsg_really1.3.1-1_b1_arm64.deb
+  - cmdaozr-publish-output-directory       [pre-build]
+  - patchelf -> acziqgd-patchelf
+  - binutils -> wekjw6j-binutils
+  - zt7f3pe-stdenv                         [pre-build]
+  - runtime -> jurjcfp-rubble-elf-runtime  [transitive]
+
+Outputs (2):
+  glibc_zlib_runtime, lib
+
+Vars (1):
+  gnu_triple=aarch64-linux-gnu
+
+Actions (2):
+  1. shell (64 lines)
+  2. shell (1 line)
+==========================================================

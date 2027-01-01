@@ -1,0 +1,29 @@
+=== Brick Details: yaarrab-gcc-glibc ===
+ID:             yaarrabmsuzxwund4xgcafs5kgc3jhq6hfifvjfxycc6zhvk3n3q-gcc-glibc
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (8):
+  - cmdaozr-publish-output-directory       [pre-build]
+  - patchelf -> acziqgd-patchelf
+  - binutils -> wekjw6j-binutils
+  - coreutils -> cx5xtre-coreutils
+  - zt7f3pe-stdenv                         [pre-build]
+  - glibc_audit -> k4ozpak-glibc-runtime-audit
+  - gcc_stage -> fhm4tbt-gcc-glibc-prebuilt-stage
+  - runtime -> jurjcfp-rubble-elf-runtime  [transitive]
+
+Outputs (5):
+  glibc_toolchain, bin, include, lib, libexec
+
+Vars (5):
+  gnu_triple=aarch64-linux-gnu
+  has_quadmath=0
+  ld_linux_dir=lib
+  ld_linux_name=ld-linux-aarch64.so.1
+  ld_spec_path=/lib/ld-linux-aarch64%{mbig-endian:_be}%{mabi=ilp32:_ilp32}.so.1
+
+Actions (2):
+  1. shell (376 lines)
+  2. shell (4 lines)
+========================================
