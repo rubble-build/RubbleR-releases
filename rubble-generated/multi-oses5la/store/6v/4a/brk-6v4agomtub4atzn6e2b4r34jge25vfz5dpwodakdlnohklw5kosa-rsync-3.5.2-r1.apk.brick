@@ -1,0 +1,28 @@
+{ "id": "6v4agomtub4atzn6e2b4r34jge25vfz5dpwodakdlnohklw5kosa-rsync-3.5.2-r1.apk"
+, "name": "rsync-3.5.2-r1.apk"
+, "src": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/rsync-3.5.2-r1.apk"
+  , "checksum": "sha256:a8b82b90fdff2869618f011cc8141976a07d0f664cd216ff354e3cf47f8eaffe"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "job_id": "task_7sfl6zcmyon2hiujk6rnjb6qiqqvojiehturxvtlgce2y7vd5b5q",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "owvcj7oisojk63lt4lyvz2dtdcekcgvf7dsv2y4zpcmpnvm6wnma-rsync"
+  ],
+  "members": [
+    "5xevuibjn6wj2mvdt3im7cyhvtgd5dti6jtjn46nxayci23btlcq-libxxhash-0.8.2-r2.apk",
+    "6v4agomtub4atzn6e2b4r34jge25vfz5dpwodakdlnohklw5kosa-rsync-3.5.2-r1.apk",
+    "amtogtc2dyyenzuipdldp4lfy6ign7sn64ljfohqea322d66dr7a-popt-1.19-r4.apk",
+    "vtortajv6ov75amlihlbnbfwnvga4fsajc4fadvizq3pebogr33q-lz4-libs-1.10.0-r0.apk",
+    "owvcj7oisojk63lt4lyvz2dtdcekcgvf7dsv2y4zpcmpnvm6wnma-rsync"
+  ],
+  "required_cached": []
+}

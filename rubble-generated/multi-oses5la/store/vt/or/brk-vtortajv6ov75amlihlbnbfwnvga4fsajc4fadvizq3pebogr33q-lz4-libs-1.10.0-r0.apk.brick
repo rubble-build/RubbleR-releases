@@ -1,0 +1,28 @@
+{ "id": "vtortajv6ov75amlihlbnbfwnvga4fsajc4fadvizq3pebogr33q-lz4-libs-1.10.0-r0.apk"
+, "name": "lz4-libs-1.10.0-r0.apk"
+, "src": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/lz4-libs-1.10.0-r0.apk"
+  , "checksum": "sha256:92e8508c0d3c4115b8039ef333fa0ad0dcd271976ac82554fb3eab1e4b8a4a8e"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

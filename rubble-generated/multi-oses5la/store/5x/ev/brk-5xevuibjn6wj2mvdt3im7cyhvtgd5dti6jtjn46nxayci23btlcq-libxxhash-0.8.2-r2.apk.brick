@@ -1,0 +1,28 @@
+{ "id": "5xevuibjn6wj2mvdt3im7cyhvtgd5dti6jtjn46nxayci23btlcq-libxxhash-0.8.2-r2.apk"
+, "name": "libxxhash-0.8.2-r2.apk"
+, "src": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/libxxhash-0.8.2-r2.apk"
+  , "checksum": "sha256:c4a3ccb2c54fa9f8ae83cd7457984b9fd47b8237560f2930693df16bc2adc877"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

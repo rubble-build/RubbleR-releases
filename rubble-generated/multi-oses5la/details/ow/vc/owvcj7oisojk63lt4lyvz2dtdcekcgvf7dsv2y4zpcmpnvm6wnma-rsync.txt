@@ -1,0 +1,28 @@
+=== Brick Details: owvcj7o-rsync ===
+ID:             owvcj7oisojk63lt4lyvz2dtdcekcgvf7dsv2y4zpcmpnvm6wnma-rsync
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (14):
+  - zstd_libs_apk -> pbgxtcq-zstd-libs-1.6.0-r1.apk
+  - zlib_apk -> 2gmbwm7-zlib-1.4-r0.apk
+  - rsync_apk -> 6v4agom-rsync-3.5.2-r1.apk
+  - cmdaozr-publish-output-directory  [pre-build]
+  - popt_apk -> amtogtc-popt-1.19-r4.apk
+  - patchelf -> acziqgd-patchelf
+  - lz4_libs_apk -> vtortaj-lz4-libs-1.10.0-r0.apk
+  - libxxhash_apk -> 5xevuib-libxxhash-0.8.2-r2.apk
+  - libunistring_apk -> faqk22f-libunistring-1.2-r0.apk
+  - libidn2_apk -> s3pvvtq-libidn2-2.3.7-r0.apk
+  - ld_musl -> x6m3rqy-ld-musl.so     [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+  - collect_libraries -> rt7v3n6-collect-shared-libraries
+  - acl_libs_apk -> 7gwdsqg-acl-libs-2.3.2-r1.apk
+
+Outputs (3):
+  out, bin, lib
+
+Actions (2):
+  1. shell (19 lines)
+  2. shell (2 lines)
+====================================

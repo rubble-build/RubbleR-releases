@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "planId": "multi-oses5lay7nbqz37wdc4g3oubkqslu7juqzybw5eoh3j6xexctspq",
+  "planTitle": "2 bricks: x86_64-linux-m3e3z62-rsync, aarch64-linux-owvcj7o-rsync",
+  "pipelineId": "253e3e8c-2122-4d97-a095-f9bba0105765",
+  "strategy": "shared",
+  "remoteStore": "default",
+  "wait": true,
+  "suggestedBranch": "runs/253e3e8c-2122-4d97-a095-f9bba0105765",
+  "commitMessage": "Run Rubble workflow for multi-oses5lay7nbqz37wdc4g3oubkqslu7juqzybw5eoh3j6xexctspq",
+  "generatedRoot": "rubble-generated/multi-oses5la",
+  "generatedTree": "rubble-generated",
+  "managedPaths": [
+    ".github/workflows/rubble.yml",
+    ".rubble/hooks",
+    ".rubble/publish.sh",
+    ".rubble/release.sh",
+    "rubble-generated"
+  ],
+  "roots": [
+    {
+      "id": "m3e3z62oia3hbqure4vi66g3ryjbgg3rtouoxmi7fczm3avdikwq-rsync",
+      "short": "m3e3z62-rsync",
+      "name": "rsync",
+      "platform": "x86_64-linux",
+      "brickPath": "rubble-generated/multi-oses5la/store/m3/e3/brk-m3e3z62oia3hbqure4vi66g3ryjbgg3rtouoxmi7fczm3avdikwq-rsync.brick"
+    },
+    {
+      "id": "owvcj7oisojk63lt4lyvz2dtdcekcgvf7dsv2y4zpcmpnvm6wnma-rsync",
+      "short": "owvcj7o-rsync",
+      "name": "rsync",
+      "platform": "aarch64-linux",
+      "brickPath": "rubble-generated/multi-oses5la/store/ow/vc/brk-owvcj7oisojk63lt4lyvz2dtdcekcgvf7dsv2y4zpcmpnvm6wnma-rsync.brick"
+    }
+  ],
+  "polling": {
+    "registrationTimeoutSeconds": 300,
+    "registrationIntervalSeconds": 5,
+    "buildTimeoutSeconds": 0,
+    "statusIntervalSeconds": 10
+  },
+  "authentication": {
+    "usesEncryptedLocalFiles": true
+  },
+  "service": {
+    "adapter": "github-actions",
+    "workflowPath": ".github/workflows/rubble.yml",
+    "environment": "rubble-pipeline-253e3e8c-2122-4d97-a095-f9bba0105765"
+  }
+}
