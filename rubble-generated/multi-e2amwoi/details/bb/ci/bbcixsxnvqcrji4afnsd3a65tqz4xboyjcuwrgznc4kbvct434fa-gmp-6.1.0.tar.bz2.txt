@@ -1,0 +1,16 @@
+=== Brick Details: bbcixsx-gmp-6.1.0.tar.bz2 ===
+ID:             bbcixsxnvqcrji4afnsd3a65tqz4xboyjcuwrgznc4kbvct434fa-gmp-6.1.0.tar.bz2
+Platform:       neutral
+
+Sources (1):
+  - [url] https://ftpmirror.gnu.org/gmp/gmp-6.1.0.tar.bz2 (sha256:498449a994ef...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

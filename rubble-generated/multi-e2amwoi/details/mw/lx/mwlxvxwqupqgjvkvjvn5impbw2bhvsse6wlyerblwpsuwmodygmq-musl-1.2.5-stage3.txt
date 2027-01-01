@@ -1,0 +1,27 @@
+=== Brick Details: mwlxvxw-musl-1.2.5-stage3 ===
+ID:             mwlxvxwqupqgjvkvjvn5impbw2bhvsse6wlyerblwpsuwmodygmq-musl-1.2.5-stage3
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - src -> wkjc2gn-musl-1.2.5.tar.gz
+  - binutils -> 5h37we3-binutils-2.30-stage2
+  - gcc -> dv25jur-gcc-4.7-linaro-stage3
+  - tools -> q7pku4w-stage3-tools
+  - linux_headers -> pk5vivf-linux-headers-4.14-stage3
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  ld_musl_name=ld-musl-aarch64.so.1
+  target_triple=aarch64-linux-musl
+  version=1.2.5
+
+Actions (2):
+  1. shell (27 lines)
+  2. shell (9 lines)
+================================================

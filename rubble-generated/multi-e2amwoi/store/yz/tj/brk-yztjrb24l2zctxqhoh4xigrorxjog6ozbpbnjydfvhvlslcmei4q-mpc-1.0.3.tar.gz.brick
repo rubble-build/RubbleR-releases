@@ -1,0 +1,28 @@
+{ "id": "yztjrb24l2zctxqhoh4xigrorxjog6ozbpbnjydfvhvlslcmei4q-mpc-1.0.3.tar.gz"
+, "name": "mpc-1.0.3.tar.gz"
+, "src": {
+    "url": "https://ftpmirror.gnu.org/mpc/mpc-1.0.3.tar.gz"
+  , "checksum": "sha256:617decc6ea09889fb08ede330917a00b16809b8db88c29c31bfbb49cbf88ecc3"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+=== Brick Details: tes2k4w-musl-1.1.24.tar.gz ===
+ID:             tes2k4wmjqz23qpfrnm7era7d7dj6s7662ycsf73c3qofonnfh7q-musl-1.1.24.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://files.bootstrapping.world/musl-1.1.24.tar.gz (sha256:1370c9a812b2...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=================================================

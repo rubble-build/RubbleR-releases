@@ -1,0 +1,28 @@
+{ "id": "3brd43ldgprehufnoyvkqzpvhab7aty7k6up5awprjuxscbskimq-binutils-2.30.tar.xz"
+, "name": "binutils-2.30.tar.xz"
+, "src": {
+    "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.30.tar.xz"
+  , "checksum": "sha256:6e46b8aeae2f727a36f0bd9505e405768a72218f1796f0d09757d45209871ae6"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

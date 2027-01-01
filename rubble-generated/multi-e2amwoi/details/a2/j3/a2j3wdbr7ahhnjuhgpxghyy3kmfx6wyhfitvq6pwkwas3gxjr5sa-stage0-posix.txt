@@ -1,0 +1,21 @@
+=== Brick Details: a2j3wdb-stage0-posix ===
+ID:             a2j3wdbr7ahhnjuhgpxghyy3kmfx6wyhfitvq6pwkwas3gxjr5sa-stage0-posix
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - stage0_src -> 5q5zbfu-stage0-posix-source
+  - mescc_tools -> x362qpi-mescc-tools-stage0  [transitive]
+  - mescc_tools_extra -> xnend7c-mescc-tools-extra-stage0  [transitive]
+
+Outputs (2):
+  bin, m2libc
+
+Vars (2):
+  arch_dir=AMD64
+  seed_arch=amd64
+
+Actions (2):
+  1. shell (6 lines)
+  2. shell (9 lines)
+===========================================

@@ -1,0 +1,21 @@
+=== Brick Details: ns3ftk5-stage0-posix ===
+ID:             ns3ftk5lfol3v6qj3mojb4c5d7u7owegdcd4exbcnfnfsfp5n3ya-stage0-posix
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (3):
+  - stage0_src -> 5q5zbfu-stage0-posix-source
+  - mescc_tools -> cz37pvw-mescc-tools-stage0  [transitive]
+  - mescc_tools_extra -> 6y5zipr-mescc-tools-extra-stage0  [transitive]
+
+Outputs (2):
+  bin, m2libc
+
+Vars (2):
+  arch_dir=AArch64
+  seed_arch=aarch64
+
+Actions (2):
+  1. shell (6 lines)
+  2. shell (9 lines)
+===========================================

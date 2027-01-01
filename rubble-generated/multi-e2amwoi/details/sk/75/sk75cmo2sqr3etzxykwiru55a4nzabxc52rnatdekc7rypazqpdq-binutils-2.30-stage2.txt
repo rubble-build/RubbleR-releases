@@ -1,0 +1,39 @@
+=== Brick Details: sk75cmo-binutils-2.30-stage2 ===
+ID:             sk75cmo2sqr3etzxykwiru55a4nzabxc52rnatdekc7rypazqpdq-binutils-2.30-stage2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (14):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - stage0 -> a2j3wdb-stage0-posix
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+  - make -> t2qdfpo-make-3.82-stage2
+  - patch -> sfxyo3x-patch-2.5.9-stage2
+  - tar -> wkf2wej-tar-1.12-stage2
+  - dash -> zpqpq5i-dash-0.5.12-stage2
+  - sed -> 3xu4wps-sed-4.0.9-stage2
+  - coreutils -> svktgjr-coreutils-5.0-stage2
+  - m4 -> tpcwxvp-m4-1.4.7-stage2
+  - grep -> jf474k7-grep-2.4-stage2
+  - gawk -> mn7xdao-gawk-3.0.4-stage2
+  - diffutils -> zyn4pbn-diffutils-2.7-stage2
+  - src -> 3brd43l-binutils-2.30.tar.xz
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (4):
+  gnu_triple=x86_64-unknown-linux-gnu
+  musl_triple=x86_64-unknown-linux-musl
+  short_musl_triple=x86_64-linux-musl
+  version=2.30
+
+Actions (4):
+  1. write -> bu-probe.s
+  2. shell (15 lines)
+  3. shell (33 lines)
+  4. shell (19 lines)
+===================================================

@@ -1,0 +1,28 @@
+{ "id": "vkt2psilmzfnmh55j2i3iv5gowhmr5nilr26j7gd2gmfpseyuwna-patch-2.5.9.tar.gz"
+, "name": "patch-2.5.9.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/patch/patch-2.5.9.tar.gz"
+  , "checksum": "sha256:ecb5c6469d732bcf01d6ec1afe9e64f1668caba5bfdb103c28d7f537ba3cdb8a"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

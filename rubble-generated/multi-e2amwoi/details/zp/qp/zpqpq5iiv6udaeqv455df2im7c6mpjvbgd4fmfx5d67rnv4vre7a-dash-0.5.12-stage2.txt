@@ -1,0 +1,25 @@
+=== Brick Details: zpqpq5i-dash-0.5.12-stage2 ===
+ID:             zpqpq5iiv6udaeqv455df2im7c6mpjvbgd4fmfx5d67rnv4vre7a-dash-0.5.12-stage2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> qenci5o-dash-0.5.12.tar.gz
+  - stage0 -> a2j3wdb-stage0-posix
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+  - patch -> sfxyo3x-patch-2.5.9-stage2
+  - gzip -> mufd6ie-gzip-1.2.4-stage2
+  - tar -> wkf2wej-tar-1.12-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=0.5.12
+
+Actions (3):
+  1. shell (23 lines)
+  2. shell (20 lines)
+  3. shell (2 lines)
+=================================================

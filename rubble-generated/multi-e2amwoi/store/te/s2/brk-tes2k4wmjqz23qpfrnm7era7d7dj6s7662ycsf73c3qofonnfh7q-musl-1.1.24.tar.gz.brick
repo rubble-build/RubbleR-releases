@@ -1,0 +1,28 @@
+{ "id": "tes2k4wmjqz23qpfrnm7era7d7dj6s7662ycsf73c3qofonnfh7q-musl-1.1.24.tar.gz"
+, "name": "musl-1.1.24.tar.gz"
+, "src": {
+    "url": "https://files.bootstrapping.world/musl-1.1.24.tar.gz"
+  , "checksum": "sha256:1370c9a812b2cf2a7d92802510cca0058cc37e66a7bedd70051f0a34015022a3"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

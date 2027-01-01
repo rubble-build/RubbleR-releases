@@ -1,0 +1,28 @@
+{ "id": "3oy6hvsmbqksbezfn53rrp54amzkxqqakytuvr66cfac6ouhkphq-findutils-4.2.33.tar.gz"
+, "name": "findutils-4.2.33.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/findutils/findutils-4.2.33.tar.gz"
+  , "checksum": "sha256:813cd9405aceec5cfecbe96400d01e90ddad7b512d3034487176ce5258ab0f78"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

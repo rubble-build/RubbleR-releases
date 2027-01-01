@@ -1,0 +1,29 @@
+=== Brick Details: 6pretg7-zstd-1.5.7 ===
+ID:             6pretg7c332b7pujuxe5hwc44fxfqu3oaocvymrcybiqitfnbrrq-zstd-1.5.7
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (6):
+  - src -> 36zrwxd-zstd-1.5.7.tar.gz
+  - b7zussi-full-source-validate-build-jobs  [pre-build]
+  - tools -> q7pku4w-stage3-tools
+  - runtime -> 6vqf7jh-musl-1.2.5-runtime    [transitive]
+  - toolchain -> unrrdlh-gcc-14.2.0-musl
+  - coreutils -> qckvctw-coreutils-9.12-musl
+
+Outputs (4):
+  out, bin, env, lib
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  elf_machine=AArch64
+  ld_musl_name=ld-musl-aarch64.so.1
+  version=1.5.7
+
+Actions (3):
+  1. shell (21 lines)
+  2. shell (42 lines)
+  3. shell (64 lines)
+=========================================

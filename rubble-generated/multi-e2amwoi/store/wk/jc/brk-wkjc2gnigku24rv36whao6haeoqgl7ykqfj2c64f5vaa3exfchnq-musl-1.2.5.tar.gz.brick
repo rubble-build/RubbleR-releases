@@ -1,0 +1,28 @@
+{ "id": "wkjc2gnigku24rv36whao6haeoqgl7ykqfj2c64f5vaa3exfchnq-musl-1.2.5.tar.gz"
+, "name": "musl-1.2.5.tar.gz"
+, "src": {
+    "url": "https://files.bootstrapping.world/musl-1.2.5.tar.gz"
+  , "checksum": "sha256:a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

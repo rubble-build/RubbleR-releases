@@ -1,0 +1,23 @@
+=== Brick Details: 547c6jl-mes.git ===
+ID:             547c6jl5ql7ga4fnqdxlzaf5glmhvmtdh33xb2iz54al6anjpfeq-mes.git
+Platform:       neutral
+
+Sources (1):
+  - [repo] https://github.com/rubble-build/mes.git @ 979109982895
+
+Inputs (2):
+  - rubble_src_checkout -> tl62xl2-rubble-src-checkout  [transitive]
+  - rubble_canonical_script -> odqbahe-rubble-canonical-script
+
+Outputs (3):
+  dir, archive__impure__, script
+
+Env:
+  impure-env: RUBBLE_SRC_FETCH_MODE
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (30 lines)
+======================================

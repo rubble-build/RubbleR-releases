@@ -1,0 +1,22 @@
+=== Brick Details: pp5sdut-make-3.82-stage2 ===
+ID:             pp5sdutlcsrmglklb5fl72c3l2u3qg4merx6lnqh7i3r3hrgfroq-make-3.82-stage2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> ppwxkyp-make-3.82.tar.bz2
+  - stage0 -> ns3ftk5-stage0-posix
+  - tcc -> iierl5h-tcc-0.9.27-musl-stage1
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=3.82
+
+Actions (3):
+  1. shell (14 lines)
+  2. shell (40 lines)
+  3. shell (5 lines)
+===============================================

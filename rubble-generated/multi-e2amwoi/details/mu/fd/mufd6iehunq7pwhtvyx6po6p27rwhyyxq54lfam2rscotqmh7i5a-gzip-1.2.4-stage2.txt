@@ -1,0 +1,22 @@
+=== Brick Details: mufd6ie-gzip-1.2.4-stage2 ===
+ID:             mufd6iehunq7pwhtvyx6po6p27rwhyyxq54lfam2rscotqmh7i5a-gzip-1.2.4-stage2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> qrcan3i-gzip-1.2.4.tar.gz
+  - stage0 -> a2j3wdb-stage0-posix
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+  - make -> t2qdfpo-make-3.82-stage2
+  - patch -> sfxyo3x-patch-2.5.9-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=1.2.4
+
+Actions (1):
+  1. shell (27 lines)
+================================================

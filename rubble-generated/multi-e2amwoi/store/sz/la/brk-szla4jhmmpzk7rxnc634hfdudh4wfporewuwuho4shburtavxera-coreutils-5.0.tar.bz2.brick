@@ -1,0 +1,28 @@
+{ "id": "szla4jhmmpzk7rxnc634hfdudh4wfporewuwuho4shburtavxera-coreutils-5.0.tar.bz2"
+, "name": "coreutils-5.0.tar.bz2"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/coreutils/coreutils-5.0.tar.bz2"
+  , "checksum": "sha256:c25b36b8af6e0ad2a875daf4d6196bd0df28a62be7dd252e5f99a4d5d7288d95"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

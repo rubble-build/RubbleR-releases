@@ -1,0 +1,25 @@
+=== Brick Details: 7b2brd5-dash-0.5.12-stage2 ===
+ID:             7b2brd5n7p5bo36vb4qycaespgezvbvlw4vkr7ajs4zdw5gp5cqq-dash-0.5.12-stage2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> qenci5o-dash-0.5.12.tar.gz
+  - stage0 -> ns3ftk5-stage0-posix
+  - tcc -> iierl5h-tcc-0.9.27-musl-stage1
+  - patch -> 4mpzyd2-patch-2.5.9-stage2
+  - gzip -> 2lqduz6-gzip-1.2.4-stage2
+  - tar -> y6sk4o4-tar-1.12-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=0.5.12
+
+Actions (3):
+  1. shell (23 lines)
+  2. shell (20 lines)
+  3. shell (2 lines)
+=================================================

@@ -1,0 +1,38 @@
+=== Brick Details: eiw34el-tcc-0.9.27-musl-stage1 ===
+ID:             eiw34eluy7kdwtof42pb7gmvvmh4qmpb4fir7vkit3h3eiencuma-tcc-0.9.27-musl-stage1
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - tcc_src -> gqqrp57-tcc-0.9.27.tar.bz2
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - musl_src -> tes2k4w-musl-1.1.24.tar.gz
+  - stage0 -> a2j3wdb-stage0-posix
+  - simple_patch -> 33be25e-simple-patch-stage1
+  - tcc26 -> gs4tdwo-tcc-0.9.26-stage1
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (5):
+  musl_arch=x86_64
+  musl_version=1.1.24
+  shpack_arch=amd64
+  tcc_target_arch=X86_64
+  tcc_version=0.9.27
+
+Actions (10):
+  1. write -> probe.c
+  2. shell (43 lines)
+  3. shell (10 lines)
+  4. shell (9 lines)
+  5. shell (17 lines)
+  6. shell (68 lines)
+  7. shell (3 lines)
+  8. shell (2 lines)
+  9. shell (17 lines)
+  10. shell (8 lines)
+=====================================================

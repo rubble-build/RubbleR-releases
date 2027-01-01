@@ -1,0 +1,30 @@
+{ "id": "b7zussidu5inaluquhunrq2mpqkcbeaemlxtqnd3l2jdr4kssfeq-full-source-validate-build-jobs"
+, "name": "full-source-validate-build-jobs"
+, "rubble_home": "/var/lib/rubble"
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "script" }
+  ]
+, "builder": [
+    { "write": {
+    "output": "script"
+  , "template": "{body}"
+  , "values": {
+      "body": {
+      "checksum": "sha256:a042e13f0ee7ea64dab774416084c63873cd7d586540603d9e1a1ba991c643ac"
+      , "value": [
+        "KLUv/WQvAI0GADINKxUQfQwv3uzbcn26WNED9vb1TAAAAYDADhxwSBfHp/I/YJI0+g9M0/PwbNfoDBnWC7uF1"
+      , "/KLUoyUEy/VsfoL+Wj5NW2/P2Jb9l3Cx6uJ/ieOrogR4wSgoh/H/z8Asy8QwqM0af4Dws5IT04I1bukGbv/QP"
+      , "4JAjS1HZ81/XD8M6qiNcw+erM1S8fyn+haP13D7Nz9AHgXpz1dxu14uqxdjmhNnqxL3i+hKkl/PwQMAB4jzm7"
+      , "Cl8lchFkztOTkpwMZptqUVmeENMH3wck5FaoMAER8WA=="
+      ]
+    , "format": "compressed-text"
+      }
+    }
+  }
+}
+  ]
+}

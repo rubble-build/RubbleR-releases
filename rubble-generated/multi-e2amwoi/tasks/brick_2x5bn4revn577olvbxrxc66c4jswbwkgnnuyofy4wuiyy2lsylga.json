@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_2x5bn4revn577olvbxrxc66c4jswbwkgnnuyofy4wuiyy2lsylga",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "2x5bn4revn577olvbxrxc66c4jswbwkgnnuyofy4wuiyy2lsylga-linux-headers-6.12-stage4"
+  ],
+  "members": [
+    "2x5bn4revn577olvbxrxc66c4jswbwkgnnuyofy4wuiyy2lsylga-linux-headers-6.12-stage4"
+  ],
+  "required_cached": []
+}

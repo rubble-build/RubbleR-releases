@@ -1,0 +1,29 @@
+=== Brick Details: 2ep2t6c-zstd-1.5.7 ===
+ID:             2ep2t6cswv64rzaqnyndkfclljoqmanl7pe42i4t4znkhp6z2ylq-zstd-1.5.7
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (6):
+  - src -> 36zrwxd-zstd-1.5.7.tar.gz
+  - b7zussi-full-source-validate-build-jobs  [pre-build]
+  - tools -> mwkjwbf-stage3-tools
+  - runtime -> hjn32au-musl-1.2.5-runtime    [transitive]
+  - toolchain -> 45kv4jo-gcc-14.2.0-musl
+  - coreutils -> iu36d2q-coreutils-9.12-musl
+
+Outputs (4):
+  out, bin, env, lib
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  elf_machine=Advanced Micro Devices X86-64
+  ld_musl_name=ld-musl-x86_64.so.1
+  version=1.5.7
+
+Actions (3):
+  1. shell (21 lines)
+  2. shell (42 lines)
+  3. shell (64 lines)
+=========================================

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "job_id": "task_ldgveupqppiemd6zjetfepdekjjabv5kmhhsh7svzpx2wi3yvitq",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "547c6jl5ql7ga4fnqdxlzaf5glmhvmtdh33xb2iz54al6anjpfeq-mes.git",
+    "hzs5mpqvgma2vre24pmtl4lme22sfd6lhybkxl6fto3g5x343ntq-live-bootstrap-recipes-stage1",
+    "fuc5uhkymdmcvr4tvomi7osqbl4wtaf75fw4oishgq5vxg7qmfjq-shpack-recipes-stage1"
+  ],
+  "members": [
+    "547c6jl5ql7ga4fnqdxlzaf5glmhvmtdh33xb2iz54al6anjpfeq-mes.git",
+    "tgln7q3kwfm5a4excfmguj6dwdwqmsofi32qhulpuh4homccckjq-live-bootstrap.git",
+    "hzs5mpqvgma2vre24pmtl4lme22sfd6lhybkxl6fto3g5x343ntq-live-bootstrap-recipes-stage1",
+    "xsahabxbrrzwwlacjlvomkg7n3qg23f7hqicslhnimpd4zj4sbaq-shpack.git",
+    "fuc5uhkymdmcvr4tvomi7osqbl4wtaf75fw4oishgq5vxg7qmfjq-shpack-recipes-stage1"
+  ],
+  "required_cached": []
+}

@@ -1,0 +1,38 @@
+=== Brick Details: iierl5h-tcc-0.9.27-musl-stage1 ===
+ID:             iierl5hbzr2x3fadle4vnuqyghnrxq43c5voyfr2ib3cuyb5ojra-tcc-0.9.27-musl-stage1
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - tcc_src -> gqqrp57-tcc-0.9.27.tar.bz2
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - musl_src -> tes2k4w-musl-1.1.24.tar.gz
+  - stage0 -> ns3ftk5-stage0-posix
+  - simple_patch -> mcfotsf-simple-patch-stage1
+  - tcc26 -> nyziqkq-tcc-0.9.26-stage1
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (5):
+  musl_arch=aarch64
+  musl_version=1.1.24
+  shpack_arch=aarch64
+  tcc_target_arch=ARM64
+  tcc_version=0.9.27
+
+Actions (10):
+  1. write -> probe.c
+  2. shell (43 lines)
+  3. shell (14 lines)
+  4. shell (9 lines)
+  5. shell (20 lines)
+  6. shell (68 lines)
+  7. shell (3 lines)
+  8. shell (2 lines)
+  9. shell (17 lines)
+  10. shell (8 lines)
+=====================================================

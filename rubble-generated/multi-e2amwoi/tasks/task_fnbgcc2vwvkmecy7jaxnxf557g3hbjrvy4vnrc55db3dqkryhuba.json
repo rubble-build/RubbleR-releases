@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "job_id": "task_fnbgcc2vwvkmecy7jaxnxf557g3hbjrvy4vnrc55db3dqkryhuba",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "sk75cmo2sqr3etzxykwiru55a4nzabxc52rnatdekc7rypazqpdq-binutils-2.30-stage2",
+    "mwkjwbfd6ttqso6fbud3osanctaimjpjo53qzfewn5cpmviaousa-stage3-tools",
+    "goky5yg6ns4w4ouot72bmr75kdy43u433cgo5hzin6enuf6d4avq-coreutils-5.0-extra-stage4",
+    "vw2zr46ksvkaf5p3gipt5vum4db6iggcg3x7cmxfaj4jdshlfoqa-musl-1.2.5-stage3",
+    "jl2v3bglnn56zmb2cjke765bi6dj2drks3spmt5r35dl675uzoxa-gcc-9.5.0-stage3"
+  ],
+  "members": [
+    "m6kxagx5aggcqhy2iwq3oe2sgqd5n6tkbc634zamld74gw2o6rdq-bzip2-1.0.8-stage2",
+    "svktgjrc3325lquehfo6tvvptdp2f47bkdhm74f7hree7xxv4ojq-coreutils-5.0-stage2",
+    "jf474k7ttz5vzrlkp4jwu2kgbfxgwpyu7vo3szww42bwcafeeqza-grep-2.4-stage2",
+    "mn7xdaoaaxmb5bzqkiwblxyvxmc7dp734ek5i3k6qoshsvumk6vq-gawk-3.0.4-stage2",
+    "tpcwxvp77w7nqpifxjqtnqmnsvfjed7okddvqjaukyhatwsch2va-m4-1.4.7-stage2",
+    "ugsqr42fuoopfiolpn5dwseddbt76arzciywjgiinjdy4fncw25a-findutils-4.2.33-stage2",
+    "zyn4pbnz4vcr7gn2a6sesb6rnd6xgnwuapcohdfgkfjnnriouv7q-diffutils-2.7-stage2",
+    "sk75cmo2sqr3etzxykwiru55a4nzabxc52rnatdekc7rypazqpdq-binutils-2.30-stage2",
+    "yjgfjuaovulz43o3fy5x5khopvmbc7fdk5yksrusgysjc2thhkea-stage2-tools",
+    "lewv4z5kfec62edk7tmtkpvktzgmlzrdjr7fyxj7hascti36234a-gmp-4.3.2-stage3",
+    "ix7ndeukr3yx4gsmkxcikryue2ebiochdahyfo65a26mgbbfaora-mpfr-2.4.2-stage3",
+    "6d3mzviapkzm7izxrcnphvarzpgttxulsfea3w4jeatyjcskgc3q-mpc-1.0.3-stage3",
+    "nrvfkwf5stu625gjolttxignnolnzexfczbjip3rdzpgab3viotq-gcc-4.7-linaro-stage3",
+    "hr6453mkzeqwct3qhsmw4i7pwub2mo6egr27a4t3m22tabuh27uq-xz-5.6.4-stage3",
+    "wrq3qsf7tsxniifsqvpz4grjezkzzeathlcwetnnpg63sruvp6pq-bash-5.2.15-stage3",
+    "ztjvymlzk22f7lhjxo7dv5nesxqkshpmmjbamxny2jsa5xe6uysa-make-4.2.1-stage3",
+    "bpf5gywuk2gozxlxruglf76rf2nbpctpqspkkdhmondjvwgv5h5q-bzip2-1.0.8-stage3",
+    "ehmarkh7gbcza223do76afavmytvt7arew3vzsrxez3soqvyxx5a-tar-1.34-stage3",
+    "af5tlcuz32rj3qxl2arlsxdwql7s7ea7nzddduv4jkz3kkpe7sbq-sed-4.8-stage3",
+    "mwkjwbfd6ttqso6fbud3osanctaimjpjo53qzfewn5cpmviaousa-stage3-tools",
+    "goky5yg6ns4w4ouot72bmr75kdy43u433cgo5hzin6enuf6d4avq-coreutils-5.0-extra-stage4",
+    "wymvbdmxfan7tavbcwa7foewgujqsmx76wr6h6ovmvspnlxhhptq-linux-headers-4.14-stage3",
+    "vw2zr46ksvkaf5p3gipt5vum4db6iggcg3x7cmxfaj4jdshlfoqa-musl-1.2.5-stage3",
+    "jl2v3bglnn56zmb2cjke765bi6dj2drks3spmt5r35dl675uzoxa-gcc-9.5.0-stage3"
+  ],
+  "required_cached": []
+}

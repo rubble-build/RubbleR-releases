@@ -1,0 +1,16 @@
+=== Brick Details: xtvjqm2-m4-1.4.7.tar.bz2 ===
+ID:             xtvjqm2kj72ok7an4zrk6nn2l6jy3qp6tdy5v4pre6gz5ipqp2ja-m4-1.4.7.tar.bz2
+Platform:       neutral
+
+Sources (1):
+  - [url] https://mirrors.kernel.org/gnu/m4/m4-1.4.7.tar.bz2 (sha256:a88f3ddaa7c8...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===============================================

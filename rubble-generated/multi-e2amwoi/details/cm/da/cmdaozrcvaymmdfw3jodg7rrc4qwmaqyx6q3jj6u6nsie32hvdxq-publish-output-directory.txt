@@ -1,0 +1,10 @@
+=== Brick Details: cmdaozr-publish-output-directory ===
+ID:             cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory
+Platform:       neutral
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+=======================================================

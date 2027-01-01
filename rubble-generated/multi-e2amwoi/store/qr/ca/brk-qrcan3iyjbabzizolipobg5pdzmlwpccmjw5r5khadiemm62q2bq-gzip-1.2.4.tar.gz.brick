@@ -1,0 +1,28 @@
+{ "id": "qrcan3iyjbabzizolipobg5pdzmlwpccmjw5r5khadiemm62q2bq-gzip-1.2.4.tar.gz"
+, "name": "gzip-1.2.4.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/gzip/gzip-1.2.4.tar.gz"
+  , "checksum": "sha256:1ca41818a23c9c59ef1d5e1d00c0d5eaa2285d931c0fb059637d7c0cc02ad967"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_r4czt3gbzhl677qs6tbtvi4i5qkwuypq3sxstv6zgzp6xt3duq7a",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "r4czt3gbzhl677qs6tbtvi4i5qkwuypq3sxstv6zgzp6xt3duq7a-linux-6.12.tar.xz"
+  ],
+  "members": [
+    "r4czt3gbzhl677qs6tbtvi4i5qkwuypq3sxstv6zgzp6xt3duq7a-linux-6.12.tar.xz"
+  ],
+  "required_cached": []
+}

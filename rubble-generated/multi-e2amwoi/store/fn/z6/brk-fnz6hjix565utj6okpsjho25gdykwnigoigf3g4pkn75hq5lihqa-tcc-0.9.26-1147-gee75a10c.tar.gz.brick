@@ -1,0 +1,28 @@
+{ "id": "fnz6hjix565utj6okpsjho25gdykwnigoigf3g4pkn75hq5lihqa-tcc-0.9.26-1147-gee75a10c.tar.gz"
+, "name": "tcc-0.9.26-1147-gee75a10c.tar.gz"
+, "src": {
+    "url": "https://lilypond.org/janneke/tcc/tcc-0.9.26-1147-gee75a10c.tar.gz"
+  , "checksum": "sha256:6b8cbd0a5fed0636d4f0f763a603247bc1935e206e1cc5bda6a2818bab6e819f"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

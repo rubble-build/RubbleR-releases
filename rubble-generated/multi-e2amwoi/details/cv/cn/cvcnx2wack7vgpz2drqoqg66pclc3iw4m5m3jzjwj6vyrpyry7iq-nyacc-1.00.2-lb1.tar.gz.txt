@@ -1,0 +1,16 @@
+=== Brick Details: cvcnx2w-nyacc-1.00.2-lb1.tar.gz ===
+ID:             cvcnx2wack7vgpz2drqoqg66pclc3iw4m5m3jzjwj6vyrpyry7iq-nyacc-1.00.2-lb1.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://github.com/Googulator/nyacc/releases/download/V1.00.2-lb1/nyacc-1.00.2-lb1.tar.gz (sha256:708c943f89c9...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+======================================================

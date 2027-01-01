@@ -1,0 +1,22 @@
+=== Brick Details: 2lqduz6-gzip-1.2.4-stage2 ===
+ID:             2lqduz6fnuborn76pmspyitfcmu7wdssxmh7cuafwh5cggkktfzq-gzip-1.2.4-stage2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> qrcan3i-gzip-1.2.4.tar.gz
+  - stage0 -> ns3ftk5-stage0-posix
+  - tcc -> iierl5h-tcc-0.9.27-musl-stage1
+  - make -> pp5sdut-make-3.82-stage2
+  - patch -> 4mpzyd2-patch-2.5.9-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=1.2.4
+
+Actions (1):
+  1. shell (27 lines)
+================================================

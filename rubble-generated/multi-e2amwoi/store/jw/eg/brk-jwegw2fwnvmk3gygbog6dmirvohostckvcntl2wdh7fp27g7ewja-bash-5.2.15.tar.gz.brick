@@ -1,0 +1,28 @@
+{ "id": "jwegw2fwnvmk3gygbog6dmirvohostckvcntl2wdh7fp27g7ewja-bash-5.2.15.tar.gz"
+, "name": "bash-5.2.15.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/bash/bash-5.2.15.tar.gz"
+  , "checksum": "sha256:13720965b5f4fc3a0d4b61dd37e7565c741da9a5be24edc2ae00182fc1b3588c"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

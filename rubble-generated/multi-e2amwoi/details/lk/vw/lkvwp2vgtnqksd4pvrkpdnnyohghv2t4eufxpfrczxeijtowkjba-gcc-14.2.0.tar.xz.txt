@@ -1,0 +1,16 @@
+=== Brick Details: lkvwp2v-gcc-14.2.0.tar.xz ===
+ID:             lkvwp2vgtnqksd4pvrkpdnnyohghv2t4eufxpfrczxeijtowkjba-gcc-14.2.0.tar.xz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://ftp.gnu.org/gnu/gcc/gcc-14.2.0/gcc-14.2.0.tar.xz (sha256:a7b39bc69cbf...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

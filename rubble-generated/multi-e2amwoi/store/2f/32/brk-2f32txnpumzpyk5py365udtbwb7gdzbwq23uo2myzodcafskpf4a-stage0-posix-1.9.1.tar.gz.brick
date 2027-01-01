@@ -1,0 +1,28 @@
+{ "id": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+, "name": "stage0-posix-1.9.1.tar.gz"
+, "src": {
+    "url": "https://github.com/oriansj/stage0-posix/releases/download/Release_1.9.1/stage0-posix-1.9.1.tar.gz"
+  , "checksum": "sha256:f4fdda675de90ab034fd3467ef43cddff61b3d372f8e0e5c2d25d145f224226f"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

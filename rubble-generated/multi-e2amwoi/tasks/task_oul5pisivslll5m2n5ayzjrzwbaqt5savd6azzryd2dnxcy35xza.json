@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "job_id": "task_oul5pisivslll5m2n5ayzjrzwbaqt5savd6azzryd2dnxcy35xza",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "eiw34eluy7kdwtof42pb7gmvvmh4qmpb4fir7vkit3h3eiencuma-tcc-0.9.27-musl-stage1",
+    "t2qdfpoclsnbfsttncur5trgdafei6bjjzjyje3stghmrgzar5oq-make-3.82-stage2",
+    "sfxyo3x24vuulkdyhsh3h7vt5bzueuwdvnepi3zpp5hcaia2owpq-patch-2.5.9-stage2",
+    "mufd6iehunq7pwhtvyx6po6p27rwhyyxq54lfam2rscotqmh7i5a-gzip-1.2.4-stage2",
+    "wkf2wejvbawawmcvwqxkpe5sbpeofmqktqqt62u2omuhbk6kzzxq-tar-1.12-stage2",
+    "zpqpq5iiv6udaeqv455df2im7c6mpjvbgd4fmfx5d67rnv4vre7a-dash-0.5.12-stage2",
+    "3xu4wpse3j4tbyznytu5dni3fmk3cp6w5rhxcof53mbqpklskcra-sed-4.0.9-stage2"
+  ],
+  "members": [
+    "33be25e4rflvwfphchnsaweeldygd5xfr5dryvbpi6grq6wn55xq-simple-patch-stage1",
+    "wucxgj52hopskfgepglrtm2jnyspg45p22vlyvbzcmbi5q6vvyca-mes-0.28-stage1",
+    "z556ylxrsjievb6ppps3tkduwysc35wjv56yiniuip4hg6ddpwdq-tcc-0.9.26-mes-stage1",
+    "gs4tdwoxz5bi6zpjyudi7w6d3qn3tfmcembejqvsonvgkglx3cca-tcc-0.9.26-stage1",
+    "eiw34eluy7kdwtof42pb7gmvvmh4qmpb4fir7vkit3h3eiencuma-tcc-0.9.27-musl-stage1",
+    "t2qdfpoclsnbfsttncur5trgdafei6bjjzjyje3stghmrgzar5oq-make-3.82-stage2",
+    "sfxyo3x24vuulkdyhsh3h7vt5bzueuwdvnepi3zpp5hcaia2owpq-patch-2.5.9-stage2",
+    "mufd6iehunq7pwhtvyx6po6p27rwhyyxq54lfam2rscotqmh7i5a-gzip-1.2.4-stage2",
+    "wkf2wejvbawawmcvwqxkpe5sbpeofmqktqqt62u2omuhbk6kzzxq-tar-1.12-stage2",
+    "zpqpq5iiv6udaeqv455df2im7c6mpjvbgd4fmfx5d67rnv4vre7a-dash-0.5.12-stage2",
+    "3xu4wpse3j4tbyznytu5dni3fmk3cp6w5rhxcof53mbqpklskcra-sed-4.0.9-stage2"
+  ],
+  "required_cached": []
+}

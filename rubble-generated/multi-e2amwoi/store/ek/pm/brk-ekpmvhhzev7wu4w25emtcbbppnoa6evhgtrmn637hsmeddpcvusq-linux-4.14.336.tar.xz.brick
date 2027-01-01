@@ -1,0 +1,28 @@
+{ "id": "ekpmvhhzev7wu4w25emtcbbppnoa6evhgtrmn637hsmeddpcvusq-linux-4.14.336.tar.xz"
+, "name": "linux-4.14.336.tar.xz"
+, "src": {
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.14.336.tar.xz"
+  , "checksum": "sha256:0820fdb7971c6974338081c11fbf2dc869870501e7bdcac4d0ed58ba1f57b61c"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+=== Brick Details: 6d7uxkf-mpfr-2.4.2.tar.gz ===
+ID:             6d7uxkfasmhowj6xcjs5tafpifxl67k4vanaefv6jmss6hvkk65a-mpfr-2.4.2.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://ftp.gnu.org/gnu/mpfr/mpfr-2.4.2.tar.gz (sha256:246d7e184048...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

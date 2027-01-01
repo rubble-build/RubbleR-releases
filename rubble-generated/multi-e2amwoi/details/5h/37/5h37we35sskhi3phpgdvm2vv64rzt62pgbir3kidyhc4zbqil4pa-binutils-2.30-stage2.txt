@@ -1,0 +1,40 @@
+=== Brick Details: 5h37we3-binutils-2.30-stage2 ===
+ID:             5h37we35sskhi3phpgdvm2vv64rzt62pgbir3kidyhc4zbqil4pa-binutils-2.30-stage2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (14):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - stage0 -> ns3ftk5-stage0-posix
+  - tcc -> iierl5h-tcc-0.9.27-musl-stage1
+  - make -> pp5sdut-make-3.82-stage2
+  - patch -> 4mpzyd2-patch-2.5.9-stage2
+  - tar -> y6sk4o4-tar-1.12-stage2
+  - dash -> 7b2brd5-dash-0.5.12-stage2
+  - sed -> zabfcsf-sed-4.0.9-stage2
+  - coreutils -> b67jrco-coreutils-5.0-stage2
+  - m4 -> tq72kfa-m4-1.4.7-stage2
+  - grep -> wu3tflx-grep-2.4-stage2
+  - gawk -> kjn3ue4-gawk-3.0.4-stage2
+  - diffutils -> zs3ljh5-diffutils-2.7-stage2
+  - src -> 3brd43l-binutils-2.30.tar.xz
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (4):
+  gnu_triple=aarch64-unknown-linux-gnu
+  musl_triple=aarch64-unknown-linux-musl
+  short_musl_triple=aarch64-linux-musl
+  version=2.30
+
+Actions (5):
+  1. write -> bu-probe.s
+  2. shell (15 lines)
+  3. shell (6 lines)
+  4. shell (33 lines)
+  5. shell (19 lines)
+===================================================

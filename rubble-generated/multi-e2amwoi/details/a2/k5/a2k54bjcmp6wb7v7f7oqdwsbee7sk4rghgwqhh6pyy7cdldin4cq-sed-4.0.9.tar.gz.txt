@@ -1,0 +1,16 @@
+=== Brick Details: a2k54bj-sed-4.0.9.tar.gz ===
+ID:             a2k54bjcmp6wb7v7f7oqdwsbee7sk4rghgwqhh6pyy7cdldin4cq-sed-4.0.9.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://mirrors.kernel.org/gnu/sed/sed-4.0.9.tar.gz (sha256:c36587479418...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===============================================

@@ -1,0 +1,13 @@
+=== Brick Details: fuc5uhk-shpack-recipes-stage1 ===
+ID:             fuc5uhkymdmcvr4tvomi7osqbl4wtaf75fw4oishgq5vxg7qmfjq-shpack-recipes-stage1
+Platform:       neutral
+
+Inputs (1):
+  - src -> xsahabx-shpack.git  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (38 lines)
+====================================================

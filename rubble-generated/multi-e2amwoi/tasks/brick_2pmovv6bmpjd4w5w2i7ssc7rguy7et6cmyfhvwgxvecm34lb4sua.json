@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_2pmovv6bmpjd4w5w2i7ssc7rguy7et6cmyfhvwgxvecm34lb4sua",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "2pmovv6bmpjd4w5w2i7ssc7rguy7et6cmyfhvwgxvecm34lb4sua-binutils-2.44-stage4"
+  ],
+  "members": [
+    "2pmovv6bmpjd4w5w2i7ssc7rguy7et6cmyfhvwgxvecm34lb4sua-binutils-2.44-stage4"
+  ],
+  "required_cached": []
+}

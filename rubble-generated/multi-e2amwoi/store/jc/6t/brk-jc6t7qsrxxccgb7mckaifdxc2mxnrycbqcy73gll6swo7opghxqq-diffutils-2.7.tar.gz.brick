@@ -1,0 +1,28 @@
+{ "id": "jc6t7qsrxxccgb7mckaifdxc2mxnrycbqcy73gll6swo7opghxqq-diffutils-2.7.tar.gz"
+, "name": "diffutils-2.7.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/diffutils/diffutils-2.7.tar.gz"
+  , "checksum": "sha256:d5f2489c4056a31528e3ada4adacc23d498532b0af1a980f2f76158162b139d6"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

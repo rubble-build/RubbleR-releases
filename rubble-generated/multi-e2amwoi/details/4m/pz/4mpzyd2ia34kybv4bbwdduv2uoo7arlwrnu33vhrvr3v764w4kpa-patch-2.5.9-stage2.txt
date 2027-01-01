@@ -1,0 +1,21 @@
+=== Brick Details: 4mpzyd2-patch-2.5.9-stage2 ===
+ID:             4mpzyd2ia34kybv4bbwdduv2uoo7arlwrnu33vhrvr3v764w4kpa-patch-2.5.9-stage2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> vkt2psi-patch-2.5.9.tar.gz
+  - stage0 -> ns3ftk5-stage0-posix
+  - tcc -> iierl5h-tcc-0.9.27-musl-stage1
+  - make -> pp5sdut-make-3.82-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=2.5.9
+
+Actions (1):
+  1. shell (18 lines)
+=================================================

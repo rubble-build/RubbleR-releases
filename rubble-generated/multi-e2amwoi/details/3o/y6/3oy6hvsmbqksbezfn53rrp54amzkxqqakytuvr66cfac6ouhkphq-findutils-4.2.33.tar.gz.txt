@@ -1,0 +1,16 @@
+=== Brick Details: 3oy6hvs-findutils-4.2.33.tar.gz ===
+ID:             3oy6hvsmbqksbezfn53rrp54amzkxqqakytuvr66cfac6ouhkphq-findutils-4.2.33.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://mirrors.kernel.org/gnu/findutils/findutils-4.2.33.tar.gz (sha256:813cd9405ace...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+======================================================

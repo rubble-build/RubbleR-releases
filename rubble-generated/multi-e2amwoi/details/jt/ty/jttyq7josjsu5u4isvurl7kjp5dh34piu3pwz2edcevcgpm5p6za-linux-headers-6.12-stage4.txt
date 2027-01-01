@@ -1,0 +1,26 @@
+=== Brick Details: jttyq7j-linux-headers-6.12-stage4 ===
+ID:             jttyq7josjsu5u4isvurl7kjp5dh34piu3pwz2edcevcgpm5p6za-linux-headers-6.12-stage4
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - src -> r4czt3g-linux-6.12.tar.xz
+  - binutils -> 5h37we3-binutils-2.30-stage2
+  - tools -> q7pku4w-stage3-tools
+  - gcc -> a3go3jn-gcc-9.5.0-stage3
+
+Outputs (1):
+  include
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  kernel_arch=arm64
+  target_triple=aarch64-linux-musl
+  version=6.12
+
+Actions (2):
+  1. shell (23 lines)
+  2. shell (10 lines)
+========================================================

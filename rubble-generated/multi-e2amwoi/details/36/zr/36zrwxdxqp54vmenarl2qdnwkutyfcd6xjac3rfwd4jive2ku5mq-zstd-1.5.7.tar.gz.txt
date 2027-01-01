@@ -1,0 +1,16 @@
+=== Brick Details: 36zrwxd-zstd-1.5.7.tar.gz ===
+ID:             36zrwxdxqp54vmenarl2qdnwkutyfcd6xjac3rfwd4jive2ku5mq-zstd-1.5.7.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz (sha256:eb33e51f49a1...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

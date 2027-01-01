@@ -1,0 +1,16 @@
+=== Brick Details: yztjrb2-mpc-1.0.3.tar.gz ===
+ID:             yztjrb24l2zctxqhoh4xigrorxjog6ozbpbnjydfvhvlslcmei4q-mpc-1.0.3.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://ftpmirror.gnu.org/mpc/mpc-1.0.3.tar.gz (sha256:617decc6ea09...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===============================================

@@ -1,0 +1,28 @@
+{ "id": "xtvjqm2kj72ok7an4zrk6nn2l6jy3qp6tdy5v4pre6gz5ipqp2ja-m4-1.4.7.tar.bz2"
+, "name": "m4-1.4.7.tar.bz2"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/m4/m4-1.4.7.tar.bz2"
+  , "checksum": "sha256:a88f3ddaa7c89cf4c34284385be41ca85e9135369c333fdfa232f3bf48223213"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

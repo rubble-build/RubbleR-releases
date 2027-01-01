@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "planId": "multi-e2amwoi4ynslzidm66djsjrtdf7nip23y5rqrb3plqozfdooplgq",
+  "planTitle": "2 bricks: x86_64-linux-2ep2t6c-zstd-1.5.7, aarch64-linux-6pretg7-zstd-1.5.7",
+  "pipelineId": "8f8c1803-acd5-4834-bfb3-f6c4274d50ae",
+  "strategy": "full",
+  "remoteStore": "default",
+  "wait": true,
+  "suggestedBranch": "runs/8f8c1803-acd5-4834-bfb3-f6c4274d50ae",
+  "commitMessage": "Run Rubble workflow for multi-e2amwoi4ynslzidm66djsjrtdf7nip23y5rqrb3plqozfdooplgq",
+  "generatedRoot": "rubble-generated/multi-e2amwoi",
+  "generatedTree": "rubble-generated",
+  "managedPaths": [
+    ".github/workflows/rubble.yml",
+    ".rubble/hooks",
+    ".rubble/publish.sh",
+    ".rubble/release.sh",
+    "rubble-generated"
+  ],
+  "roots": [
+    {
+      "id": "2ep2t6cswv64rzaqnyndkfclljoqmanl7pe42i4t4znkhp6z2ylq-zstd-1.5.7",
+      "short": "2ep2t6c-zstd-1.5.7",
+      "name": "zstd-1.5.7",
+      "platform": "x86_64-linux",
+      "brickPath": "rubble-generated/multi-e2amwoi/store/2e/p2/brk-2ep2t6cswv64rzaqnyndkfclljoqmanl7pe42i4t4znkhp6z2ylq-zstd-1.5.7.brick"
+    },
+    {
+      "id": "6pretg7c332b7pujuxe5hwc44fxfqu3oaocvymrcybiqitfnbrrq-zstd-1.5.7",
+      "short": "6pretg7-zstd-1.5.7",
+      "name": "zstd-1.5.7",
+      "platform": "aarch64-linux",
+      "brickPath": "rubble-generated/multi-e2amwoi/store/6p/re/brk-6pretg7c332b7pujuxe5hwc44fxfqu3oaocvymrcybiqitfnbrrq-zstd-1.5.7.brick"
+    }
+  ],
+  "polling": {
+    "registrationTimeoutSeconds": 300,
+    "registrationIntervalSeconds": 5,
+    "buildTimeoutSeconds": 0,
+    "statusIntervalSeconds": 10
+  },
+  "authentication": {
+    "usesEncryptedLocalFiles": true
+  },
+  "service": {
+    "adapter": "github-actions",
+    "workflowPath": ".github/workflows/rubble.yml",
+    "environment": "rubble-pipeline-8f8c1803-acd5-4834-bfb3-f6c4274d50ae"
+  }
+}

@@ -1,0 +1,11 @@
+=== Brick Details: b7zussi-full-source-validate-build-jobs ===
+ID:             b7zussidu5inaluquhunrq2mpqkcbeaemlxtqnd3l2jdr4kssfeq-full-source-validate-build-jobs
+Platform:       neutral
+Flags:          runtime (/var/lib/rubble)
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+==============================================================

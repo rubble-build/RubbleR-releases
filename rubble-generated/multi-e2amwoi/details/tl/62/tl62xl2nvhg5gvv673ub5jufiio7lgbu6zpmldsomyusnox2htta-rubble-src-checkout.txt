@@ -1,0 +1,12 @@
+=== Brick Details: tl62xl2-rubble-src-checkout ===
+ID:             tl62xl2nvhg5gvv673ub5jufiio7lgbu6zpmldsomyusnox2htta-rubble-src-checkout
+Platform:       neutral
+Flags:          runtime (/var/lib/rubble)
+
+Outputs (2):
+  script, features
+
+Actions (2):
+  1. shell (1 line)
+  2. write -> $features
+==================================================

@@ -1,0 +1,78 @@
+{ "id": "ssi3yfi7grcgpt657ou4x7bacnsrlemecpm34aww27u6criaxdoa-hex0-seed-stage0"
+, "name": "hex0-seed-stage0"
+, "platform": "aarch64-linux"
+, "inputs": [
+    { "brick": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+    , "alias": "src"
+    , "transitive": "false"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "seed_arch"
+    , "value": "AArch64"
+    }
+  , { "name": "seed_bytes"
+    , "value": "526"
+    }
+  , { "name": "seed_sha256"
+    , "value": "8ca9745e20af3f0d6037684cbc3ec3789c205d86ccecf43f77d0aeabf16050b4"
+    }
+  , { "name": "version"
+    , "value": "1.9.1"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "tar -xzOf \"$src\" \\\n"
+        , "  \"stage0-posix-${version}/bootstrap-seeds/POSIX/${seed_arch}/hex0-seed\" \\\n"
+        , "  > \"$out\"\n"
+        , "chmod 0755 \"$out\"\n"
+        , "\n"
+        , "actual_bytes=\"$(wc -c < \"$out\" | { read -r n _; printf '%s' \"$n\"; })\"\n"
+        , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+        , "printf '%s  %s\\n' \"${seed_sha256}\" \"$out\" | sha256sum -c -"
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz":
+      { "id": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+      , "name": "stage0-posix-1.9.1.tar.gz"
+      , "src": {
+          "url": "https://github.com/oriansj/stage0-posix/releases/download/Release_1.9.1/stage0-posix-1.9.1.tar.gz"
+        , "checksum": "sha256:f4fdda675de90ab034fd3467ef43cddff61b3d372f8e0e5c2d25d145f224226f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "job_id": "task_pz2lf5ejfh4ftynxzxyhkpok6t5gqi34rati5z52ple2zziv7o5a",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "ns3ftk5lfol3v6qj3mojb4c5d7u7owegdcd4exbcnfnfsfp5n3ya-stage0-posix"
+  ],
+  "members": [
+    "ssi3yfi7grcgpt657ou4x7bacnsrlemecpm34aww27u6criaxdoa-hex0-seed-stage0",
+    "r42f7sl5zo6yddjmwpafamjf3wjzhbw437o5cz6rzqex25yle32q-hex0-stage0",
+    "ll6owrp25aa6ljbmk6h267bwamkgac6oy77lgxik4dly5oyh22va-hex1-stage0",
+    "eunyxsude7isthwpofqmmbtv3fnrk2l447zibzbngyo7qhg3jztq-hex2-0-stage0",
+    "q2kwyattkocvs3bdu2f3dmx6j4g3f7klpqkhlhuay7bv4y2xwvea-catm-0-stage0",
+    "dyo2m3jzwaszpc7ev3m72pkjak2fisx2ep4cfiraeusafeo625rq-m0-stage0",
+    "uporlskoo5nmhcrexxwq3x5viyjimwfi4w6gjlu7ziyawpv2zjsq-cc-0-stage0",
+    "df6wtxo5ptwwcf2i43fbshzmysk5szkzgstq6wieszqsq3jyvoeq-m2-0-stage0",
+    "wgrcigz3f4afzyqrsdh3no3lfxkewbq6aes3cmamn2j7ed57p5oq-mescc-tools-seed-stage0",
+    "cz37pvwcj7wbumalp5ryvkcadexmclb5ez32vv6r2e3yammobcvq-mescc-tools-stage0",
+    "6y5ziprbunfxfh5sj5u7ewd2qerm23okq3522tgbl4y5c45clvma-mescc-tools-extra-stage0",
+    "ns3ftk5lfol3v6qj3mojb4c5d7u7owegdcd4exbcnfnfsfp5n3ya-stage0-posix"
+  ],
+  "required_cached": []
+}

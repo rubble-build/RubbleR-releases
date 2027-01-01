@@ -1,0 +1,16 @@
+=== Brick Details: gqqrp57-tcc-0.9.27.tar.bz2 ===
+ID:             gqqrp57yilkj7gyar2kbrnwchlcyqscxicxsuuqf7whqwoktymwq-tcc-0.9.27.tar.bz2
+Platform:       neutral
+
+Sources (1):
+  - [url] https://download.savannah.gnu.org/releases/tinycc/tcc-0.9.27.tar.bz2 (sha256:de23af78fca9...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=================================================

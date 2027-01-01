@@ -1,0 +1,29 @@
+=== Brick Details: mpz4csr-binutils-2.44-stage4 ===
+ID:             mpz4csrqm6v4lke72un53bskt6tevj5kh2iidiakv7j4jegazkca-binutils-2.44-stage4
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - cmdaozr-publish-output-directory  [pre-build]
+  - src -> kunm4aa-binutils-2.44.tar.xz
+  - binutils -> sk75cmo-binutils-2.30-stage2
+  - tools -> mwkjwbf-stage3-tools
+  - gcc -> jl2v3bg-gcc-9.5.0-stage3
+
+Outputs (4):
+  out, bin, include, lib
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (2):
+  target_triple=x86_64-linux-musl
+  version=2.44
+
+Actions (5):
+  1. write -> shims/pod2man
+  2. shell (13 lines)
+  3. shell (47 lines)
+  4. shell (8 lines)
+  5. shell (3 lines)
+===================================================

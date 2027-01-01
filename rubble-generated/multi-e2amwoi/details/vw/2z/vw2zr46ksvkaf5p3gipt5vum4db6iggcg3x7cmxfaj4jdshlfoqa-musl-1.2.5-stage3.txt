@@ -1,0 +1,27 @@
+=== Brick Details: vw2zr46-musl-1.2.5-stage3 ===
+ID:             vw2zr46ksvkaf5p3gipt5vum4db6iggcg3x7cmxfaj4jdshlfoqa-musl-1.2.5-stage3
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - src -> wkjc2gn-musl-1.2.5.tar.gz
+  - binutils -> sk75cmo-binutils-2.30-stage2
+  - gcc -> nrvfkwf-gcc-4.7-linaro-stage3
+  - tools -> mwkjwbf-stage3-tools
+  - linux_headers -> wymvbdm-linux-headers-4.14-stage3
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  ld_musl_name=ld-musl-x86_64.so.1
+  target_triple=x86_64-linux-musl
+  version=1.2.5
+
+Actions (2):
+  1. shell (27 lines)
+  2. shell (9 lines)
+================================================

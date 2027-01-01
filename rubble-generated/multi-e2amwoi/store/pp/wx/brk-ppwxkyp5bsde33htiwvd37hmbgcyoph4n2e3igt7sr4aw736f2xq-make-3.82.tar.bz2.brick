@@ -1,0 +1,28 @@
+{ "id": "ppwxkyp5bsde33htiwvd37hmbgcyoph4n2e3igt7sr4aw736f2xq-make-3.82.tar.bz2"
+, "name": "make-3.82.tar.bz2"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/make/make-3.82.tar.bz2"
+  , "checksum": "sha256:e2c1a73f179c40c71e2fe8abf8a8a0688b8499538512984da4a76958d0402966"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

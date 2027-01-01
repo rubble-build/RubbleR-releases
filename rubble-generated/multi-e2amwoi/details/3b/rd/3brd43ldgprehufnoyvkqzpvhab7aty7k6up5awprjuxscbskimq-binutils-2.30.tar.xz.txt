@@ -1,0 +1,16 @@
+=== Brick Details: 3brd43l-binutils-2.30.tar.xz ===
+ID:             3brd43ldgprehufnoyvkqzpvhab7aty7k6up5awprjuxscbskimq-binutils-2.30.tar.xz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://ftp.gnu.org/gnu/binutils/binutils-2.30.tar.xz (sha256:6e46b8aeae2f...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===================================================

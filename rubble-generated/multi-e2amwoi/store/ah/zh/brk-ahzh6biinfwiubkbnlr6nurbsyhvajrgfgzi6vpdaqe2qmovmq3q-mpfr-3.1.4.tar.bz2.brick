@@ -1,0 +1,28 @@
+{ "id": "ahzh6biinfwiubkbnlr6nurbsyhvajrgfgzi6vpdaqe2qmovmq3q-mpfr-3.1.4.tar.bz2"
+, "name": "mpfr-3.1.4.tar.bz2"
+, "src": {
+    "url": "https://ftpmirror.gnu.org/mpfr/mpfr-3.1.4.tar.bz2"
+  , "checksum": "sha256:d3103a80cdad2407ed581f3618c4bed04e0c92d1cf771a65ead662cc397f7775"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

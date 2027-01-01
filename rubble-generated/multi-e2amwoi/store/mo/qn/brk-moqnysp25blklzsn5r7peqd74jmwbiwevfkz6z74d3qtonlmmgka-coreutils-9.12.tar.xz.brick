@@ -1,0 +1,28 @@
+{ "id": "moqnysp25blklzsn5r7peqd74jmwbiwevfkz6z74d3qtonlmmgka-coreutils-9.12.tar.xz"
+, "name": "coreutils-9.12.tar.xz"
+, "src": {
+    "url": "https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz"
+  , "checksum": "sha256:a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

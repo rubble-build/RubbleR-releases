@@ -1,0 +1,25 @@
+=== Brick Details: goky5yg-coreutils-5.0-extra-stage4 ===
+ID:             goky5yg6ns4w4ouot72bmr75kdy43u433cgo5hzin6enuf6d4avq-coreutils-5.0-extra-stage4
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> szla4jh-coreutils-5.0.tar.bz2
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+  - tools -> mwkjwbf-stage3-tools
+
+Outputs (1):
+  bin
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (1):
+  version=5.0
+
+Actions (3):
+  1. shell (30 lines)
+  2. shell (10 lines)
+  3. shell (7 lines)
+=========================================================

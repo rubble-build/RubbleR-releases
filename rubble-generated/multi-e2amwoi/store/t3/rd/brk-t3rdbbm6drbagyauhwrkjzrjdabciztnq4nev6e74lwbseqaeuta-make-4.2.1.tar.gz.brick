@@ -1,0 +1,28 @@
+{ "id": "t3rdbbm6drbagyauhwrkjzrjdabciztnq4nev6e74lwbseqaeuta-make-4.2.1.tar.gz"
+, "name": "make-4.2.1.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/make/make-4.2.1.tar.gz"
+  , "checksum": "sha256:e40b8f018c1da64edd1cc9a6fce5fa63b2e707e404e20cad91fbae337c98a5b7"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

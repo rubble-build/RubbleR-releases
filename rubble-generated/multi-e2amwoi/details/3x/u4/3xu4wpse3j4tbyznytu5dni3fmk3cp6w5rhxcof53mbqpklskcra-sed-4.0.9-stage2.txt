@@ -1,0 +1,24 @@
+=== Brick Details: 3xu4wps-sed-4.0.9-stage2 ===
+ID:             3xu4wpse3j4tbyznytu5dni3fmk3cp6w5rhxcof53mbqpklskcra-sed-4.0.9-stage2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (8):
+  - src -> a2k54bj-sed-4.0.9.tar.gz
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - stage0 -> a2j3wdb-stage0-posix
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+  - make -> t2qdfpo-make-3.82-stage2
+  - gzip -> mufd6ie-gzip-1.2.4-stage2
+  - tar -> wkf2wej-tar-1.12-stage2
+  - dash -> zpqpq5i-dash-0.5.12-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=4.0.9
+
+Actions (1):
+  1. shell (19 lines)
+===============================================

@@ -1,0 +1,1249 @@
+{ "id": "a2j3wdbr7ahhnjuhgpxghyy3kmfx6wyhfitvq6pwkwas3gxjr5sa-stage0-posix"
+, "name": "stage0-posix"
+, "platform": "x86_64-linux"
+, "rubble_home": "/var/lib/rubble"
+, "opaque": true
+, "inputs": [
+    { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+    , "alias": "stage0_src"
+    , "transitive": "false"
+    }
+  , { "brick": "x362qpiepb3prusgmpz4g277pbviwobq5odrztrjpkf27og5ugaa-mescc-tools-stage0"
+    , "alias": "mescc_tools"
+    , "transitive": "true"
+    }
+  , { "brick": "xnend7cl3wjuzdaoyxayab7clseaet7lxbezbcfxemc2xfkhgqkq-mescc-tools-extra-stage0"
+    , "alias": "mescc_tools_extra"
+    , "transitive": "true"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "arch_dir"
+    , "value": "AMD64"
+    }
+  , { "name": "seed_arch"
+    , "value": "amd64"
+    }
+  ]
+, "outputs": [
+    { "name": "bin" }
+  , { "name": "m2libc" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "mkdir -p \"${bin}\"\n"
+        , "for entry in \"${mescc_tools[bin]}\"/* \"${mescc_tools_extra[bin]}\"/*; do\n"
+        , "  name=\"${entry##*/}\"\n"
+        , "  ln -s \"${entry}\" \"${bin}/${name}\"\n"
+        , "done\n"
+        , "cp -a \"${stage0_src}/M2libc\" \"${m2libc}\""
+        ]
+      , "format": "text"
+      }
+    }
+  , { "shell": {
+        "value": [
+          "mkdir -p \"./check/${arch_dir}\"\n"
+        , "ln -s \"${bin}\" \"./check/${arch_dir}/bin\"\n"
+        , "(\n"
+        , "  cd ./check\n"
+        , "  export PATH=\"\"\n"
+        , "  hash -r\n"
+        , "  \"${bin}/sha256sum\" -c \"${stage0_src}/${seed_arch}.answers\"\n"
+        , ")\n"
+        , "test -f \"${m2libc}/${seed_arch}/libc-full.M1\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz":
+      { "id": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+      , "name": "stage0-posix-1.9.1.tar.gz"
+      , "src": {
+          "url": "https://github.com/oriansj/stage0-posix/releases/download/Release_1.9.1/stage0-posix-1.9.1.tar.gz"
+        , "checksum": "sha256:f4fdda675de90ab034fd3467ef43cddff61b3d372f8e0e5c2d25d145f224226f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source":
+      { "id": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+      , "name": "stage0-posix-source"
+      , "inputs": [
+          { "brick": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "version"
+          , "value": "1.9.1"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$out\"\n"
+              , "tar --strip-components=1 -xzf \"$src\" -C \"$out\"\n"
+              , "\n"
+              , "for arch in x86 AMD64 AArch64; do\n"
+              , "  seed_hex0_sum=\"$(sha256sum \"$out/bootstrap-seeds/POSIX/${arch}/hex0_${arch}.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+              , "  tree_hex0_sum=\"$(sha256sum \"$out/${arch}/hex0_${arch}.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+              , "  test \"$seed_hex0_sum\" = \"$tree_hex0_sum\"\n"
+              , "\n"
+              , "  seed_kaem_sum=\"$(sha256sum \"$out/bootstrap-seeds/POSIX/${arch}/kaem-minimal.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+              , "  tree_kaem_sum=\"$(sha256sum \"$out/${arch}/kaem-minimal.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+              , "  test \"$seed_kaem_sum\" = \"$tree_kaem_sum\"\n"
+              , "done\n"
+              , "\n"
+              , "rm -rf \"$out/bootstrap-seeds\"\n"
+              , "test ! -e \"$out/bootstrap-seeds\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "vw7q645wvdpfxy5q3a3dsajow56z4sbdkd5lldyrmzsrpx3rgr4q-hex0-seed-stage0":
+      { "id": "vw7q645wvdpfxy5q3a3dsajow56z4sbdkd5lldyrmzsrpx3rgr4q-hex0-seed-stage0"
+      , "name": "hex0-seed-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "seed_arch"
+          , "value": "AMD64"
+          }
+        , { "name": "seed_bytes"
+          , "value": "229"
+          }
+        , { "name": "seed_sha256"
+          , "value": "66c95985e668f20f2465c2b876f83fef066fd7c8c2dd3adb51a969f2d7120c8b"
+          }
+        , { "name": "version"
+          , "value": "1.9.1"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzOf \"$src\" \\\n"
+              , "  \"stage0-posix-${version}/bootstrap-seeds/POSIX/${seed_arch}/hex0-seed\" \\\n"
+              , "  > \"$out\"\n"
+              , "chmod 0755 \"$out\"\n"
+              , "\n"
+              , "actual_bytes=\"$(wc -c < \"$out\" | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "printf '%s  %s\\n' \"${seed_sha256}\" \"$out\" | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ki5xgo2draxvawztyx3mqzcn5ssmudgxhgjryb2ri5xiyg35gfda-hex0-stage0":
+      { "id": "ki5xgo2draxvawztyx3mqzcn5ssmudgxhgjryb2ri5xiyg35gfda-hex0-stage0"
+      , "name": "hex0-stage0"
+      , "platform": "x86_64-linux"
+      , "opaque": true
+      , "inputs": [
+          { "brick": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+          , "alias": "stage0_tar"
+          , "transitive": "false"
+          }
+        , { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "vw7q645wvdpfxy5q3a3dsajow56z4sbdkd5lldyrmzsrpx3rgr4q-hex0-seed-stage0"
+          , "alias": "hex0_seed"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "expected_sha256"
+          , "value": "66c95985e668f20f2465c2b876f83fef066fd7c8c2dd3adb51a969f2d7120c8b"
+          }
+        , { "name": "seed_arch"
+          , "value": "AMD64"
+          }
+        , { "name": "seed_bytes"
+          , "value": "229"
+          }
+        , { "name": "version"
+          , "value": "1.9.1"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "cmp_bytes() {\n"
+              , "  local LC_ALL=C\n"
+              , "  local f1=\"$1\" f2=\"$2\"\n"
+              , "  local b1=\"\" b2=\"\" r1=0 r2=0\n"
+              , "  exec 3<\"$f1\" 4<\"$f2\"\n"
+              , "  while :; do\n"
+              , "    IFS= read -r -d '' -n 1 -u 3 b1 && r1=0 || r1=1\n"
+              , "    IFS= read -r -d '' -n 1 -u 4 b2 && r2=0 || r2=1\n"
+              , "    if (( r1 != r2 )); then\n"
+              , "      exec 3<&- 4<&-\n"
+              , "      return 1\n"
+              , "    fi\n"
+              , "    if (( r1 != 0 )); then\n"
+              , "      exec 3<&- 4<&-\n"
+              , "      return 0\n"
+              , "    fi\n"
+              , "    if [[ \"$b1\" != \"$b2\" ]]; then\n"
+              , "      exec 3<&- 4<&-\n"
+              , "      return 1\n"
+              , "    fi\n"
+              , "  done\n"
+              , "}\n"
+              , "test -x \"${hex0_seed}\"\n"
+              , "actual_bytes=\"$(wc -c < \"${hex0_seed}\" | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" \"${hex0_seed}\" | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "hex0_src=\"${stage0_src}/${seed_arch}/hex0_${seed_arch}.hex0\"\n"
+              , "hex=\"\"\n"
+              , "while IFS= read -r line || [ -n \"$line\" ]; do\n"
+              , "  line=\"${line%%[#;]*}\"\n"
+              , "  line=\"${line//[[:space:]]/}\"\n"
+              , "  case \"$line\" in\n"
+              , "    *[!0-9a-fA-F]*) echo \"invalid hex character in ${hex0_src}: ${line}\" >&2; exit 1 ;;\n"
+              , "  esac\n"
+              , "  hex+=\"$line\"\n"
+              , "done < \"$hex0_src\"\n"
+              , "test $(( ${#hex} % 2 )) -eq 0\n"
+              , "buf=\"\"\n"
+              , "for ((i = 0; i < ${#hex}; i += 2)); do\n"
+              , "  buf+=\"\\\\x${hex:i:2}\"\n"
+              , "done\n"
+              , "printf '%b' \"$buf\" > ./hex0-from-bash\n"
+              , "\n"
+              , "actual_bytes=\"$(wc -c < ./hex0-from-bash | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "cmp_bytes \"${hex0_seed}\" ./hex0-from-bash\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" ./hex0-from-bash | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "hex0_src=\"${stage0_src}/${seed_arch}/hex0_${seed_arch}.hex0\"\n"
+              , "awk '\n"
+              , "  BEGIN { digits = \"0123456789ABCDEF\"; buf = \"\" }\n"
+              , "  {\n"
+              , "    sub(/[#;].*/, \"\")\n"
+              , "    gsub(/[ \\t\\r]+/, \"\")\n"
+              , "    if ($0 ~ /[^0-9A-Fa-f]/) {\n"
+              , "      print \"invalid hex character at line \" NR > \"/dev/stderr\"\n"
+              , "      exit 3\n"
+              , "    }\n"
+              , "    buf = buf toupper($0)\n"
+              , "  }\n"
+              , "  END {\n"
+              , "    if (length(buf) % 2 != 0) {\n"
+              , "      print \"odd number of hex digits\" > \"/dev/stderr\"\n"
+              , "      exit 4\n"
+              , "    }\n"
+              , "    for (i = 1; i <= length(buf); i += 2) {\n"
+              , "      hi = index(digits, substr(buf, i, 1)) - 1\n"
+              , "      lo = index(digits, substr(buf, i + 1, 1)) - 1\n"
+              , "      printf \"%c\", hi * 16 + lo\n"
+              , "    }\n"
+              , "  }\n"
+              , "' \"$hex0_src\" > ./hex0-from-awk\n"
+              , "\n"
+              , "actual_bytes=\"$(wc -c < ./hex0-from-awk | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "cmp_bytes \"${hex0_seed}\" ./hex0-from-awk\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" ./hex0-from-awk | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "hex0_src=\"${stage0_src}/${seed_arch}/hex0_${seed_arch}.hex0\"\n"
+              , "tar -xzOf \"${stage0_tar}\" \\\n"
+              , "  \"stage0-posix-${version}/bootstrap-seeds/hex0-alternatives/hex0.sh\" \\\n"
+              , "  > ./hex0-upstream.sh\n"
+              , "test -s ./hex0-upstream.sh\n"
+              , "awk '\n"
+              , "  {\n"
+              , "    c = \"\"\n"
+              , "    if (match($0, /[#;].*/)) {\n"
+              , "      c = substr($0, RSTART)\n"
+              , "      $0 = substr($0, 1, RSTART - 1)\n"
+              , "    }\n"
+              , "    gsub(/[0-9A-Fa-f][0-9A-Fa-f]/, \"& \")\n"
+              , "    print $0 c\n"
+              , "  }\n"
+              , "' \"$hex0_src\" | sh ./hex0-upstream.sh > ./hex0-from-upstream-sh\n"
+              , "\n"
+              , "actual_bytes=\"$(wc -c < ./hex0-from-upstream-sh | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "cmp_bytes \"${hex0_seed}\" ./hex0-from-upstream-sh\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" ./hex0-from-upstream-sh | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "hex0_src=\"${stage0_src}/${seed_arch}/hex0_${seed_arch}.hex0\"\n"
+              , "chmod 0755 ./hex0-from-bash\n"
+              , "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  ./hex0-from-bash \"$hex0_src\" ./hex0-gen1-from-bash\n"
+              , ")\n"
+              , "chmod 0755 ./hex0-gen1-from-bash\n"
+              , "\n"
+              , "actual_bytes=\"$(wc -c < ./hex0-gen1-from-bash | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "cmp_bytes \"${hex0_seed}\" ./hex0-gen1-from-bash\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" ./hex0-gen1-from-bash | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "hex0_src=\"${stage0_src}/${seed_arch}/hex0_${seed_arch}.hex0\"\n"
+              , "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${hex0_seed}\" \"$hex0_src\" ./hex0-gen1-from-seed\n"
+              , ")\n"
+              , "chmod 0755 ./hex0-gen1-from-seed\n"
+              , "\n"
+              , "actual_bytes=\"$(wc -c < ./hex0-gen1-from-seed | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "cmp_bytes \"${hex0_seed}\" ./hex0-gen1-from-seed\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" ./hex0-gen1-from-seed | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "export LC_ALL=C\n"
+              , "hex0_src=\"${stage0_src}/${seed_arch}/hex0_${seed_arch}.hex0\"\n"
+              , "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  ./hex0-gen1-from-bash \"$hex0_src\" \"$out\"\n"
+              , ")\n"
+              , "chmod 0755 \"$out\"\n"
+              , "\n"
+              , "test -x \"$out\"\n"
+              , "actual_bytes=\"$(wc -c < \"$out\" | { read -r n _; printf '%s' \"$n\"; })\"\n"
+              , "test \"$actual_bytes\" = \"${seed_bytes}\"\n"
+              , "cmp_bytes \"${hex0_seed}\" \"$out\"\n"
+              , "printf '%s  %s\\n' \"${expected_sha256}\" \"$out\" | sha256sum -c -"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "p3qqdgc2hvk2tanb62sy7osue5hmkzwdfsn2it5uvldi4qknureq-hex1-stage0":
+      { "id": "p3qqdgc2hvk2tanb62sy7osue5hmkzwdfsn2it5uvldi4qknureq-hex1-stage0"
+      , "name": "hex1-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "ki5xgo2draxvawztyx3mqzcn5ssmudgxhgjryb2ri5xiyg35gfda-hex0-stage0"
+          , "alias": "hex0"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "seed_arch"
+          , "value": "AMD64"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${hex0}\" \"${stage0_src}/${seed_arch}/hex1_${seed_arch}.hex0\" \"$out\"\n"
+              , ")\n"
+              , "chmod 0755 \"$out\"\n"
+              , "test -s \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0":
+      { "id": "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0"
+      , "name": "hex2-0-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "p3qqdgc2hvk2tanb62sy7osue5hmkzwdfsn2it5uvldi4qknureq-hex1-stage0"
+          , "alias": "hex1"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "seed_arch"
+          , "value": "AMD64"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${hex1}\" \"${stage0_src}/${seed_arch}/hex2_${seed_arch}.hex1\" \"$out\"\n"
+              , ")\n"
+              , "chmod 0755 \"$out\"\n"
+              , "test -s \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "t3urmhxluc5c5it3mtvh75vqs2dy4c6wc7j5c7a4bbumg2ey7m2a-catm-0-stage0":
+      { "id": "t3urmhxluc5c5it3mtvh75vqs2dy4c6wc7j5c7a4bbumg2ey7m2a-catm-0-stage0"
+      , "name": "catm-0-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0"
+          , "alias": "hex2_0"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "seed_arch"
+          , "value": "AMD64"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${hex2_0}\" \"${stage0_src}/${seed_arch}/catm_${seed_arch}.hex2\" \"$out\"\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "chmod 0755 \"$out\"\n"
+              , "\n"
+              , "printf 'hello ' > ./a.txt\n"
+              , "printf 'world\\n' > ./b.txt\n"
+              , "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"$out\" ./joined.txt ./a.txt ./b.txt\n"
+              , ")\n"
+              , "test \"$(cat ./joined.txt)\" = \"hello world\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "62v46k5rrqvciis3b2jgmgi7n63mqmwmljykwdlfhkkmn5nt7f5q-m0-stage0":
+      { "id": "62v46k5rrqvciis3b2jgmgi7n63mqmwmljykwdlfhkkmn5nt7f5q-m0-stage0"
+      , "name": "m0-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0"
+          , "alias": "hex2_0"
+          , "transitive": "false"
+          }
+        , { "brick": "t3urmhxluc5c5it3mtvh75vqs2dy4c6wc7j5c7a4bbumg2ey7m2a-catm-0-stage0"
+          , "alias": "catm_0"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "arch_dir"
+          , "value": "AMD64"
+          }
+        , { "name": "seed_arch"
+          , "value": "amd64"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${catm_0}\" ./M0.hex2 \\\n"
+              , "    \"${stage0_src}/${arch_dir}/ELF-${seed_arch}.hex2\" \\\n"
+              , "    \"${stage0_src}/${arch_dir}/M0_${arch_dir}.hex2\"\n"
+              , "  \"${hex2_0}\" ./M0.hex2 \"$out\"\n"
+              , ")\n"
+              , "chmod 0755 \"$out\"\n"
+              , "test -s \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "etfwsecslbmxu74246ce47bon6fpprrphzg3v2hxfe2vdpmlu4aa-cc-0-stage0":
+      { "id": "etfwsecslbmxu74246ce47bon6fpprrphzg3v2hxfe2vdpmlu4aa-cc-0-stage0"
+      , "name": "cc-0-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0"
+          , "alias": "hex2_0"
+          , "transitive": "false"
+          }
+        , { "brick": "t3urmhxluc5c5it3mtvh75vqs2dy4c6wc7j5c7a4bbumg2ey7m2a-catm-0-stage0"
+          , "alias": "catm_0"
+          , "transitive": "false"
+          }
+        , { "brick": "62v46k5rrqvciis3b2jgmgi7n63mqmwmljykwdlfhkkmn5nt7f5q-m0-stage0"
+          , "alias": "m0"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "arch_dir"
+          , "value": "AMD64"
+          }
+        , { "name": "seed_arch"
+          , "value": "amd64"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${m0}\" \"${stage0_src}/${arch_dir}/cc_${seed_arch}.M1\" ./cc.hex2\n"
+              , "  \"${catm_0}\" ./cc-0.hex2 \\\n"
+              , "    \"${stage0_src}/${arch_dir}/ELF-${seed_arch}.hex2\" \\\n"
+              , "    ./cc.hex2\n"
+              , "  \"${hex2_0}\" ./cc-0.hex2 \"$out\"\n"
+              , ")\n"
+              , "chmod 0755 \"$out\"\n"
+              , "test -s \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "oexvjcohxawo5nbrnrvwgikbdxflfjqga33knmn7svazqw7zisgq-m2-0-stage0":
+      { "id": "oexvjcohxawo5nbrnrvwgikbdxflfjqga33knmn7svazqw7zisgq-m2-0-stage0"
+      , "name": "m2-0-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0"
+          , "alias": "hex2_0"
+          , "transitive": "false"
+          }
+        , { "brick": "t3urmhxluc5c5it3mtvh75vqs2dy4c6wc7j5c7a4bbumg2ey7m2a-catm-0-stage0"
+          , "alias": "catm_0"
+          , "transitive": "false"
+          }
+        , { "brick": "62v46k5rrqvciis3b2jgmgi7n63mqmwmljykwdlfhkkmn5nt7f5q-m0-stage0"
+          , "alias": "m0"
+          , "transitive": "false"
+          }
+        , { "brick": "etfwsecslbmxu74246ce47bon6fpprrphzg3v2hxfe2vdpmlu4aa-cc-0-stage0"
+          , "alias": "cc_0"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "arch_dir"
+          , "value": "AMD64"
+          }
+        , { "name": "seed_arch"
+          , "value": "amd64"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "s=\"${stage0_src}\"\n"
+              , "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${catm_0}\" ./M2.c \\\n"
+              , "    \"$s/M2libc/${seed_arch}/linux/bootstrap.c\" \\\n"
+              , "    \"$s/M2-Planet/cc.h\" \\\n"
+              , "    \"$s/M2libc/bootstrappable.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_globals.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_reader.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_strings.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_types.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_emit.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_core.c\" \\\n"
+              , "    \"$s/M2-Planet/cc_macro.c\" \\\n"
+              , "    \"$s/M2-Planet/cc.c\"\n"
+              , "  \"${cc_0}\" ./M2.c ./M2.M1\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${catm_0}\" ./M2-0.M1 \\\n"
+              , "    \"$s/${arch_dir}/${seed_arch}_defs.M1\" \\\n"
+              , "    \"$s/${arch_dir}/libc-core.M1\" \\\n"
+              , "    ./M2.M1\n"
+              , "  \"${m0}\" ./M2-0.M1 ./M2.hex2\n"
+              , "  \"${catm_0}\" ./M2-0.hex2 \\\n"
+              , "    \"$s/${arch_dir}/ELF-${seed_arch}.hex2\" \\\n"
+              , "    ./M2.hex2\n"
+              , "  \"${hex2_0}\" ./M2-0.hex2 \"$out\"\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "chmod 0755 \"$out\"\n"
+              , "test -s \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "55szqf7gfs7cp327g6vnylagxkfalrv5c3mld4he7vdcjyotkmta-mescc-tools-seed-stage0":
+      { "id": "55szqf7gfs7cp327g6vnylagxkfalrv5c3mld4he7vdcjyotkmta-mescc-tools-seed-stage0"
+      , "name": "mescc-tools-seed-stage0"
+      , "platform": "x86_64-linux"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "d654chxjkmdrbi4l4nzrxfqh7swl4gheln7ynqofae3kleteefsa-hex2-0-stage0"
+          , "alias": "hex2_0"
+          , "transitive": "false"
+          }
+        , { "brick": "t3urmhxluc5c5it3mtvh75vqs2dy4c6wc7j5c7a4bbumg2ey7m2a-catm-0-stage0"
+          , "alias": "catm_0"
+          , "transitive": "false"
+          }
+        , { "brick": "62v46k5rrqvciis3b2jgmgi7n63mqmwmljykwdlfhkkmn5nt7f5q-m0-stage0"
+          , "alias": "m0"
+          , "transitive": "false"
+          }
+        , { "brick": "oexvjcohxawo5nbrnrvwgikbdxflfjqga33knmn7svazqw7zisgq-m2-0-stage0"
+          , "alias": "m2_0"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "seed_arch"
+          , "value": "amd64"
+          }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "s=\"${stage0_src}\"\n"
+              , "m=\"${s}/M2libc\"\n"
+              , "ma=\"${m}/${seed_arch}\"\n"
+              , "mt=\"${s}/mescc-tools\"\n"
+              , "mkdir -p \"$bin\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${m2_0}\" --architecture \"${seed_arch}\" \\\n"
+              , "    -f \"${ma}/linux/bootstrap.c\" \\\n"
+              , "    -f \"${m}/bootstrappable.c\" \\\n"
+              , "    -f \"${mt}/stringify.c\" \\\n"
+              , "    -f \"${mt}/blood-elf.c\" \\\n"
+              , "    --bootstrap-mode \\\n"
+              , "    -o ./blood-elf-0.M1\n"
+              , "  \"${catm_0}\" ./blood-elf-0-0.M1 \"${ma}/${seed_arch}_defs.M1\" \"${ma}/libc-core.M1\" ./blood-elf-0.M1\n"
+              , "  \"${m0}\" ./blood-elf-0-0.M1 ./blood-elf-0.hex2\n"
+              , "  \"${catm_0}\" ./blood-elf-0-0.hex2 \"${ma}/ELF-${seed_arch}.hex2\" ./blood-elf-0.hex2\n"
+              , "  \"${hex2_0}\" ./blood-elf-0-0.hex2 \"${bin}/blood-elf-0\"\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${m2_0}\" --architecture \"${seed_arch}\" \\\n"
+              , "    -f \"${ma}/linux/bootstrap.c\" \\\n"
+              , "    -f \"${m}/bootstrappable.c\" \\\n"
+              , "    -f \"${mt}/stringify.c\" \\\n"
+              , "    -f \"${mt}/M1-macro.c\" \\\n"
+              , "    --bootstrap-mode \\\n"
+              , "    --debug \\\n"
+              , "    -o ./M1-macro-0.M1\n"
+              , "  \"${bin}/blood-elf-0\" --64 --little-endian -f ./M1-macro-0.M1 -o ./M1-macro-0-footer.M1\n"
+              , "  \"${catm_0}\" ./M1-macro-0-0.M1 \\\n"
+              , "    \"${ma}/${seed_arch}_defs.M1\" \\\n"
+              , "    \"${ma}/libc-core.M1\" \\\n"
+              , "    ./M1-macro-0.M1 \\\n"
+              , "    ./M1-macro-0-footer.M1\n"
+              , "  \"${m0}\" ./M1-macro-0-0.M1 ./M1-macro-0.hex2\n"
+              , "  \"${catm_0}\" ./M1-macro-0-0.hex2 \"${ma}/ELF-${seed_arch}-debug.hex2\" ./M1-macro-0.hex2\n"
+              , "  \"${hex2_0}\" ./M1-macro-0-0.hex2 \"${bin}/M1-0\"\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "(\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${m2_0}\" --architecture \"${seed_arch}\" \\\n"
+              , "    -f \"${m}/sys/types.h\" \\\n"
+              , "    -f \"${m}/stddef.h\" \\\n"
+              , "    -f \"${m}/sys/utsname.h\" \\\n"
+              , "    -f \"${ma}/linux/unistd.c\" \\\n"
+              , "    -f \"${ma}/linux/fcntl.c\" \\\n"
+              , "    -f \"${m}/fcntl.c\" \\\n"
+              , "    -f \"${ma}/linux/sys/stat.c\" \\\n"
+              , "    -f \"${m}/ctype.c\" \\\n"
+              , "    -f \"${m}/stdlib.c\" \\\n"
+              , "    -f \"${m}/stdarg.h\" \\\n"
+              , "    -f \"${m}/stdio.h\" \\\n"
+              , "    -f \"${m}/stdio.c\" \\\n"
+              , "    -f \"${m}/bootstrappable.c\" \\\n"
+              , "    -f \"${mt}/hex2.h\" \\\n"
+              , "    -f \"${mt}/hex2_linker.c\" \\\n"
+              , "    -f \"${mt}/hex2_word.c\" \\\n"
+              , "    -f \"${mt}/hex2.c\" \\\n"
+              , "    --debug \\\n"
+              , "    -o ./hex2_linker-1.M1\n"
+              , "  \"${bin}/blood-elf-0\" --64 --little-endian -f ./hex2_linker-1.M1 -o ./hex2_linker-1-footer.M1\n"
+              , "  \"${bin}/M1-0\" --architecture \"${seed_arch}\" --little-endian \\\n"
+              , "    -f \"${ma}/${seed_arch}_defs.M1\" \\\n"
+              , "    -f \"${ma}/libc-full.M1\" \\\n"
+              , "    -f ./hex2_linker-1.M1 \\\n"
+              , "    -f ./hex2_linker-1-footer.M1 \\\n"
+              , "    -o ./hex2_linker-1.hex2\n"
+              , "  \"${catm_0}\" ./hex2_linker-1-0.hex2 \"${ma}/ELF-${seed_arch}-debug.hex2\" ./hex2_linker-1.hex2\n"
+              , "  \"${hex2_0}\" ./hex2_linker-1-0.hex2 \"${bin}/hex2-1\"\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "chmod 0755 \"${bin}/blood-elf-0\" \"${bin}/M1-0\" \"${bin}/hex2-1\"\n"
+              , "test -s \"${bin}/blood-elf-0\" && test -s \"${bin}/M1-0\" && test -s \"${bin}/hex2-1\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "x362qpiepb3prusgmpz4g277pbviwobq5odrztrjpkf27og5ugaa-mescc-tools-stage0":
+      { "id": "x362qpiepb3prusgmpz4g277pbviwobq5odrztrjpkf27og5ugaa-mescc-tools-stage0"
+      , "name": "mescc-tools-stage0"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "oexvjcohxawo5nbrnrvwgikbdxflfjqga33knmn7svazqw7zisgq-m2-0-stage0"
+          , "alias": "m2_0"
+          , "transitive": "false"
+          }
+        , { "brick": "55szqf7gfs7cp327g6vnylagxkfalrv5c3mld4he7vdcjyotkmta-mescc-tools-seed-stage0"
+          , "alias": "seed_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "base_address"
+          , "value": "0x00600000"
+          }
+        , { "name": "seed_arch"
+          , "value": "amd64"
+          }
+        , { "name": "sha256_blood_elf"
+          , "value": "6d1c534225ac7a3e74e29cb17579f5dd720547c19e7eea6bfe742326fb4a0bc7"
+          }
+        , { "name": "sha256_get_machine"
+          , "value": "379cb35a87bd7a9c190d79d3141af897869aae5e4cb0ac9e03235c78b84e1be7"
+          }
+        , { "name": "sha256_hex2"
+          , "value": "f782df6d59f7ff930e67f34dde7ea62288b12d6d1a0b036ef465ad06b4a4b97a"
+          }
+        , { "name": "sha256_kaem"
+          , "value": "6364de59b36f8575fd938779476a9a121878fc0e2d65cc01ae5372aad2d028b5"
+          }
+        , { "name": "sha256_m1"
+          , "value": "fc68c115384852b827a35b607de382592a475c324e1e11ca7cf5b9e840ce15a9"
+          }
+        , { "name": "sha256_m2_mesoplanet"
+          , "value": "f24855886c8a7e63015b8c8b6aeb4a03556540be16baab62d234deb4c57625b4"
+          }
+        , { "name": "sha256_m2_planet"
+          , "value": "7cf19de29a4ae63637898f6093d0526b73108040ab3634f11232030439602fc1"
+          }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "s=\"${stage0_src}\"\n"
+              , "m=\"${s}/M2libc\"\n"
+              , "ma=\"${m}/${seed_arch}\"\n"
+              , "mt=\"${s}/mescc-tools\"\n"
+              , "sb=\"${seed_tools[bin]}\"\n"
+              , "mkdir -p \"$bin\"\n"
+              , "\n"
+              , "build_m2() (\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  local name=\"$1\" blood=\"$2\" m1=\"$3\" h2=\"$4\"\n"
+              , "  shift 4\n"
+              , "  local -a m2_args=(--architecture \"${seed_arch}\")\n"
+              , "  local f\n"
+              , "  for f in \"$@\"; do\n"
+              , "    m2_args+=(-f \"$f\")\n"
+              , "  done\n"
+              , "  \"${m2_0}\" \"${m2_args[@]}\" --debug -o \"./${name}.M1\"\n"
+              , "  \"$blood\" --64 --little-endian -f \"./${name}.M1\" -o \"./${name}-footer.M1\"\n"
+              , "  \"$m1\" --architecture \"${seed_arch}\" --little-endian \\\n"
+              , "    -f \"${ma}/${seed_arch}_defs.M1\" \\\n"
+              , "    -f \"${ma}/libc-full.M1\" \\\n"
+              , "    -f \"./${name}.M1\" \\\n"
+              , "    -f \"./${name}-footer.M1\" \\\n"
+              , "    -o \"./${name}.hex2\"\n"
+              , "  \"$h2\" --architecture \"${seed_arch}\" --little-endian \\\n"
+              , "    --base-address \"${base_address}\" \\\n"
+              , "    -f \"${ma}/ELF-${seed_arch}-debug.hex2\" \\\n"
+              , "    -f \"./${name}.hex2\" \\\n"
+              , "    -o \"${bin}/${name}\"\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 M1 \"${sb}/blood-elf-0\" \"${sb}/M1-0\" \"${sb}/hex2-1\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${m}/sys/utsname.h\" \\\n"
+              , "  \"${ma}/linux/fcntl.c\" \"${m}/fcntl.c\" \"${ma}/linux/unistd.c\" \\\n"
+              , "  \"${m}/stdarg.h\" \"${m}/string.c\" \"${m}/ctype.c\" \"${m}/stdlib.c\" \\\n"
+              , "  \"${m}/stdio.h\" \"${m}/stdio.c\" \"${m}/bootstrappable.c\" \\\n"
+              , "  \"${mt}/stringify.c\" \"${mt}/M1-macro.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 hex2 \"${sb}/blood-elf-0\" \"${bin}/M1\" \"${sb}/hex2-1\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${m}/sys/utsname.h\" \\\n"
+              , "  \"${ma}/linux/unistd.c\" \"${ma}/linux/fcntl.c\" \"${m}/fcntl.c\" \\\n"
+              , "  \"${ma}/linux/sys/stat.c\" \"${m}/ctype.c\" \"${m}/stdlib.c\" \\\n"
+              , "  \"${m}/stdarg.h\" \"${m}/stdio.h\" \"${m}/stdio.c\" \"${m}/bootstrappable.c\" \\\n"
+              , "  \"${mt}/hex2.h\" \"${mt}/hex2_linker.c\" \"${mt}/hex2_word.c\" \"${mt}/hex2.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 kaem \"${sb}/blood-elf-0\" \"${bin}/M1\" \"${bin}/hex2\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${m}/sys/utsname.h\" \\\n"
+              , "  \"${ma}/linux/unistd.c\" \"${ma}/linux/fcntl.c\" \"${m}/fcntl.c\" \\\n"
+              , "  \"${m}/ctype.c\" \"${m}/stdlib.c\" \"${m}/string.c\" \"${m}/stdarg.h\" \\\n"
+              , "  \"${m}/stdio.h\" \"${m}/stdio.c\" \"${m}/bootstrappable.c\" \\\n"
+              , "  \"${mt}/Kaem/kaem.h\" \"${mt}/Kaem/variable.c\" \\\n"
+              , "  \"${mt}/Kaem/kaem_globals.c\" \"${mt}/Kaem/kaem.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 M2-Mesoplanet \"${sb}/blood-elf-0\" \"${bin}/M1\" \"${bin}/hex2\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${ma}/linux/fcntl.c\" \\\n"
+              , "  \"${m}/fcntl.c\" \"${m}/sys/utsname.h\" \"${ma}/linux/unistd.c\" \\\n"
+              , "  \"${ma}/linux/sys/stat.c\" \"${m}/ctype.c\" \"${m}/stdlib.c\" \\\n"
+              , "  \"${m}/stdarg.h\" \"${m}/stdio.h\" \"${m}/stdio.c\" \"${m}/string.c\" \\\n"
+              , "  \"${m}/bootstrappable.c\" \\\n"
+              , "  \"${s}/M2-Mesoplanet/cc.h\" \"${s}/M2-Mesoplanet/cc_globals.c\" \\\n"
+              , "  \"${s}/M2-Mesoplanet/cc_env.c\" \"${s}/M2-Mesoplanet/cc_reader.c\" \\\n"
+              , "  \"${s}/M2-Mesoplanet/cc_spawn.c\" \"${s}/M2-Mesoplanet/cc_core.c\" \\\n"
+              , "  \"${s}/M2-Mesoplanet/cc_macro.c\" \"${s}/M2-Mesoplanet/cc.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 blood-elf \"${sb}/blood-elf-0\" \"${bin}/M1\" \"${bin}/hex2\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${ma}/linux/fcntl.c\" \\\n"
+              , "  \"${m}/fcntl.c\" \"${m}/sys/utsname.h\" \"${ma}/linux/unistd.c\" \\\n"
+              , "  \"${m}/ctype.c\" \"${m}/stdlib.c\" \"${m}/stdarg.h\" \"${m}/stdio.h\" \\\n"
+              , "  \"${m}/stdio.c\" \"${m}/bootstrappable.c\" \\\n"
+              , "  \"${mt}/stringify.c\" \"${mt}/blood-elf.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 get_machine \"${bin}/blood-elf\" \"${bin}/M1\" \"${bin}/hex2\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${m}/sys/utsname.h\" \\\n"
+              , "  \"${ma}/linux/unistd.c\" \"${ma}/linux/fcntl.c\" \"${m}/fcntl.c\" \\\n"
+              , "  \"${m}/ctype.c\" \"${m}/stdlib.c\" \"${m}/stdarg.h\" \"${m}/stdio.h\" \\\n"
+              , "  \"${m}/stdio.c\" \"${m}/bootstrappable.c\" \"${mt}/get_machine.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "build_m2 M2-Planet \"${bin}/blood-elf\" \"${bin}/M1\" \"${bin}/hex2\" \\\n"
+              , "  \"${m}/sys/types.h\" \"${m}/stddef.h\" \"${m}/sys/utsname.h\" \\\n"
+              , "  \"${ma}/linux/unistd.c\" \"${ma}/linux/fcntl.c\" \"${m}/fcntl.c\" \\\n"
+              , "  \"${m}/ctype.c\" \"${m}/stdlib.c\" \"${m}/stdarg.h\" \"${m}/stdio.h\" \\\n"
+              , "  \"${m}/stdio.c\" \"${m}/bootstrappable.c\" \\\n"
+              , "  \"${s}/M2-Planet/cc.h\" \"${s}/M2-Planet/cc_globals.c\" \\\n"
+              , "  \"${s}/M2-Planet/cc_reader.c\" \"${s}/M2-Planet/cc_strings.c\" \\\n"
+              , "  \"${s}/M2-Planet/cc_types.c\" \"${s}/M2-Planet/cc_emit.c\" \\\n"
+              , "  \"${s}/M2-Planet/cc_core.c\" \"${s}/M2-Planet/cc_macro.c\" \\\n"
+              , "  \"${s}/M2-Planet/cc.c\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "chmod 0755 \\\n"
+              , "  \"${bin}/M1\" \"${bin}/hex2\" \"${bin}/kaem\" \"${bin}/M2-Mesoplanet\" \\\n"
+              , "  \"${bin}/blood-elf\" \"${bin}/get_machine\" \"${bin}/M2-Planet\"\n"
+              , "\n"
+              , "(\n"
+              , "  cd \"${bin}\"\n"
+              , "  printf '%s  %s\\n' \\\n"
+              , "    \"${sha256_m1}\" M1 \\\n"
+              , "    \"${sha256_hex2}\" hex2 \\\n"
+              , "    \"${sha256_kaem}\" kaem \\\n"
+              , "    \"${sha256_m2_mesoplanet}\" M2-Mesoplanet \\\n"
+              , "    \"${sha256_blood_elf}\" blood-elf \\\n"
+              , "    \"${sha256_get_machine}\" get_machine \\\n"
+              , "    \"${sha256_m2_planet}\" M2-Planet \\\n"
+              , "    | sha256sum -c -\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "xnend7cl3wjuzdaoyxayab7clseaet7lxbezbcfxemc2xfkhgqkq-mescc-tools-extra-stage0":
+      { "id": "xnend7cl3wjuzdaoyxayab7clseaet7lxbezbcfxemc2xfkhgqkq-mescc-tools-extra-stage0"
+      , "name": "mescc-tools-extra-stage0"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+          , "alias": "stage0_src"
+          , "transitive": "false"
+          }
+        , { "brick": "x362qpiepb3prusgmpz4g277pbviwobq5odrztrjpkf27og5ugaa-mescc-tools-stage0"
+          , "alias": "mescc_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "seed_arch"
+          , "value": "amd64"
+          }
+        , { "name": "sha256_catm"
+          , "value": "c13daf05065008a1e7bc4852fcce016df24edb1c633961f462421b8b0ab176ca"
+          }
+        , { "name": "sha256_chmod"
+          , "value": "55e78986bd1a5641f6a665ecb8be51aff06ce805b700b246821a001e9afc60e8"
+          }
+        , { "name": "sha256_cp"
+          , "value": "aa8eb71e83570f84b3fe13c08f28e3861e59681b178e38b6fd8f0a4cafaebc27"
+          }
+        , { "name": "sha256_match"
+          , "value": "962d44ad6cc75ee1f51fbb0d07c5e4fdf9479540d46ceae26d1bb34558feaa2f"
+          }
+        , { "name": "sha256_mkdir"
+          , "value": "c8bdd424b1e588714c654de9e1df3de690301cf2ff883e93da1f01b86806cc20"
+          }
+        , { "name": "sha256_replace"
+          , "value": "88bfafe232428196a056b1ef517d4f797c68f0eaabc3dce84f66194899dbf864"
+          }
+        , { "name": "sha256_rm"
+          , "value": "c7ac6f9ca26a0b771c130b43c8b536b300445f696e04b5db4f0f4eb949613459"
+          }
+        , { "name": "sha256_sha256sum"
+          , "value": "f7c0fcae688ec01050d836771392f4d81f5ad6788590278ec76ccd17cdd89e48"
+          }
+        , { "name": "sha256_unbz2"
+          , "value": "2e2ff2ae38b2d4e9ca2268b3265b0d82b79a931ce25aa91daf36c006537f2d45"
+          }
+        , { "name": "sha256_ungz"
+          , "value": "0769b2c0af733b62db727a73c04cbdadafa747ed15c0ade42c6c613c18e165ec"
+          }
+        , { "name": "sha256_untar"
+          , "value": "8100ef93f3f078fb825d97eb53773f9f3d6e420d5bd40f8b0e3285e405544e9c"
+          }
+        , { "name": "sha256_unxz"
+          , "value": "1960964e6d73cdc3b55f2bb3b2f2c33668025a802d86cef48f39bdaa9a5ea201"
+          }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        ]
+      , "builder": [
+          { "write": {
+          "path": "build-extra.kaem"
+        , "template": "{content}"
+        , "values": {
+            "content": {
+            "checksum": "sha256:0011ac3a1e8053cf2b9a21f744b2da261b04f8eaa98d3d47cee029347330c333"
+            , "value": [
+              "KLUv/WTSAD0GAIKJHxlQ1wP840gmvBpRaR+jOGF3f7M1wX5i5uwnAPasedZ++oXf5jxhlmJst89tKzqpq3zfL"
+            , "NfJonO7Jb6oWaBGwSKcg830YRRONZQSCKgIP0ZGiSfAz9mevyud2WOEW3arA+1vzelY3bo9P8bi9Qtj+p9YPA"
+            , "EiJdReLwe2j3C/DiOoEaoa3ML6XQ6AJHo+MTiVmWBinWN1L3L9ATJLf1MLiofnm9Dvb/H8Fl0Vjrh4+HgwIHX"
+            , "P+BQog/CQEtKcGJeIANUT+Q/gEMzp"
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        , { "shell": {
+              "value": [
+                "s=\"${stage0_src}\"\n"
+              , "build_script=\"$PWD/build-extra.kaem\"\n"
+              , "mkdir -p \"$bin\"\n"
+              , "\n"
+              , "(\n"
+              , "  cd \"${s}/mescc-tools-extra\"\n"
+              , "  export PATH=\"${mescc_tools[bin]}\"\n"
+              , "  export M2LIBC_PATH=\"${s}/M2libc\"\n"
+              , "  export ARCH=\"${seed_arch}\"\n"
+              , "  export BINDIR=\"${bin}\"\n"
+              , "  hash -r\n"
+              , "  \"${mescc_tools[bin]}/kaem\" --verbose --strict --file \"${build_script}\"\n"
+              , "  for tool in sha256sum match mkdir untar ungz unbz2 unxz catm cp chmod rm replace wrap; do\n"
+              , "    \"${bin}/chmod\" 755 \"${bin}/${tool}\"\n"
+              , "  done\n"
+              , ")"
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "answers=\"$PWD/extra.answers\"\n"
+              , "printf '%s  %s\\n' \\\n"
+              , "  \"${sha256_catm}\" catm \\\n"
+              , "  \"${sha256_chmod}\" chmod \\\n"
+              , "  \"${sha256_cp}\" cp \\\n"
+              , "  \"${sha256_match}\" match \\\n"
+              , "  \"${sha256_mkdir}\" mkdir \\\n"
+              , "  \"${sha256_replace}\" replace \\\n"
+              , "  \"${sha256_rm}\" rm \\\n"
+              , "  \"${sha256_sha256sum}\" sha256sum \\\n"
+              , "  \"${sha256_ungz}\" ungz \\\n"
+              , "  \"${sha256_unbz2}\" unbz2 \\\n"
+              , "  \"${sha256_unxz}\" unxz \\\n"
+              , "  \"${sha256_untar}\" untar \\\n"
+              , "  > \"${answers}\"\n"
+              , "(\n"
+              , "  cd \"${bin}\"\n"
+              , "  export PATH=\"\"\n"
+              , "  hash -r\n"
+              , "  \"${bin}/sha256sum\" -c \"${answers}\"\n"
+              , ")\n"
+              , "test -x \"${bin}/wrap\" && test -s \"${bin}/wrap\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

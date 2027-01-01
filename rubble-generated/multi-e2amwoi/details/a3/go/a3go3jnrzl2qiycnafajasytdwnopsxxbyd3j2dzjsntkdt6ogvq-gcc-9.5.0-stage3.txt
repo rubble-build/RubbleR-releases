@@ -1,0 +1,36 @@
+=== Brick Details: a3go3jn-gcc-9.5.0-stage3 ===
+ID:             a3go3jnrzl2qiycnafajasytdwnopsxxbyd3j2dzjsntkdt6ogvq-gcc-9.5.0-stage3
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (9):
+  - mpfr_src -> ahzh6bi-mpfr-3.1.4.tar.bz2
+  - mpc_src -> yztjrb2-mpc-1.0.3.tar.gz
+  - gmp_src -> bbcixsx-gmp-6.1.0.tar.bz2
+  - gcc_src -> vzkfda3-gcc-9.5.0.tar.xz
+  - binutils -> 5h37we3-binutils-2.30-stage2  [transitive]
+  - gcc47 -> dv25jur-gcc-4.7-linaro-stage3
+  - tools -> q7pku4w-stage3-tools
+  - linux_headers -> pk5vivf-linux-headers-4.14-stage3
+  - musl -> mwlxvxw-musl-1.2.5-stage3         [transitive]
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  ld_musl_name=ld-musl-aarch64.so.1
+  target_triple=aarch64-linux-musl
+  version=9.5.0
+
+Actions (7):
+  1. write -> shims/pod2man
+  2. write -> p64.cc
+  3. shell (13 lines)
+  4. shell (18 lines)
+  5. shell (55 lines)
+  6. shell (32 lines)
+  7. shell (6 lines)
+===============================================

@@ -1,0 +1,12 @@
+=== Brick Details: odqbahe-rubble-canonical-script ===
+ID:             odqbahexzejvph4rmduwzcwwacchcx6bzzqpejkb5lhhde5bkkua-rubble-canonical-script
+Platform:       neutral
+Flags:          runtime (/var/lib/rubble)
+
+Outputs (2):
+  script, features
+
+Actions (2):
+  1. shell (1 line)
+  2. write -> $features
+======================================================

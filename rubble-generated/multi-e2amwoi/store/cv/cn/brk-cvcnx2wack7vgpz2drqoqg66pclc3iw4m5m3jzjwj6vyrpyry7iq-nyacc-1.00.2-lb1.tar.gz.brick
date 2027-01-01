@@ -1,0 +1,28 @@
+{ "id": "cvcnx2wack7vgpz2drqoqg66pclc3iw4m5m3jzjwj6vyrpyry7iq-nyacc-1.00.2-lb1.tar.gz"
+, "name": "nyacc-1.00.2-lb1.tar.gz"
+, "src": {
+    "url": "https://github.com/Googulator/nyacc/releases/download/V1.00.2-lb1/nyacc-1.00.2-lb1.tar.gz"
+  , "checksum": "sha256:708c943f89c972910e9544ee077771acbd0a2c0fc6d33496fe158264ddb65327"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

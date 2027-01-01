@@ -1,0 +1,16 @@
+=== Brick Details: 5q5zbfu-stage0-posix-source ===
+ID:             5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source
+Platform:       neutral
+
+Inputs (1):
+  - src -> 2f32txn-stage0-posix-1.9.1.tar.gz
+
+Outputs (1):
+  out
+
+Vars (1):
+  version=1.9.1
+
+Actions (1):
+  1. shell (15 lines)
+==================================================

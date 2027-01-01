@@ -1,0 +1,27 @@
+=== Brick Details: 2x5bn4r-linux-headers-6.12-stage4 ===
+ID:             2x5bn4revn577olvbxrxc66c4jswbwkgnnuyofy4wuiyy2lsylga-linux-headers-6.12-stage4
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - src -> r4czt3g-linux-6.12.tar.xz
+  - binutils -> sk75cmo-binutils-2.30-stage2
+  - tools -> mwkjwbf-stage3-tools
+  - gcc -> jl2v3bg-gcc-9.5.0-stage3
+
+Outputs (1):
+  include
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  kernel_arch=x86
+  target_triple=x86_64-linux-musl
+  version=6.12
+
+Actions (3):
+  1. shell (23 lines)
+  2. shell (10 lines)
+  3. shell (1 line)
+========================================================

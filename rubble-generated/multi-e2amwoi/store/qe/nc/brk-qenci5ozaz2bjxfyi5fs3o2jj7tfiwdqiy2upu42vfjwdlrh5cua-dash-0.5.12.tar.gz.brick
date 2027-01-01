@@ -1,0 +1,28 @@
+{ "id": "qenci5ozaz2bjxfyi5fs3o2jj7tfiwdqiy2upu42vfjwdlrh5cua-dash-0.5.12.tar.gz"
+, "name": "dash-0.5.12.tar.gz"
+, "src": {
+    "url": "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.12.tar.gz"
+  , "checksum": "sha256:6a474ac46e8b0b32916c4c60df694c82058d3297d8b385b74508030ca4a8f28a"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

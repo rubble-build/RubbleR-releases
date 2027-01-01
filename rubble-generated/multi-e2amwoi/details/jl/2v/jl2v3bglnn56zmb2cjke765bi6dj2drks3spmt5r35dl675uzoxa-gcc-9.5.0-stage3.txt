@@ -1,0 +1,36 @@
+=== Brick Details: jl2v3bg-gcc-9.5.0-stage3 ===
+ID:             jl2v3bglnn56zmb2cjke765bi6dj2drks3spmt5r35dl675uzoxa-gcc-9.5.0-stage3
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (9):
+  - mpfr_src -> ahzh6bi-mpfr-3.1.4.tar.bz2
+  - mpc_src -> yztjrb2-mpc-1.0.3.tar.gz
+  - gmp_src -> bbcixsx-gmp-6.1.0.tar.bz2
+  - gcc_src -> vzkfda3-gcc-9.5.0.tar.xz
+  - binutils -> sk75cmo-binutils-2.30-stage2  [transitive]
+  - gcc47 -> nrvfkwf-gcc-4.7-linaro-stage3
+  - tools -> mwkjwbf-stage3-tools
+  - linux_headers -> wymvbdm-linux-headers-4.14-stage3
+  - musl -> vw2zr46-musl-1.2.5-stage3         [transitive]
+
+Outputs (1):
+  out
+
+Env:
+  impure-env: BUILD_JOBS
+
+Vars (3):
+  ld_musl_name=ld-musl-x86_64.so.1
+  target_triple=x86_64-linux-musl
+  version=9.5.0
+
+Actions (7):
+  1. write -> shims/pod2man
+  2. write -> p64.cc
+  3. shell (13 lines)
+  4. shell (18 lines)
+  5. shell (55 lines)
+  6. shell (32 lines)
+  7. shell (6 lines)
+===============================================

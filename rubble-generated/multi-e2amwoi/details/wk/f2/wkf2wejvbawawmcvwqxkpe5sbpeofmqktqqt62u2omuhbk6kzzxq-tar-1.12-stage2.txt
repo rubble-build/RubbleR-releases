@@ -1,0 +1,22 @@
+=== Brick Details: wkf2wej-tar-1.12-stage2 ===
+ID:             wkf2wejvbawawmcvwqxkpe5sbpeofmqktqqt62u2omuhbk6kzzxq-tar-1.12-stage2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - src -> urgwjs4-tar-1.12.tar.gz
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - stage0 -> a2j3wdb-stage0-posix
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+  - make -> t2qdfpo-make-3.82-stage2
+  - gzip -> mufd6ie-gzip-1.2.4-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=1.12
+
+Actions (1):
+  1. shell (20 lines)
+==============================================

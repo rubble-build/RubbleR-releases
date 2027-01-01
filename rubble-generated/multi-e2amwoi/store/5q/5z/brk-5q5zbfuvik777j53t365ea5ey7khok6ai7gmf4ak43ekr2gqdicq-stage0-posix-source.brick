@@ -1,0 +1,75 @@
+{ "id": "5q5zbfuvik777j53t365ea5ey7khok6ai7gmf4ak43ekr2gqdicq-stage0-posix-source"
+, "name": "stage0-posix-source"
+, "inputs": [
+    { "brick": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+    , "alias": "src"
+    , "transitive": "false"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "version"
+    , "value": "1.9.1"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "mkdir -p \"$out\"\n"
+        , "tar --strip-components=1 -xzf \"$src\" -C \"$out\"\n"
+        , "\n"
+        , "for arch in x86 AMD64 AArch64; do\n"
+        , "  seed_hex0_sum=\"$(sha256sum \"$out/bootstrap-seeds/POSIX/${arch}/hex0_${arch}.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+        , "  tree_hex0_sum=\"$(sha256sum \"$out/${arch}/hex0_${arch}.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+        , "  test \"$seed_hex0_sum\" = \"$tree_hex0_sum\"\n"
+        , "\n"
+        , "  seed_kaem_sum=\"$(sha256sum \"$out/bootstrap-seeds/POSIX/${arch}/kaem-minimal.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+        , "  tree_kaem_sum=\"$(sha256sum \"$out/${arch}/kaem-minimal.hex0\" | { read -r h _; printf '%s' \"$h\"; })\"\n"
+        , "  test \"$seed_kaem_sum\" = \"$tree_kaem_sum\"\n"
+        , "done\n"
+        , "\n"
+        , "rm -rf \"$out/bootstrap-seeds\"\n"
+        , "test ! -e \"$out/bootstrap-seeds\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz":
+      { "id": "2f32txnpumzpyk5py365udtbwb7gdzbwq23uo2myzodcafskpf4a-stage0-posix-1.9.1.tar.gz"
+      , "name": "stage0-posix-1.9.1.tar.gz"
+      , "src": {
+          "url": "https://github.com/oriansj/stage0-posix/releases/download/Release_1.9.1/stage0-posix-1.9.1.tar.gz"
+        , "checksum": "sha256:f4fdda675de90ab034fd3467ef43cddff61b3d372f8e0e5c2d25d145f224226f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

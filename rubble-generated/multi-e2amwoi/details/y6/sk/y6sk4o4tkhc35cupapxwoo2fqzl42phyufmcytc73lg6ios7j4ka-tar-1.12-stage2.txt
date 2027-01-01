@@ -1,0 +1,22 @@
+=== Brick Details: y6sk4o4-tar-1.12-stage2 ===
+ID:             y6sk4o4tkhc35cupapxwoo2fqzl42phyufmcytc73lg6ios7j4ka-tar-1.12-stage2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - src -> urgwjs4-tar-1.12.tar.gz
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - stage0 -> ns3ftk5-stage0-posix
+  - tcc -> iierl5h-tcc-0.9.27-musl-stage1
+  - make -> pp5sdut-make-3.82-stage2
+  - gzip -> 2lqduz6-gzip-1.2.4-stage2
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=1.12
+
+Actions (1):
+  1. shell (20 lines)
+==============================================

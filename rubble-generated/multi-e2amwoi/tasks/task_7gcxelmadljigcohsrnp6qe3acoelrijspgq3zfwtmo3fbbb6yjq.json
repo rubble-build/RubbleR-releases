@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "job_id": "task_7gcxelmadljigcohsrnp6qe3acoelrijspgq3zfwtmo3fbbb6yjq",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "6pretg7c332b7pujuxe5hwc44fxfqu3oaocvymrcybiqitfnbrrq-zstd-1.5.7"
+  ],
+  "members": [
+    "co3cy2tiyuwtylp2b5j5wjnd7k62qrrvisx7rg74hi5dthcqncsq-gcc-14.2.0-stage4",
+    "6vqf7jh7fbvdvm6y2u57c7atnga3jx7op3jrpapyozogk3gqt5kq-musl-1.2.5-runtime",
+    "rtpsymd6ekldn75ntkqnyxp5gwbbaa4tnofqakqqe4iyqbsb3zhq-musl-1.2.5-stage4",
+    "unrrdlh44dtmsoqvot4kutftf2jm2nstxw2qt24s6s2kphmtdmiq-gcc-14.2.0-musl",
+    "qckvctweg7md57hs6nqqlfk6vsefn65xpgnqxmt63xv5uw3trg3q-coreutils-9.12-musl",
+    "6pretg7c332b7pujuxe5hwc44fxfqu3oaocvymrcybiqitfnbrrq-zstd-1.5.7"
+  ],
+  "required_cached": []
+}

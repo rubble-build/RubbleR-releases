@@ -1,0 +1,22 @@
+=== Brick Details: t2qdfpo-make-3.82-stage2 ===
+ID:             t2qdfpoclsnbfsttncur5trgdafei6bjjzjyje3stghmrgzar5oq-make-3.82-stage2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - shpack -> fuc5uhk-shpack-recipes-stage1
+  - src -> ppwxkyp-make-3.82.tar.bz2
+  - stage0 -> a2j3wdb-stage0-posix
+  - tcc -> eiw34el-tcc-0.9.27-musl-stage1
+
+Outputs (1):
+  bin
+
+Vars (1):
+  version=3.82
+
+Actions (3):
+  1. shell (14 lines)
+  2. shell (40 lines)
+  3. shell (5 lines)
+===============================================

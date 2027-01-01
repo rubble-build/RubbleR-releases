@@ -1,0 +1,28 @@
+{ "id": "a2k54bjcmp6wb7v7f7oqdwsbee7sk4rghgwqhh6pyy7cdldin4cq-sed-4.0.9.tar.gz"
+, "name": "sed-4.0.9.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/sed/sed-4.0.9.tar.gz"
+  , "checksum": "sha256:c365874794187f8444e5d22998cd5888ffa47f36def4b77517a808dec27c0600"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

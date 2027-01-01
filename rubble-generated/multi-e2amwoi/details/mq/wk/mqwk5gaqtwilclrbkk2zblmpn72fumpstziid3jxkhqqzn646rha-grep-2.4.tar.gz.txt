@@ -1,0 +1,16 @@
+=== Brick Details: mqwk5ga-grep-2.4.tar.gz ===
+ID:             mqwk5gaqtwilclrbkk2zblmpn72fumpstziid3jxkhqqzn646rha-grep-2.4.tar.gz
+Platform:       neutral
+
+Sources (1):
+  - [url] https://mirrors.kernel.org/gnu/grep/grep-2.4.tar.gz (sha256:a32032bab362...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+==============================================

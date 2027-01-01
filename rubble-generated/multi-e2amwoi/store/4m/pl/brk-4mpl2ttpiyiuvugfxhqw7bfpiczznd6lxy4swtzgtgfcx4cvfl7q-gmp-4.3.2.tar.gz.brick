@@ -1,0 +1,28 @@
+{ "id": "4mpl2ttpiyiuvugfxhqw7bfpiczznd6lxy4swtzgtgfcx4cvfl7q-gmp-4.3.2.tar.gz"
+, "name": "gmp-4.3.2.tar.gz"
+, "src": {
+    "url": "https://ftpmirror.gnu.org/gmp/gmp-4.3.2.tar.gz"
+  , "checksum": "sha256:7be3ad1641b99b17f6a8be6a976f1f954e997c41e919ad7e0c418fe848c13c97"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+=== Brick Details: hzs5mpq-live-bootstrap-recipes-stage1 ===
+ID:             hzs5mpqvgma2vre24pmtl4lme22sfd6lhybkxl6fto3g5x343ntq-live-bootstrap-recipes-stage1
+Platform:       neutral
+
+Inputs (1):
+  - src -> tgln7q3-live-bootstrap.git  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (5 lines)
+============================================================

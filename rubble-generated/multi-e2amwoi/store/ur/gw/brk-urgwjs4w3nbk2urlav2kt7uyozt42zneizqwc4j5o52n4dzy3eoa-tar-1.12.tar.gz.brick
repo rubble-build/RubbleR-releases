@@ -1,0 +1,28 @@
+{ "id": "urgwjs4w3nbk2urlav2kt7uyozt42zneizqwc4j5o52n4dzy3eoa-tar-1.12.tar.gz"
+, "name": "tar-1.12.tar.gz"
+, "src": {
+    "url": "https://mirrors.kernel.org/gnu/tar/tar-1.12.tar.gz"
+  , "checksum": "sha256:c6c37e888b136ccefab903c51149f4b7bd659d69d4aea21245f61053a57aa60a"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}
