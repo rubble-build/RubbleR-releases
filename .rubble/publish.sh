@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# User-owned publication policy. Generation installs this file only when missing.
+# User-owned publication policy. Generation installs this file when missing and upgrades untouched built-in defaults.
 # Edit the branch, commit message, Git commands, authorization and waiting below.
 set -euo pipefail
-# Hide the logo for every Rubble call below; progress and results stay visible.
-export RUBBLE_NO_BANNER=true
 source "${RUBBLE_PUBLISH_LIBRARY:?}" \
     "${RUBBLE_EXECUTABLE:?}" "${RUBBLE_PUBLISH_TARGET_ROOT:?}" \
     "${RUBBLE_CONFIG:-}" "${RUBBLE_CREDENTIALS:-}"
@@ -23,39 +21,37 @@ source "${RUBBLE_PUBLISH_LIBRARY:?}" \
 rubble_publish_config[github_repository]="${RUBBLE_PUBLISH_GITHUB_REPOSITORY:-}"
 rubble_publish_config[github_host]="${GH_HOST:-github.com}"
 rubble_publish_config[gitlab_project]="${RUBBLE_PUBLISH_GITLAB_PROJECT:-}"
-if [[ "${rubble_publish_config[adapter]}" == jenkins ]]; then
-    rubble_publish_config[jenkins_url]="${RUBBLE_BUILD_BUILDER_JENKINS_URL:-${rubble_publish_config[jenkins_url]}}"
-    rubble_publish_config[jenkins_user]="${RUBBLE_BUILD_BUILDER_JENKINS_USER:-${rubble_publish_config[jenkins_user]}}"
-    rubble_publish_config[jenkins_token_file]="${RUBBLE_BUILD_BUILDER_JENKINS_TOKEN_FILE:-${rubble_publish_config[jenkins_token_file]}}"
-    rubble_publish_config[wait]="${RUBBLE_BUILD_BUILDER_JENKINS_WAIT:-${rubble_publish_config[wait]}}"
-    rubble_publish_config[queue_timeout]="${RUBBLE_BUILD_BUILDER_JENKINS_QUEUE_TIMEOUT_SECONDS:-${rubble_publish_config[queue_timeout]}}"
-    rubble_publish_config[build_timeout]="${RUBBLE_BUILD_BUILDER_JENKINS_BUILD_TIMEOUT_SECONDS:-${rubble_publish_config[build_timeout]}}"
-fi
 rubble="${rubble_publish_config[rubble]}"
 remote_store="${rubble_publish_config[remote_store]}"
 
-# First, upload locally available Bricks in one DAG union. Any upload failure stops publication.
-declare -a _brick_paths=()
-for root in "${rubble_roots[@]}"; do
-    _brick_paths+=("${rubble_root_bricks[$root]}")
-done
-if "$rubble" push --depth 0 --expand-opaque \
-    -r "$remote_store" "${_brick_paths[@]}"; then
-    printf '[publish] Uploaded %s\n' "${rubble_roots[@]}" >&2
+# Fail before uploading Bricks if the checkout is dirty or this one-use identity is spent.
+rubble_publish_check_worktree rubble_publish_config "${rubble_managed_paths[@]}"
+rubble_publish_check_identity rubble_publish_config
+
+# Upload locally available Bricks when using --strategy shared.
+# Any upload failure stops publication; under --strategy full (non-shared
+# remote store), runners resolve cache state remotely, so skip local upload.
+if [[ "${rubble_publish_config[strategy]:-shared}" == shared ]]; then
+    for root in "${rubble_roots[@]}"; do
+        if "$rubble" push --depth 0 --expand-opaque \
+            -r "$remote_store" "${rubble_root_bricks[$root]}"; then
+            printf '[publish] Uploaded %s\n' "$root" >&2
+        else
+            status=$?
+            printf '[publish] ERROR: upload failed for %s (exit %s)\n' \
+                "$root" "$status" >&2
+            exit "$status"
+        fi
+    done
 else
-    status=$?
-    printf '[publish] ERROR: upload failed for %s (exit %s)\n' \
-        "${rubble_roots[*]}" "$status" >&2
-    exit "$status"
+    printf '[publish] Strategy is %s; skipping local remote-store upload\n' \
+        "${rubble_publish_config[strategy]}" >&2
 fi
 
 branch="${rubble_publish_config[suggested_branch]}"
 declare -A publication_resources=()
 declare -a publish_paths=()
 run_hint=''
-
-rubble_publish_check_worktree rubble_publish_config "${rubble_managed_paths[@]}"
-rubble_publish_check_identity rubble_publish_config
 
 # Only the default policy interprets its two known return-argument forms.
 # Return 0 for a matching checkout, 1 for a mismatch, or 2 if queries fail.
