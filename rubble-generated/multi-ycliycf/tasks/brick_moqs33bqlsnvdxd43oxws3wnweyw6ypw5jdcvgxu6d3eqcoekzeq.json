@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "job_id": "brick_moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq-tini"
+  ],
+  "members": [
+    "moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq-tini"
+  ],
+  "required_cached": [
+    "moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq-tini"
+  ]
+}

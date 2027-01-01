@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "job_id": "task_3qzist5rxrqkrj2wxqkynzctcbfqmzy7lppsbbcj46aaf54el7fa",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "s6j5aimh56pfhcrbsehcs23de4ryvhzcfgb5fho6dcvzq2sbdl7q-tini"
+  ],
+  "members": [
+    "kqwckksd6ih73axkw7c6i3ku4ndezibxhlf4y4j7ejp6uynfv7ba-tini-static-arm64",
+    "s6j5aimh56pfhcrbsehcs23de4ryvhzcfgb5fho6dcvzq2sbdl7q-tini"
+  ],
+  "required_cached": []
+}

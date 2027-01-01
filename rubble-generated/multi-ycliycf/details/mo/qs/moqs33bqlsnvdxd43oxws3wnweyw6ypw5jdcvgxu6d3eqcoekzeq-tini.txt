@@ -1,0 +1,14 @@
+=== Brick Details: moqs33b-tini ===
+ID:             moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq-tini
+Platform:       x86_64-linux
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> svqgd5g-tini-static-amd64
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (2 lines)
+===================================

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "planId": "multi-ycliycfvks42nsly5fs26tq4wmaenmwz3xroyplb6bmwmz6vfjha",
+  "planTitle": "2 bricks: aarch64-linux-s6j5aim-tini, x86_64-linux-moqs33b-tini",
+  "pipelineId": "d39ee119-3f10-4f92-b67f-6fae4f9ab477",
+  "strategy": "shared",
+  "remoteStore": "default",
+  "wait": true,
+  "suggestedBranch": "runs/d39ee119-3f10-4f92-b67f-6fae4f9ab477",
+  "commitMessage": "Run Rubble workflow for multi-ycliycfvks42nsly5fs26tq4wmaenmwz3xroyplb6bmwmz6vfjha",
+  "generatedRoot": "rubble-generated/multi-ycliycf",
+  "generatedTree": "rubble-generated",
+  "managedPaths": [
+    ".github/workflows/rubble.yml",
+    ".rubble/hooks",
+    ".rubble/publish.sh",
+    ".rubble/release.sh",
+    "rubble-generated"
+  ],
+  "roots": [
+    {
+      "id": "s6j5aimh56pfhcrbsehcs23de4ryvhzcfgb5fho6dcvzq2sbdl7q-tini",
+      "short": "s6j5aim-tini",
+      "name": "tini",
+      "platform": "aarch64-linux",
+      "brickPath": "rubble-generated/multi-ycliycf/store/s6/j5/brk-s6j5aimh56pfhcrbsehcs23de4ryvhzcfgb5fho6dcvzq2sbdl7q-tini.brick"
+    },
+    {
+      "id": "moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq-tini",
+      "short": "moqs33b-tini",
+      "name": "tini",
+      "platform": "x86_64-linux",
+      "brickPath": "rubble-generated/multi-ycliycf/store/mo/qs/brk-moqs33bqlsnvdxd43oxws3wnweyw6ypw5jdcvgxu6d3eqcoekzeq-tini.brick"
+    }
+  ],
+  "polling": {
+    "registrationTimeoutSeconds": 300,
+    "registrationIntervalSeconds": 5,
+    "buildTimeoutSeconds": 0,
+    "statusIntervalSeconds": 10
+  },
+  "authentication": {
+    "usesEncryptedLocalFiles": true
+  },
+  "service": {
+    "adapter": "github-actions",
+    "workflowPath": ".github/workflows/rubble.yml",
+    "environment": "rubble-pipeline-d39ee119-3f10-4f92-b67f-6fae4f9ab477"
+  }
+}

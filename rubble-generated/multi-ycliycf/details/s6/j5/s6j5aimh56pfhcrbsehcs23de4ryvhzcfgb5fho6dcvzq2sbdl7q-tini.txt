@@ -1,0 +1,14 @@
+=== Brick Details: s6j5aim-tini ===
+ID:             s6j5aimh56pfhcrbsehcs23de4ryvhzcfgb5fho6dcvzq2sbdl7q-tini
+Platform:       aarch64-linux
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> kqwckks-tini-static-arm64
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (2 lines)
+===================================

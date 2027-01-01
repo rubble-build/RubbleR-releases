@@ -1,0 +1,28 @@
+{ "id": "kqwckksd6ih73axkw7c6i3ku4ndezibxhlf4y4j7ejp6uynfv7ba-tini-static-arm64"
+, "name": "tini-static-arm64"
+, "src": {
+    "url": "https://github.com/krallin/tini/releases/download/v0.19.0/tini-static-arm64"
+  , "checksum": "sha256:eae1d3aa50c48fb23b8cbdf4e369d0910dfc538566bfd09df89a774aa84a48b9"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}
