@@ -1,0 +1,16 @@
+=== Brick Details: yenozyw-bzip2-1.0.8-r6.apk ===
+ID:             yenozywg5j7rikyirqweffk37of6kzkge34hwfauoczphjloixoq-bzip2-1.0.8-r6.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/bzip2-1.0.8-r6.apk (sha256:b714ceefb326...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=================================================

@@ -1,0 +1,17 @@
+=== Brick Details: lrs6kkm-findutils ===
+ID:             lrs6kkmpkg3r4k3q2a2nqadc7g3pzdldfufejbdfl2lx3sxjr54q-findutils
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - src -> m5lnpll-findutils-4.10.0-r0.apk
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (18 lines)
+========================================

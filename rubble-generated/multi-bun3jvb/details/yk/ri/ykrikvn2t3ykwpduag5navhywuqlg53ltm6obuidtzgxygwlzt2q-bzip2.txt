@@ -1,0 +1,17 @@
+=== Brick Details: ykrikvn-bzip2 ===
+ID:             ykrikvn2t3ykwpduag5navhywuqlg53ltm6obuidtzgxygwlzt2q-bzip2
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - src -> eukforn-bzip2-1.0.8-r6.apk
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (10 lines)
+====================================

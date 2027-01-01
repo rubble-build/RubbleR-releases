@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_tldmcj4smcriv5u6nvz5vra4ehujkbcspq25rgrjzviwwjthjyla",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "tldmcj4smcriv5u6nvz5vra4ehujkbcspq25rgrjzviwwjthjyla-bison"
+  ],
+  "members": [
+    "tldmcj4smcriv5u6nvz5vra4ehujkbcspq25rgrjzviwwjthjyla-bison"
+  ],
+  "required_cached": []
+}

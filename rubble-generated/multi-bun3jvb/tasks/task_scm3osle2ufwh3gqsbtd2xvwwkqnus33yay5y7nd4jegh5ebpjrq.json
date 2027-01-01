@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "job_id": "task_scm3osle2ufwh3gqsbtd2xvwwkqnus33yay5y7nd4jegh5ebpjrq",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "3l25kr6t3knqyp5bzisxkzfa4whmguvrimgrilr7sjybt4vy6deq-zstd",
+    "6fytfd3cr7bj32doz4drtzrcjyoud3cfprkqeqmwr6jmzqcu72wq-gpatch",
+    "fdfmhtyr73ijlfpulvv43yztvkq7amophxavdxmmctny56zxpwxq-xz",
+    "i4ce2yfsfbdvjsuulcs4q436m74juyoupiatcajwxhnomgov6x4a-gzip",
+    "lrs6kkmpkg3r4k3q2a2nqadc7g3pzdldfufejbdfl2lx3sxjr54q-findutils",
+    "nc524l4omesclvzi2qgqepfcx5egmhzzqmd7voxabojmwur2x2kq-gnu-sed",
+    "otjrznjkbe25casyfp4qmylmfjbgdmj6kbqx6y4rzvjetydcysaq-gawk",
+    "oyien4rcijgiojjqscdktp6lvaidb5i7s53krl7dbpsvn7lpsmlq-unzip",
+    "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries",
+    "nw7cnwrfrdoxbhraauuusxdupwrvlspj3wmb4qzys7oogydfi3wq-grep",
+    "tnkuy7f26siua3ytqfzjdeqyinblhvfcwdrwrrph6aasz45hmfwq-diffutils",
+    "xgs7y4vkf5h7kxxvoaauk5y6wxu2sqq2jads2dd2ywn5ea3r2gga-gnu-tar",
+    "xnei5lkoec74s6irpultomab5c7bep63wahuhjpgetnd5fzzlwdq-gnu-make",
+    "ykrikvn2t3ykwpduag5navhywuqlg53ltm6obuidtzgxygwlzt2q-bzip2"
+  ],
+  "members": [
+    "3l25kr6t3knqyp5bzisxkzfa4whmguvrimgrilr7sjybt4vy6deq-zstd",
+    "6fytfd3cr7bj32doz4drtzrcjyoud3cfprkqeqmwr6jmzqcu72wq-gpatch",
+    "fdfmhtyr73ijlfpulvv43yztvkq7amophxavdxmmctny56zxpwxq-xz",
+    "i4ce2yfsfbdvjsuulcs4q436m74juyoupiatcajwxhnomgov6x4a-gzip",
+    "lrs6kkmpkg3r4k3q2a2nqadc7g3pzdldfufejbdfl2lx3sxjr54q-findutils",
+    "nc524l4omesclvzi2qgqepfcx5egmhzzqmd7voxabojmwur2x2kq-gnu-sed",
+    "otjrznjkbe25casyfp4qmylmfjbgdmj6kbqx6y4rzvjetydcysaq-gawk",
+    "oyien4rcijgiojjqscdktp6lvaidb5i7s53krl7dbpsvn7lpsmlq-unzip",
+    "rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries",
+    "nw7cnwrfrdoxbhraauuusxdupwrvlspj3wmb4qzys7oogydfi3wq-grep",
+    "tnkuy7f26siua3ytqfzjdeqyinblhvfcwdrwrrph6aasz45hmfwq-diffutils",
+    "xgs7y4vkf5h7kxxvoaauk5y6wxu2sqq2jads2dd2ywn5ea3r2gga-gnu-tar",
+    "xnei5lkoec74s6irpultomab5c7bep63wahuhjpgetnd5fzzlwdq-gnu-make",
+    "ykrikvn2t3ykwpduag5navhywuqlg53ltm6obuidtzgxygwlzt2q-bzip2"
+  ],
+  "required_cached": []
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "planId": "multi-bun3jvb2d4xenhon5rildgnnqwodl5cvycyqa3tumzsahkdq5rza",
+  "planTitle": "2 bricks: bf6r3et-bootstrap-build-tools, pfmfmf4-bootstrap-build-tools",
+  "pipelineId": "e938ce45-27e2-4086-b6e3-cc78e4eb58d6",
+  "strategy": "full",
+  "remoteStore": "default",
+  "wait": true,
+  "suggestedBranch": "runs/e938ce45-27e2-4086-b6e3-cc78e4eb58d6",
+  "commitMessage": "Run Rubble workflow for multi-bun3jvb2d4xenhon5rildgnnqwodl5cvycyqa3tumzsahkdq5rza",
+  "generatedRoot": "rubble-generated/multi-bun3jvb",
+  "generatedTree": "rubble-generated",
+  "managedPaths": [
+    ".github/workflows/rubble.yml",
+    ".rubble/hooks",
+    ".rubble/publish.sh",
+    ".rubble/release.sh",
+    "rubble-generated"
+  ],
+  "roots": [
+    {
+      "id": "bf6r3etjfoejme3tox4kb2a3ov6jf7p2tkfsmfrryirsr4jxeeta-bootstrap-build-tools",
+      "short": "bf6r3et-bootstrap-build-tools",
+      "name": "bootstrap-build-tools",
+      "platform": null,
+      "brickPath": "rubble-generated/multi-bun3jvb/store/bf/6r/brk-bf6r3etjfoejme3tox4kb2a3ov6jf7p2tkfsmfrryirsr4jxeeta-bootstrap-build-tools.brick"
+    },
+    {
+      "id": "pfmfmf4gzx5o3d3xdabgtna2q3g6sm7iuobj2c7ftvoi43p6loza-bootstrap-build-tools",
+      "short": "pfmfmf4-bootstrap-build-tools",
+      "name": "bootstrap-build-tools",
+      "platform": null,
+      "brickPath": "rubble-generated/multi-bun3jvb/store/pf/mf/brk-pfmfmf4gzx5o3d3xdabgtna2q3g6sm7iuobj2c7ftvoi43p6loza-bootstrap-build-tools.brick"
+    }
+  ],
+  "polling": {
+    "registrationTimeoutSeconds": 300,
+    "registrationIntervalSeconds": 5,
+    "buildTimeoutSeconds": 0,
+    "statusIntervalSeconds": 10
+  },
+  "authentication": {
+    "usesEncryptedLocalFiles": true
+  },
+  "service": {
+    "adapter": "github-actions",
+    "workflowPath": ".github/workflows/rubble.yml",
+    "environment": "rubble-pipeline-e938ce45-27e2-4086-b6e3-cc78e4eb58d6"
+  }
+}

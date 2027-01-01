@@ -1,0 +1,16 @@
+=== Brick Details: wsjd6bh-gzip-1.13-r1.apk ===
+ID:             wsjd6bhyeay7o42k276g7ep5plfqmlqubqztlvbu5aw7rjjeuq2a-gzip-1.13-r1.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/gzip-1.13-r1.apk (sha256:deba1d20b331...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===============================================

@@ -1,0 +1,24 @@
+=== Brick Details: zt7f3pe-stdenv ===
+ID:             zt7f3pe7qllylmenhsmq3ba3u3gc7uabydmgzz75dgflytqhyv5a-stdenv
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (11):
+  - bash -> f5nai5y-bash            [transitive]
+  - zstd -> 3l25kr6-zstd            [transitive]
+  - xz -> fdfmhty-xz                [transitive]
+  - unzip -> oyien4r-unzip          [transitive]
+  - gzip -> i4ce2yf-gzip            [transitive]
+  - gnu_sed -> nc524l4-gnu-sed      [transitive]
+  - gawk -> otjrznj-gawk            [transitive]
+  - findutils -> lrs6kkm-findutils  [transitive]
+  - grep -> nw7cnwr-grep            [transitive]
+  - gnu_tar -> xgs7y4v-gnu-tar      [transitive]
+  - coreutils -> cx5xtre-coreutils  [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (33 lines)
+=====================================

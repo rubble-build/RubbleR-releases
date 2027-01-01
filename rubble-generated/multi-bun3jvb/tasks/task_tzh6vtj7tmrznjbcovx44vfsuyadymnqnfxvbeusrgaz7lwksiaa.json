@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "job_id": "task_tzh6vtj7tmrznjbcovx44vfsuyadymnqnfxvbeusrgaz7lwksiaa",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash",
+    "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf",
+    "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so",
+    "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+  ],
+  "members": [
+    "g3fxen4ug3f3g34imdsefwplwd3ulzn75tn5uxd5jqe7t23bzyna-bash-linux-aarch64",
+    "f5nai5ylzw7tmy3ssx3awpnz5hhzuuksulfofdgwgav3frypbpea-bash",
+    "nu72a7zrxgfiwzjx6xkvc7d3eorpvhltbyv6a3vxbwwuwkkhnguq-musl-1.2.5-r12.apk",
+    "qbrlu376mq3m5jhng65mdeobdbrpjzv3thrthfrpvoam77zovt3q-patchelf-0.18.0-aarch64.tar.gz",
+    "acziqgd67gkdt6k5utdbm2zpowmewxtrn6sdcs56y77qjfuczhza-patchelf",
+    "x6m3rqymxcy5i664gnpmwk7ucihlqh6ycfty4kbsjtg7mmfvb6eq-ld-musl.so",
+    "yrnexj7buee3jiahiefl24elesynr45ld446l24zfpj5uerppbfq-musl-install-tools"
+  ],
+  "required_cached": []
+}

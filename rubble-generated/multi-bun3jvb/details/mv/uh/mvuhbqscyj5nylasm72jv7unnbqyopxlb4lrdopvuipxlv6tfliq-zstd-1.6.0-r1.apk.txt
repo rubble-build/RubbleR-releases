@@ -1,0 +1,16 @@
+=== Brick Details: mvuhbqs-zstd-1.6.0-r1.apk ===
+ID:             mvuhbqscyj5nylasm72jv7unnbqyopxlb4lrdopvuipxlv6tfliq-zstd-1.6.0-r1.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/zstd-1.6.0-r1.apk (sha256:ffa45b7e3bf4...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+================================================

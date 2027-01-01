@@ -1,0 +1,16 @@
+=== Brick Details: oedx42p-m4-1.4.19-r3.apk ===
+ID:             oedx42pgtkscsyrm2vn6hyrci7hw74ladlpu6f6bwgt5yguhmyqq-m4-1.4.19-r3.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/m4-1.4.19-r3.apk (sha256:0892435547a5...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+===============================================

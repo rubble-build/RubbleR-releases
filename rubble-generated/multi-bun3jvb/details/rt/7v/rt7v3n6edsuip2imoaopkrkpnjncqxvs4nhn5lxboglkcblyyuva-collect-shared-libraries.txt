@@ -1,0 +1,14 @@
+=== Brick Details: rt7v3n6-collect-shared-libraries ===
+ID:             rt7v3n6edsuip2imoaopkrkpnjncqxvs4nhn5lxboglkcblyyuva-collect-shared-libraries
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> f5nai5y-bash  [transitive]
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+=======================================================

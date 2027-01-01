@@ -1,0 +1,18 @@
+=== Brick Details: vetbflw-gzip ===
+ID:             vetbflwsfh5beeohyuqjy3lvbv5eydxrlsngocrgc24bnargexla-gzip
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - src -> vta6yl5-gzip-1.13-r1.apk
+  - bash -> t2mw5cf-bash           [transitive]
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (17 lines)
+===================================

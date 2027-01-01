@@ -1,0 +1,16 @@
+=== Brick Details: isxo3o4-sed-4.9-r2.apk ===
+ID:             isxo3o4skm7vtiqyhakx4x4uxrw7hnycm3ldwp43grskdhxl3qxq-sed-4.9-r2.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/sed-4.9-r2.apk (sha256:162a2d85665a...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=============================================

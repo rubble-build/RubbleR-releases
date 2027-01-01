@@ -1,0 +1,20 @@
+=== Brick Details: nw7cnwr-grep ===
+ID:             nw7cnwrfrdoxbhraauuusxdupwrvlspj3wmb4qzys7oogydfi3wq-grep
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - pcre2_apk -> x7pwlzk-pcre2-10.43-r1.apk
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - grep_apk -> ja2gawp-grep-3.11-r0.apk
+  - bash -> f5nai5y-bash           [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+  - collect_libraries -> rt7v3n6-collect-shared-libraries
+
+Outputs (4):
+  out, bin, env, lib
+
+Actions (1):
+  1. shell (23 lines)
+===================================

@@ -1,0 +1,17 @@
+=== Brick Details: gt2qmyv-gnu-make ===
+ID:             gt2qmyvly6lcwvui6rbhl2xyfe4exupn2cjuzufw2w5cxpvfipiq-gnu-make
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> xfwlu7r-patchelf
+  - src -> opmf3fn-make-4.4.1-r2.apk
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (8 lines)
+=======================================

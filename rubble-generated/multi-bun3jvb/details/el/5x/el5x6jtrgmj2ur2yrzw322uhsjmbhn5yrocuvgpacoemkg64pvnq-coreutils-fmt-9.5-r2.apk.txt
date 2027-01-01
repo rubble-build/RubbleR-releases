@@ -1,0 +1,16 @@
+=== Brick Details: el5x6jt-coreutils-fmt-9.5-r2.apk ===
+ID:             el5x6jtrgmj2ur2yrzw322uhsjmbhn5yrocuvgpacoemkg64pvnq-coreutils-fmt-9.5-r2.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/coreutils-fmt-9.5-r2.apk (sha256:a913cfbb4b13...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=======================================================

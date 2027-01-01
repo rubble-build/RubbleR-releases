@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_vwt2c7ulhk5lezy7po64udnjsezs4dyurp5zw6swhnfbkmqfrlqa",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "vwt2c7ulhk5lezy7po64udnjsezs4dyurp5zw6swhnfbkmqfrlqa-bison"
+  ],
+  "members": [
+    "vwt2c7ulhk5lezy7po64udnjsezs4dyurp5zw6swhnfbkmqfrlqa-bison"
+  ],
+  "required_cached": []
+}

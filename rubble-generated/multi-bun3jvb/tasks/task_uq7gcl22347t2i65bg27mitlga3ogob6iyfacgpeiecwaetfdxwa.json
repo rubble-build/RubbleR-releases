@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "job_id": "task_uq7gcl22347t2i65bg27mitlga3ogob6iyfacgpeiecwaetfdxwa",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "3wwtx5ixdnmczqwlkgbexseadypsbpii62qqhxzwqnl3ldgitcrq-zstd",
+    "57zmaaccbptr2rljhw5xsciws227mnxiphnmk5jnxvg2fgx7hc6q-bzip2",
+    "flhvzthcjxmlee462kxxkb26vswbt3dxokomclkyndvzwrsmp2tq-findutils",
+    "gciqrtwdzrpzjw7n7mdzs4sbxq27dulxkvmq47me56ixsnwp2xla-unzip",
+    "gfk6b4t2ictu5ro45elzhh63qcbjou4lb77cgyztakiundyxugna-xz",
+    "gt2qmyvly6lcwvui6rbhl2xyfe4exupn2cjuzufw2w5cxpvfipiq-gnu-make",
+    "hc2quun2njl5gnixxxoyv5aeo3f6bn3jbpu3lm6torgbz5kqtawq-gnu-sed",
+    "lvl3nn7fztrnxnpilsafcxddh2xuju3726dpsmtedu5a4tiul4eq-gawk",
+    "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries",
+    "5aqzr5pukbupaigpcwa5yquqaq2utht5e2tbj3cjwse6udcdceuq-grep",
+    "lu2mnz4lu76ft57c7rfrogjuwqz5cimdbxyjh6t55fs4uafswtza-gnu-tar",
+    "tm6cslkjarmip2xnepesrvpjvbnamlpwqgg72ii3mt3ssulggtzq-gpatch",
+    "vetbflwsfh5beeohyuqjy3lvbv5eydxrlsngocrgc24bnargexla-gzip",
+    "vzmfjhuf5kfon3r3amkyjlwhqvjsdmcuqil53jc2lqfospmeu4pa-diffutils"
+  ],
+  "members": [
+    "3wwtx5ixdnmczqwlkgbexseadypsbpii62qqhxzwqnl3ldgitcrq-zstd",
+    "57zmaaccbptr2rljhw5xsciws227mnxiphnmk5jnxvg2fgx7hc6q-bzip2",
+    "flhvzthcjxmlee462kxxkb26vswbt3dxokomclkyndvzwrsmp2tq-findutils",
+    "gciqrtwdzrpzjw7n7mdzs4sbxq27dulxkvmq47me56ixsnwp2xla-unzip",
+    "gfk6b4t2ictu5ro45elzhh63qcbjou4lb77cgyztakiundyxugna-xz",
+    "gt2qmyvly6lcwvui6rbhl2xyfe4exupn2cjuzufw2w5cxpvfipiq-gnu-make",
+    "hc2quun2njl5gnixxxoyv5aeo3f6bn3jbpu3lm6torgbz5kqtawq-gnu-sed",
+    "lvl3nn7fztrnxnpilsafcxddh2xuju3726dpsmtedu5a4tiul4eq-gawk",
+    "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries",
+    "5aqzr5pukbupaigpcwa5yquqaq2utht5e2tbj3cjwse6udcdceuq-grep",
+    "lu2mnz4lu76ft57c7rfrogjuwqz5cimdbxyjh6t55fs4uafswtza-gnu-tar",
+    "tm6cslkjarmip2xnepesrvpjvbnamlpwqgg72ii3mt3ssulggtzq-gpatch",
+    "vetbflwsfh5beeohyuqjy3lvbv5eydxrlsngocrgc24bnargexla-gzip",
+    "vzmfjhuf5kfon3r3amkyjlwhqvjsdmcuqil53jc2lqfospmeu4pa-diffutils"
+  ],
+  "required_cached": []
+}

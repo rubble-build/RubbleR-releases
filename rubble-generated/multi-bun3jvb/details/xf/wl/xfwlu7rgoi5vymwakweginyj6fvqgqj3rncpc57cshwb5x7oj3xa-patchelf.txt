@@ -1,0 +1,14 @@
+=== Brick Details: xfwlu7r-patchelf ===
+ID:             xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf
+Platform:       x86_64-linux
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> srku7z2-patchelf-0.18.0-x86_64.tar.gz
+
+Outputs (4):
+  out, bin, env, share
+
+Actions (1):
+  1. shell (7 lines)
+=======================================

@@ -1,0 +1,20 @@
+=== Brick Details: vwt2c7u-bison ===
+ID:             vwt2c7ulhk5lezy7po64udnjsezs4dyurp5zw6swhnfbkmqfrlqa-bison
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - cmdaozr-publish-output-directory  [pre-build]
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so     [transitive]
+  - src -> bfahmy7-bison-3.8.2-r1.apk
+  - bash -> t2mw5cf-bash              [transitive]
+  - m4 -> ppnvnys-m4                  [transitive]
+
+Outputs (4):
+  out, bin, env, share
+
+Actions (2):
+  1. shell (33 lines)
+  2. shell (12 lines)
+====================================

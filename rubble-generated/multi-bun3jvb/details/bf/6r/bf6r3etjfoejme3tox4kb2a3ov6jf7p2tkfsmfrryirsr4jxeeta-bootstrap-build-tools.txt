@@ -1,0 +1,20 @@
+=== Brick Details: bf6r3et-bootstrap-build-tools ===
+ID:             bf6r3etjfoejme3tox4kb2a3ov6jf7p2tkfsmfrryirsr4jxeeta-bootstrap-build-tools
+Platform:       neutral (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (7):
+  - gpatch -> tm6cslk-gpatch        [transitive]
+  - gnu_make -> gt2qmyv-gnu-make    [transitive]
+  - diffutils -> vzmfjhu-diffutils  [transitive]
+  - perl -> v7xmgau-perl            [transitive]
+  - bzip2 -> 57zmaac-bzip2          [transitive]
+  - bison -> vwt2c7u-bison          [transitive]
+  - stdenv -> fua56uf-stdenv        [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (42 lines)
+====================================================

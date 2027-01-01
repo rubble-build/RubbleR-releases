@@ -1,0 +1,16 @@
+=== Brick Details: pbgxtcq-zstd-libs-1.6.0-r1.apk ===
+ID:             pbgxtcqlonizzeuf2xcbpssx4uw7x4fa6vfgistsrqzbkipocn6a-zstd-libs-1.6.0-r1.apk
+Platform:       neutral
+
+Sources (1):
+  - [url] https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/zstd-libs-1.6.0-r1.apk (sha256:139aa97b7eb4...)
+
+Outputs (1):
+  out
+
+Vars (1):
+  __rubble_skip_src_split__=true
+
+Actions (1):
+  1. shell (1 line)
+=====================================================

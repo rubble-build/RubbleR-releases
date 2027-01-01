@@ -1,0 +1,17 @@
+=== Brick Details: ipem7de-m4 ===
+ID:             ipem7denjbcunmskcqlow3yrdfgbwpfegtznlakuafyqbkm74lea-m4
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> acziqgd-patchelf
+  - src -> oedx42p-m4-1.4.19-r3.apk
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (4 lines)
+=================================

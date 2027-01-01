@@ -1,0 +1,17 @@
+=== Brick Details: otjrznj-gawk ===
+ID:             otjrznjkbe25casyfp4qmylmfjbgdmj6kbqx6y4rzvjetydcysaq-gawk
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - src -> 5td6qvq-gawk-5.3.1-r0.apk
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (7 lines)
+===================================

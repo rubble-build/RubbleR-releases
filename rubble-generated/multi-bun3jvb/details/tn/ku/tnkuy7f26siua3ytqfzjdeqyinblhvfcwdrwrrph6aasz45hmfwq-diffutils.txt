@@ -1,0 +1,17 @@
+=== Brick Details: tnkuy7f-diffutils ===
+ID:             tnkuy7f26siua3ytqfzjdeqyinblhvfcwdrwrrph6aasz45hmfwq-diffutils
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - src -> qvxcj4l-diffutils-3.10-r0.apk
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (19 lines)
+========================================

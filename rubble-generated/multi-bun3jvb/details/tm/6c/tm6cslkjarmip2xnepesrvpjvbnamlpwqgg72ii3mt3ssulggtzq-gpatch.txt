@@ -1,0 +1,17 @@
+=== Brick Details: tm6cslk-gpatch ===
+ID:             tm6cslkjarmip2xnepesrvpjvbnamlpwqgg72ii3mt3ssulggtzq-gpatch
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> xfwlu7r-patchelf
+  - src -> 7koge3m-patch-2.7.6-r10.apk
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (15 lines)
+=====================================

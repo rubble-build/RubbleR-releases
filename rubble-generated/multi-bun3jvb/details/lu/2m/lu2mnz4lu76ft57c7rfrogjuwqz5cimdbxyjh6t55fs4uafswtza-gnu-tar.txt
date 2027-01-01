@@ -1,0 +1,20 @@
+=== Brick Details: lu2mnz4-gnu-tar ===
+ID:             lu2mnz4lu76ft57c7rfrogjuwqz5cimdbxyjh6t55fs4uafswtza-gnu-tar
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - tar_apk -> rtjdny3-tar-1.35-r2.apk
+  - patchelf -> xfwlu7r-patchelf
+  - libattr_apk -> g5kws3k-libattr-2.5.2-r2.apk
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - musl_tools -> 6x2hs3t-musl-install-tools
+  - collect_libraries -> lze443x-collect-shared-libraries
+  - acl_libs_apk -> pbjeecl-acl-libs-2.3.2-r1.apk
+
+Outputs (4):
+  out, bin, env, lib
+
+Actions (1):
+  1. shell (22 lines)
+======================================

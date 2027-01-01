@@ -1,0 +1,17 @@
+=== Brick Details: lvl3nn7-gawk ===
+ID:             lvl3nn7fztrnxnpilsafcxddh2xuju3726dpsmtedu5a4tiul4eq-gawk
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - src -> imjuc3s-gawk-5.3.1-r0.apk
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (7 lines)
+===================================

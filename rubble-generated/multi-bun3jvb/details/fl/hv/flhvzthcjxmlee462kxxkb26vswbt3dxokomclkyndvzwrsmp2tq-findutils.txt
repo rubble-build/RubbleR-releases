@@ -1,0 +1,17 @@
+=== Brick Details: flhvzth-findutils ===
+ID:             flhvzthcjxmlee462kxxkb26vswbt3dxokomclkyndvzwrsmp2tq-findutils
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - src -> 4gvhwzf-findutils-4.10.0-r0.apk
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (18 lines)
+========================================

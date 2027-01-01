@@ -1,0 +1,24 @@
+=== Brick Details: fua56uf-stdenv ===
+ID:             fua56ufq3q7hdba3wnlbb4qnn7gbtvnzxnklsgfdtjsi43g5j47q-stdenv
+Platform:       neutral (build: x86_64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (11):
+  - bash -> t2mw5cf-bash            [transitive]
+  - zstd -> 3wwtx5i-zstd            [transitive]
+  - xz -> gfk6b4t-xz                [transitive]
+  - unzip -> gciqrtw-unzip          [transitive]
+  - gzip -> vetbflw-gzip            [transitive]
+  - gnu_sed -> hc2quun-gnu-sed      [transitive]
+  - gawk -> lvl3nn7-gawk            [transitive]
+  - findutils -> flhvzth-findutils  [transitive]
+  - grep -> 5aqzr5p-grep            [transitive]
+  - gnu_tar -> lu2mnz4-gnu-tar      [transitive]
+  - coreutils -> 7eur3qz-coreutils  [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (33 lines)
+=====================================

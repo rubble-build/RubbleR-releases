@@ -1,0 +1,15 @@
+=== Brick Details: 6x2hs3t-musl-install-tools ===
+ID:             6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools
+Platform:       neutral (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> t2mw5cf-bash  [transitive]
+
+Outputs (2):
+  install, link_commands
+
+Actions (2):
+  1. write -> $install
+  2. write -> $link_commands
+=================================================

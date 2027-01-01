@@ -1,0 +1,28 @@
+{ "id": "nws6zlpln3tj2nmcg2rgeg6oz734dmzdwollxgmfencuocanafpq-xz-libs-5.8.4-r0.apk"
+, "name": "xz-libs-5.8.4-r0.apk"
+, "src": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/xz-libs-5.8.4-r0.apk"
+  , "checksum": "sha256:6f5303a049a23f68659205eda4840865370340905e0481ba5266c19e2f49b585"
+  }
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "var": [
+    { "name": "__rubble_skip_src_split__"
+    , "value": "true"
+    }
+  ]
+, "outputs": [
+    { "name": "out" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "cp -ar \"$src\" \"$out\""
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+}

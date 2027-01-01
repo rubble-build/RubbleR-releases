@@ -1,0 +1,18 @@
+=== Brick Details: 3l25kr6-zstd ===
+ID:             3l25kr6t3knqyp5bzisxkzfa4whmguvrimgrilr7sjybt4vy6deq-zstd
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - zstd_libs_apk -> pbgxtcq-zstd-libs-1.6.0-r1.apk
+  - zstd_apk -> 2pa3cne-zstd-1.6.0-r1.apk
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (4):
+  out, bin, env, lib
+
+Actions (1):
+  1. shell (45 lines)
+===================================

@@ -1,0 +1,20 @@
+=== Brick Details: 5aqzr5p-grep ===
+ID:             5aqzr5pukbupaigpcwa5yquqaq2utht5e2tbj3cjwse6udcdceuq-grep
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - pcre2_apk -> icc3vbh-pcre2-10.43-r1.apk
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - grep_apk -> c3s55lk-grep-3.11-r0.apk
+  - bash -> t2mw5cf-bash           [transitive]
+  - musl_tools -> 6x2hs3t-musl-install-tools
+  - collect_libraries -> lze443x-collect-shared-libraries
+
+Outputs (4):
+  out, bin, env, lib
+
+Actions (1):
+  1. shell (23 lines)
+===================================

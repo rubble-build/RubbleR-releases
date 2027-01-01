@@ -1,0 +1,18 @@
+=== Brick Details: i4ce2yf-gzip ===
+ID:             i4ce2yfsfbdvjsuulcs4q436m74juyoupiatcajwxhnomgov6x4a-gzip
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so  [transitive]
+  - src -> wsjd6bh-gzip-1.13-r1.apk
+  - bash -> f5nai5y-bash           [transitive]
+  - musl_tools -> yrnexj7-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (17 lines)
+===================================

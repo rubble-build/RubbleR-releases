@@ -1,0 +1,17 @@
+=== Brick Details: vzmfjhu-diffutils ===
+ID:             vzmfjhuf5kfon3r3amkyjlwhqvjsdmcuqil53jc2lqfospmeu4pa-diffutils
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - src -> pp5mdkq-diffutils-3.10-r0.apk
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (19 lines)
+========================================

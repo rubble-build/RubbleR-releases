@@ -1,0 +1,20 @@
+=== Brick Details: tldmcj4-bison ===
+ID:             tldmcj4smcriv5u6nvz5vra4ehujkbcspq25rgrjzviwwjthjyla-bison
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (6):
+  - cmdaozr-publish-output-directory  [pre-build]
+  - patchelf -> acziqgd-patchelf
+  - ld_musl -> x6m3rqy-ld-musl.so     [transitive]
+  - src -> ysrvjzn-bison-3.8.2-r1.apk
+  - bash -> f5nai5y-bash              [transitive]
+  - m4 -> ipem7de-m4                  [transitive]
+
+Outputs (4):
+  out, bin, env, share
+
+Actions (2):
+  1. shell (33 lines)
+  2. shell (12 lines)
+====================================

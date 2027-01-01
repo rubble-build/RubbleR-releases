@@ -1,0 +1,18 @@
+=== Brick Details: gfk6b4t-xz ===
+ID:             gfk6b4t2ictu5ro45elzhh63qcbjou4lb77cgyztakiundyxugna-xz
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - xz_libs_apk -> nws6zlp-xz-libs-5.8.4-r0.apk
+  - xz_apk -> 4i46vt6-xz-5.8.4-r0.apk
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (4):
+  out, bin, env, lib
+
+Actions (1):
+  1. shell (18 lines)
+=================================

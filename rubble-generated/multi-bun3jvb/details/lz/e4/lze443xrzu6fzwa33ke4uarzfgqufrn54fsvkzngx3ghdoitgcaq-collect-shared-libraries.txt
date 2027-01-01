@@ -1,0 +1,14 @@
+=== Brick Details: lze443x-collect-shared-libraries ===
+ID:             lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries
+Platform:       neutral (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> t2mw5cf-bash  [transitive]
+
+Outputs (1):
+  script
+
+Actions (1):
+  1. write -> $script
+=======================================================

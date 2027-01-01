@@ -1,0 +1,21 @@
+=== Brick Details: v7xmgau-perl ===
+ID:             v7xmgau7efinec2g27hla24juh24guifoirlq5cixpescszhnfca-perl
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (7):
+  - zlib_apk -> yptdzmc-zlib-1.4-r0.apk
+  - cmdaozr-publish-output-directory  [pre-build]
+  - perl_apk -> 7wbigrl-perl-5.40.4-r0.apk
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so     [transitive]
+  - bash -> t2mw5cf-bash              [transitive]
+  - collect_libraries -> lze443x-collect-shared-libraries
+
+Outputs (5):
+  out, bin, env, lib, share
+
+Actions (2):
+  1. shell (59 lines)
+  2. shell (11 lines)
+===================================

@@ -1,0 +1,20 @@
+=== Brick Details: pfmfmf4-bootstrap-build-tools ===
+ID:             pfmfmf4gzx5o3d3xdabgtna2q3g6sm7iuobj2c7ftvoi43p6loza-bootstrap-build-tools
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (7):
+  - gpatch -> 6fytfd3-gpatch        [transitive]
+  - gnu_make -> xnei5lk-gnu-make    [transitive]
+  - diffutils -> tnkuy7f-diffutils  [transitive]
+  - perl -> 5dr6fgf-perl            [transitive]
+  - bzip2 -> ykrikvn-bzip2          [transitive]
+  - bison -> tldmcj4-bison          [transitive]
+  - stdenv -> zt7f3pe-stdenv        [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (42 lines)
+====================================================

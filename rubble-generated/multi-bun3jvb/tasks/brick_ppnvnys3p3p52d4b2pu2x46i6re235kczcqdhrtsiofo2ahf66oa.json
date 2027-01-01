@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_ppnvnys3p3p52d4b2pu2x46i6re235kczcqdhrtsiofo2ahf66oa",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "ppnvnys3p3p52d4b2pu2x46i6re235kczcqdhrtsiofo2ahf66oa-m4"
+  ],
+  "members": [
+    "ppnvnys3p3p52d4b2pu2x46i6re235kczcqdhrtsiofo2ahf66oa-m4"
+  ],
+  "required_cached": []
+}

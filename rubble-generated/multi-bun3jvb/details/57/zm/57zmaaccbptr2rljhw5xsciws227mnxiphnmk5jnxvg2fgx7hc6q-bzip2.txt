@@ -1,0 +1,17 @@
+=== Brick Details: 57zmaac-bzip2 ===
+ID:             57zmaaccbptr2rljhw5xsciws227mnxiphnmk5jnxvg2fgx7hc6q-bzip2
+Platform:       x86_64-linux (build: x86_64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (4):
+  - patchelf -> xfwlu7r-patchelf
+  - ld_musl -> wkmpl2h-ld-musl.so  [transitive]
+  - src -> yenozyw-bzip2-1.0.8-r6.apk
+  - musl_tools -> 6x2hs3t-musl-install-tools
+
+Outputs (3):
+  out, bin, env
+
+Actions (1):
+  1. shell (10 lines)
+====================================

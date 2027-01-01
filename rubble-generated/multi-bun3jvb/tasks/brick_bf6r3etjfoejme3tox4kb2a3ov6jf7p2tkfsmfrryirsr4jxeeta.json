@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_bf6r3etjfoejme3tox4kb2a3ov6jf7p2tkfsmfrryirsr4jxeeta",
+  "strategy": "full",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "bf6r3etjfoejme3tox4kb2a3ov6jf7p2tkfsmfrryirsr4jxeeta-bootstrap-build-tools"
+  ],
+  "members": [
+    "bf6r3etjfoejme3tox4kb2a3ov6jf7p2tkfsmfrryirsr4jxeeta-bootstrap-build-tools"
+  ],
+  "required_cached": []
+}
