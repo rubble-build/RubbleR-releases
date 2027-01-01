@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_rbkoxmutglmq7z2lyhyzctvlvml5fljw2zs6rg3jctpdqt6bmuuq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "rbkoxmutglmq7z2lyhyzctvlvml5fljw2zs6rg3jctpdqt6bmuuq-rubble-web-assets"
+  ],
+  "members": [
+    "rbkoxmutglmq7z2lyhyzctvlvml5fljw2zs6rg3jctpdqt6bmuuq-rubble-web-assets"
+  ],
+  "required_cached": []
+}

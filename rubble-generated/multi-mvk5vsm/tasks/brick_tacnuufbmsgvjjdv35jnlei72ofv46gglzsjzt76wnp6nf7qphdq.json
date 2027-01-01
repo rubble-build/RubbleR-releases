@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_tacnuufbmsgvjjdv35jnlei72ofv46gglzsjzt76wnp6nf7qphdq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "tacnuufbmsgvjjdv35jnlei72ofv46gglzsjzt76wnp6nf7qphdq-binaryen-117"
+  ],
+  "members": [
+    "tacnuufbmsgvjjdv35jnlei72ofv46gglzsjzt76wnp6nf7qphdq-binaryen-117"
+  ],
+  "required_cached": []
+}

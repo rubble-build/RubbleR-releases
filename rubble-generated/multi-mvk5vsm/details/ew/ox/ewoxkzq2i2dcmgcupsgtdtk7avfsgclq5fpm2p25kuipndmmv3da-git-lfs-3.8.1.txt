@@ -1,0 +1,14 @@
+=== Brick Details: ewoxkzq-git-lfs-3.8.1 ===
+ID:             ewoxkzq2i2dcmgcupsgtdtk7avfsgclq5fpm2p25kuipndmmv3da-git-lfs-3.8.1
+Platform:       aarch64-linux
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> 3fshyug-git-lfs-linux-arm64-v3.8.1.tar.gz
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (4 lines)
+============================================

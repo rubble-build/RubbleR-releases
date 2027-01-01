@@ -1,0 +1,20 @@
+=== Brick Details: vff6i6v-rubble-runtime-env ===
+ID:             vff6i6vhs3yn7zm6st5jyastbnirisafqvjo43ytmlesdfqdoqeq-rubble-runtime-env
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (7):
+  - git_lfs -> ewoxkzq-git-lfs-3.8.1  [transitive]
+  - gpatch -> 6fytfd3-gpatch          [transitive]
+  - gnu_make -> xnei5lk-gnu-make      [transitive]
+  - curl -> 6fjby3h-curl              [transitive]
+  - binutils -> wekjw6j-binutils      [transitive]
+  - stdenv -> zt7f3pe-stdenv          [transitive]
+  - git -> 5hjbvds-git                [transitive]
+
+Outputs (1):
+  env
+
+Actions (1):
+  1. shell (29 lines)
+=================================================

@@ -1,0 +1,14 @@
+=== Brick Details: tacnuuf-binaryen-117 ===
+ID:             tacnuufbmsgvjjdv35jnlei72ofv46gglzsjzt76wnp6nf7qphdq-binaryen-117
+Platform:       aarch64-linux
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> zqh6lun-binaryen-version_117-aarch64-linux.tar.gz
+
+Outputs (1):
+  bin
+
+Actions (1):
+  1. shell (6 lines)
+===========================================

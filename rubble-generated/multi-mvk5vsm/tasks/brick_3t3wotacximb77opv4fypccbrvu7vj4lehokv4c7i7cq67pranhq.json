@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_3t3wotacximb77opv4fypccbrvu7vj4lehokv4c7i7cq67pranhq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "3t3wotacximb77opv4fypccbrvu7vj4lehokv4c7i7cq67pranhq-rustc-1.99.1"
+  ],
+  "members": [
+    "3t3wotacximb77opv4fypccbrvu7vj4lehokv4c7i7cq67pranhq-rustc-1.99.1"
+  ],
+  "required_cached": []
+}

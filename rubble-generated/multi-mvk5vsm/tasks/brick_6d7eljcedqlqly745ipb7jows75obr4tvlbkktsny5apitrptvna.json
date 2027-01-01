@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_6d7eljcedqlqly745ipb7jows75obr4tvlbkktsny5apitrptvna",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "6d7eljcedqlqly745ipb7jows75obr4tvlbkktsny5apitrptvna-RubbleR.git"
+  ],
+  "members": [
+    "6d7eljcedqlqly745ipb7jows75obr4tvlbkktsny5apitrptvna-RubbleR.git"
+  ],
+  "required_cached": []
+}

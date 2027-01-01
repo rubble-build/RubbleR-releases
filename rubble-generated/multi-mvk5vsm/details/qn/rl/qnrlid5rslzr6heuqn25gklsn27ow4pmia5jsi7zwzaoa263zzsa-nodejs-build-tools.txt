@@ -1,0 +1,16 @@
+=== Brick Details: qnrlid5-nodejs-build-tools ===
+ID:             qnrlid5rslzr6heuqn25gklsn27ow4pmia5jsi7zwzaoa263zzsa-nodejs-build-tools
+Platform:       neutral (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (1):
+  - bash -> f5nai5y-bash  [transitive]
+
+Outputs (3):
+  write_env, check_node_gyp_python, check_npm_shell
+
+Actions (3):
+  1. write -> $write_env
+  2. write -> $check_npm_shell
+  3. write -> $check_node_gyp_python
+=================================================

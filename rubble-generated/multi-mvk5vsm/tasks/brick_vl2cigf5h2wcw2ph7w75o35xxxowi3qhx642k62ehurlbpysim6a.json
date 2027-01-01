@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_vl2cigf5h2wcw2ph7w75o35xxxowi3qhx642k62ehurlbpysim6a",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "vl2cigf5h2wcw2ph7w75o35xxxowi3qhx642k62ehurlbpysim6a-llvm-tools-1.99.1"
+  ],
+  "members": [
+    "vl2cigf5h2wcw2ph7w75o35xxxowi3qhx642k62ehurlbpysim6a-llvm-tools-1.99.1"
+  ],
+  "required_cached": []
+}

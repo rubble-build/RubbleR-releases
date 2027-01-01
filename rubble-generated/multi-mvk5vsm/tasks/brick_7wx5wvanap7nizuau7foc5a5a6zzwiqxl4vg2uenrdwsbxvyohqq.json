@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_7wx5wvanap7nizuau7foc5a5a6zzwiqxl4vg2uenrdwsbxvyohqq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "7wx5wvanap7nizuau7foc5a5a6zzwiqxl4vg2uenrdwsbxvyohqq-rubble"
+  ],
+  "members": [
+    "7wx5wvanap7nizuau7foc5a5a6zzwiqxl4vg2uenrdwsbxvyohqq-rubble"
+  ],
+  "required_cached": []
+}

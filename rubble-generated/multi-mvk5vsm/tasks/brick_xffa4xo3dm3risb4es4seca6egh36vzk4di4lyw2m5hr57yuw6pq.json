@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_xffa4xo3dm3risb4es4seca6egh36vzk4di4lyw2m5hr57yuw6pq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "xffa4xo3dm3risb4es4seca6egh36vzk4di4lyw2m5hr57yuw6pq-bun-1.4.3"
+  ],
+  "members": [
+    "xffa4xo3dm3risb4es4seca6egh36vzk4di4lyw2m5hr57yuw6pq-bun-1.4.3"
+  ],
+  "required_cached": []
+}

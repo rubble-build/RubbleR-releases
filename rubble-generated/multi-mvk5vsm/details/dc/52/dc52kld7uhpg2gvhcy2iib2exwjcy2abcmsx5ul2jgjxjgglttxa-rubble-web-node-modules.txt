@@ -1,0 +1,15 @@
+=== Brick Details: dc52kld-rubble-web-node-modules ===
+ID:             dc52kld7uhpg2gvhcy2iib2exwjcy2abcmsx5ul2jgjxjgglttxa-rubble-web-node-modules
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque
+
+Inputs (2):
+  - yr6efnv-nodejs                      [pre-build]
+  - src -> zqoabx4-RubbleR.git.partial  [post-checkout, install-to: dir->./]
+
+Outputs (1):
+  out
+
+Actions (1):
+  1. shell (33 lines)
+======================================================

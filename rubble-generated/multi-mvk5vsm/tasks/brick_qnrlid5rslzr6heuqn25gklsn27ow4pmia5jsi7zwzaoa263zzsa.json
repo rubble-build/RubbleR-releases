@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_qnrlid5rslzr6heuqn25gklsn27ow4pmia5jsi7zwzaoa263zzsa",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "qnrlid5rslzr6heuqn25gklsn27ow4pmia5jsi7zwzaoa263zzsa-nodejs-build-tools"
+  ],
+  "members": [
+    "qnrlid5rslzr6heuqn25gklsn27ow4pmia5jsi7zwzaoa263zzsa-nodejs-build-tools"
+  ],
+  "required_cached": []
+}

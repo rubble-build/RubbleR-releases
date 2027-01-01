@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_mljsdyrnqdue7cbqk3ilufsj3e5hxetsywbm7wzf72jo74cjy25q",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "mljsdyrnqdue7cbqk3ilufsj3e5hxetsywbm7wzf72jo74cjy25q-python3"
+  ],
+  "members": [
+    "mljsdyrnqdue7cbqk3ilufsj3e5hxetsywbm7wzf72jo74cjy25q-python3"
+  ],
+  "required_cached": []
+}

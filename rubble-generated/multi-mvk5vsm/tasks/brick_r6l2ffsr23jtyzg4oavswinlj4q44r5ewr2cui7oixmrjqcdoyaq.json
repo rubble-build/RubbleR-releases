@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_r6l2ffsr23jtyzg4oavswinlj4q44r5ewr2cui7oixmrjqcdoyaq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "r6l2ffsr23jtyzg4oavswinlj4q44r5ewr2cui7oixmrjqcdoyaq-cargo-1.99.1"
+  ],
+  "members": [
+    "r6l2ffsr23jtyzg4oavswinlj4q44r5ewr2cui7oixmrjqcdoyaq-cargo-1.99.1"
+  ],
+  "required_cached": []
+}

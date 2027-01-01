@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_76lao3bnpein6f4ggp4dwci7cdyywjnb5i7by4forhkbzf6lju6a",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "76lao3bnpein6f4ggp4dwci7cdyywjnb5i7by4forhkbzf6lju6a-wasm-pack-0.15.0"
+  ],
+  "members": [
+    "76lao3bnpein6f4ggp4dwci7cdyywjnb5i7by4forhkbzf6lju6a-wasm-pack-0.15.0"
+  ],
+  "required_cached": []
+}

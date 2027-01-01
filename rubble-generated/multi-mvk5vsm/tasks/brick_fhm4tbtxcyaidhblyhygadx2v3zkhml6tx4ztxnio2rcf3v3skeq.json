@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_fhm4tbtxcyaidhblyhygadx2v3zkhml6tx4ztxnio2rcf3v3skeq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "fhm4tbtxcyaidhblyhygadx2v3zkhml6tx4ztxnio2rcf3v3skeq-gcc-glibc-prebuilt-stage"
+  ],
+  "members": [
+    "fhm4tbtxcyaidhblyhygadx2v3zkhml6tx4ztxnio2rcf3v3skeq-gcc-glibc-prebuilt-stage"
+  ],
+  "required_cached": []
+}

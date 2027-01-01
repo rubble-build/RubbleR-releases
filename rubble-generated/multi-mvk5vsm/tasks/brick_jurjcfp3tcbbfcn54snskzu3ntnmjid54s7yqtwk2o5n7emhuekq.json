@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_jurjcfp3tcbbfcn54snskzu3ntnmjid54s7yqtwk2o5n7emhuekq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "jurjcfp3tcbbfcn54snskzu3ntnmjid54s7yqtwk2o5n7emhuekq-rubble-elf-runtime"
+  ],
+  "members": [
+    "jurjcfp3tcbbfcn54snskzu3ntnmjid54s7yqtwk2o5n7emhuekq-rubble-elf-runtime"
+  ],
+  "required_cached": []
+}

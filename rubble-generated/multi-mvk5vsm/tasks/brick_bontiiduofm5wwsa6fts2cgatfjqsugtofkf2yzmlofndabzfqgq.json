@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_bontiiduofm5wwsa6fts2cgatfjqsugtofkf2yzmlofndabzfqgq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "bontiiduofm5wwsa6fts2cgatfjqsugtofkf2yzmlofndabzfqgq-wasm-bindgen-cli-0.2.130"
+  ],
+  "members": [
+    "bontiiduofm5wwsa6fts2cgatfjqsugtofkf2yzmlofndabzfqgq-wasm-bindgen-cli-0.2.130"
+  ],
+  "required_cached": []
+}

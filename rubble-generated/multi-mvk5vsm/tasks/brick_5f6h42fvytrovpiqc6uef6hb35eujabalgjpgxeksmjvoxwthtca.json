@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_5f6h42fvytrovpiqc6uef6hb35eujabalgjpgxeksmjvoxwthtca",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "5f6h42fvytrovpiqc6uef6hb35eujabalgjpgxeksmjvoxwthtca-wasm-pack-v0.15.0-aarch64-unknown-linux-musl.tar.gz"
+  ],
+  "members": [
+    "5f6h42fvytrovpiqc6uef6hb35eujabalgjpgxeksmjvoxwthtca-wasm-pack-v0.15.0-aarch64-unknown-linux-musl.tar.gz"
+  ],
+  "required_cached": []
+}

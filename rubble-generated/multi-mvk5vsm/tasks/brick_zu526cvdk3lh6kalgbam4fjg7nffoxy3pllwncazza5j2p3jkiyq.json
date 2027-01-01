@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq-elf-tools"
+  ],
+  "members": [
+    "zu526cvdk3lh6kalgbam4fjg7nffoxy3pllwncazza5j2p3jkiyq-elf-tools"
+  ],
+  "required_cached": []
+}

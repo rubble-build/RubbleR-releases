@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_vff6i6vhs3yn7zm6st5jyastbnirisafqvjo43ytmlesdfqdoqeq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "vff6i6vhs3yn7zm6st5jyastbnirisafqvjo43ytmlesdfqdoqeq-rubble-runtime-env"
+  ],
+  "members": [
+    "vff6i6vhs3yn7zm6st5jyastbnirisafqvjo43ytmlesdfqdoqeq-rubble-runtime-env"
+  ],
+  "required_cached": []
+}

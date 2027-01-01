@@ -1,0 +1,1777 @@
+{ "id": "fua56ufq3q7hdba3wnlbb4qnn7gbtvnzxnklsgfdtjsi43g5j47q-stdenv"
+, "name": "stdenv"
+, "rubble_home": "/var/lib/rubble"
+, "opaque": true
+, "inputs": [
+    { "brick": "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash"
+    , "alias": "bash"
+    , "transitive": "true"
+    }
+  , { "brick": "3wwtx5ixdnmczqwlkgbexseadypsbpii62qqhxzwqnl3ldgitcrq-zstd"
+    , "alias": "zstd"
+    , "transitive": "true"
+    }
+  , { "brick": "gfk6b4t2ictu5ro45elzhh63qcbjou4lb77cgyztakiundyxugna-xz"
+    , "alias": "xz"
+    , "transitive": "true"
+    }
+  , { "brick": "gciqrtwdzrpzjw7n7mdzs4sbxq27dulxkvmq47me56ixsnwp2xla-unzip"
+    , "alias": "unzip"
+    , "transitive": "true"
+    }
+  , { "brick": "vetbflwsfh5beeohyuqjy3lvbv5eydxrlsngocrgc24bnargexla-gzip"
+    , "alias": "gzip"
+    , "transitive": "true"
+    }
+  , { "brick": "hc2quun2njl5gnixxxoyv5aeo3f6bn3jbpu3lm6torgbz5kqtawq-gnu-sed"
+    , "alias": "gnu_sed"
+    , "transitive": "true"
+    }
+  , { "brick": "lvl3nn7fztrnxnpilsafcxddh2xuju3726dpsmtedu5a4tiul4eq-gawk"
+    , "alias": "gawk"
+    , "transitive": "true"
+    }
+  , { "brick": "flhvzthcjxmlee462kxxkb26vswbt3dxokomclkyndvzwrsmp2tq-findutils"
+    , "alias": "findutils"
+    , "transitive": "true"
+    }
+  , { "brick": "5aqzr5pukbupaigpcwa5yquqaq2utht5e2tbj3cjwse6udcdceuq-grep"
+    , "alias": "grep"
+    , "transitive": "true"
+    }
+  , { "brick": "lu2mnz4lu76ft57c7rfrogjuwqz5cimdbxyjh6t55fs4uafswtza-gnu-tar"
+    , "alias": "gnu_tar"
+    , "transitive": "true"
+    }
+  , { "brick": "7eur3qzwergd63j3oqwjgqx227qh7s2nxvg3vynqulpeejh4mpfq-coreutils"
+    , "alias": "coreutils"
+    , "transitive": "true"
+    }
+  ]
+, "env": [
+    { "name": "IMPURE_ENV"
+    , "value": "all_proxy http_proxy https_proxy no_proxy" }
+  ]
+, "outputs": [
+    { "name": "env" }
+  ]
+, "builder": [
+    { "shell": {
+        "value": [
+          "{\n"
+        , "  printf '# Standard Linux environment setup script\\n'\n"
+        , "  printf 'source %q\\n' \"${bash[env]}\"\n"
+        , "  printf 'source %q\\n' \"${coreutils[env]}\"\n"
+        , "  printf 'source %q\\n' \"${findutils[env]}\"\n"
+        , "  printf 'source %q\\n' \"${gnu_sed[env]}\"\n"
+        , "  printf 'source %q\\n' \"${grep[env]}\"\n"
+        , "  printf 'source %q\\n' \"${gawk[env]}\"\n"
+        , "  printf 'source %q\\n' \"${gnu_tar[env]}\"\n"
+        , "  printf 'source %q\\n' \"${gzip[env]}\"\n"
+        , "  printf 'source %q\\n' \"${xz[env]}\"\n"
+        , "  printf 'source %q\\n' \"${zstd[env]}\"\n"
+        , "  printf 'source %q\\n' \"${unzip[env]}\"\n"
+        , "  printf 'hash -r 2>/dev/null || true\\n'\n"
+        , "} > \"$env\"\n"
+        , "\n"
+        , "(\n"
+        , "  PATH=\"\"\n"
+        , "  source \"$env\"\n"
+        , "  for cmd in bash sh ls find xargs sed grep awk tar gzip xz zstd unzip; do\n"
+        , "    command -v \"$cmd\" >/dev/null\n"
+        , "  done\n"
+        , "  printf %s \"rubble stdenv probe\" | gzip -c > \"$TMP/stdenv-probe.gz\"\n"
+        , "  actual=\"$(gunzip -c \"$TMP/stdenv-probe.gz\")\"\n"
+        , "  test \"$actual\" = \"rubble stdenv probe\"\n"
+        , "  rm -f \"$TMP/stdenv-probe.gz\"\n"
+        , "  for excluded in perl gcc g++ readelf strip ar patchelf git curl make patch bison m4; do\n"
+        , "    if command -v \"$excluded\" >/dev/null 2>&1; then\n"
+        , "      echo \"Unexpected tool in stdenv: $excluded\" >&2\n"
+        , "      exit 1\n"
+        , "    fi\n"
+        , "  done\n"
+        , ")"
+        ]
+      , "format": "text"
+      }
+    }
+  ]
+, "inventory": {
+    "rwpax7e47kogssgt6jr7ggolzpfzhcgrd4l5tdptdbqqdhb5pmba-zstd-libs-1.6.0-r1.apk":
+      { "id": "rwpax7e47kogssgt6jr7ggolzpfzhcgrd4l5tdptdbqqdhb5pmba-zstd-libs-1.6.0-r1.apk"
+      , "name": "zstd-libs-1.6.0-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/zstd-libs-1.6.0-r1.apk"
+        , "checksum": "sha256:0e16941227acaa16f40c3cfa1a89ee5c9c8b765bff47d6b908e2d3f5379b70af"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "mvuhbqscyj5nylasm72jv7unnbqyopxlb4lrdopvuipxlv6tfliq-zstd-1.6.0-r1.apk":
+      { "id": "mvuhbqscyj5nylasm72jv7unnbqyopxlb4lrdopvuipxlv6tfliq-zstd-1.6.0-r1.apk"
+      , "name": "zstd-1.6.0-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/zstd-1.6.0-r1.apk"
+        , "checksum": "sha256:ffa45b7e3bf4ed6835aaa6a982272f7086e67e3127196c7aa8cc3fc8397dc8e5"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "nws6zlpln3tj2nmcg2rgeg6oz734dmzdwollxgmfencuocanafpq-xz-libs-5.8.4-r0.apk":
+      { "id": "nws6zlpln3tj2nmcg2rgeg6oz734dmzdwollxgmfencuocanafpq-xz-libs-5.8.4-r0.apk"
+      , "name": "xz-libs-5.8.4-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/xz-libs-5.8.4-r0.apk"
+        , "checksum": "sha256:6f5303a049a23f68659205eda4840865370340905e0481ba5266c19e2f49b585"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "4i46vt6ng6p5fw7a6n2tia2bak57bfbdxoiotymi5opsmw2655vq-xz-5.8.4-r0.apk":
+      { "id": "4i46vt6ng6p5fw7a6n2tia2bak57bfbdxoiotymi5opsmw2655vq-xz-5.8.4-r0.apk"
+      , "name": "xz-5.8.4-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/xz-5.8.4-r0.apk"
+        , "checksum": "sha256:f58a7606d22f3afb0aed68e4829cf18ea0bc96ea0ba6451fd685ea2a69f29fca"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "2dmy2py5hdqkwaqkgx42iababq4z232di4ts36pnm5esucm3ywma-utmps-libs-0.1.2.3-r2.apk":
+      { "id": "2dmy2py5hdqkwaqkgx42iababq4z232di4ts36pnm5esucm3ywma-utmps-libs-0.1.2.3-r2.apk"
+      , "name": "utmps-libs-0.1.2.3-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/utmps-libs-0.1.2.3-r2.apk"
+        , "checksum": "sha256:17b33292e4b080eef9798e73575a6d96c24bc97ad38d78ba4732a9c75096975d"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "7umiran6fdfmpi7d6wrjpaw2ezhzoksyxq4khdyf3pvexwt7sbba-unzip-6.0-r15.apk":
+      { "id": "7umiran6fdfmpi7d6wrjpaw2ezhzoksyxq4khdyf3pvexwt7sbba-unzip-6.0-r15.apk"
+      , "name": "unzip-6.0-r15.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/unzip-6.0-r15.apk"
+        , "checksum": "sha256:c830df207dd09ee0370f4c5e12f39ae018a0a7daa95f3316e4d79bd0fbfa75c9"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "rtjdny3tqwczthrggwpu26g2ifmdo6v7aleojn6g2qmimnohtx2a-tar-1.35-r2.apk":
+      { "id": "rtjdny3tqwczthrggwpu26g2ifmdo6v7aleojn6g2qmimnohtx2a-tar-1.35-r2.apk"
+      , "name": "tar-1.35-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/tar-1.35-r2.apk"
+        , "checksum": "sha256:9013cb0ec7a6acf84698a462e0ec903b634da1dbeb5a7b4f613aa9b639a737c6"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lkdcyamlgiacwnr5imp3lw4ieiybrpiqccyf5sxnatnjwd5b3mqa-skalibs-libs-2.14.3.0-r0.apk":
+      { "id": "lkdcyamlgiacwnr5imp3lw4ieiybrpiqccyf5sxnatnjwd5b3mqa-skalibs-libs-2.14.3.0-r0.apk"
+      , "name": "skalibs-libs-2.14.3.0-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/skalibs-libs-2.14.3.0-r0.apk"
+        , "checksum": "sha256:10c8ca82df402bcf01dd1ac00277ee105a6e7528ab182a0dde4a15a20e32ce97"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "gnsdsnsfgkb2hv2pa3ejhm3rrxa65ls7pz6v7cbyj6uuwncqnqfa-sed-4.9-r2.apk":
+      { "id": "gnsdsnsfgkb2hv2pa3ejhm3rrxa65ls7pz6v7cbyj6uuwncqnqfa-sed-4.9-r2.apk"
+      , "name": "sed-4.9-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/sed-4.9-r2.apk"
+        , "checksum": "sha256:1749c9eb089a5f497bcfe982e0f01d1e367c66118a6e00ab90a79d3987b366e8"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory":
+      { "id": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+      , "name": "publish-output-directory"
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "script" }
+        ]
+      , "builder": [
+          { "write": {
+          "output": "script"
+        , "template": "{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:f73a5a1201c2f0b23f6b6d218fdf6eeec370af987e4e870ddba711fe4a5096b9"
+            , "value": [
+              "KLUv/WT4AnUPALYbUyAQlXNSaVs7vRQUDpAaVjlKumRx/QQEJF1ndo8IAKDKb0sASABIAJdW7X2xrbfP3H0J1"
+            , "PLGfouonF2pz1OCvtH4ZvkZ2fKKwmQqmAzlGwsF44BYJA8PxGHJUC4v2Xo1tnLz3M+7X/VwLefn857gUOzMq5"
+            , "FauQGs7FK20SM0d6P3EJXzI/t9iTRpG2/J3df7EK2TP9ytjVcW/Ib9Nl/ET8GDBTPW7FenjCD2pPf6MfbL/VO"
+            , "ABwAU4WrRBqWLfYJ9o4TmqZW02/q21Vr+jG15ROt/v88HzR3ljKQ6Z41gJBrIL2jBg7B39roX7fU6vqKu5fSc"
+            , "gqcCtGBl4pG8cbINQAueu1Rgccqik2ndBJXJ6nQuKAieHVrwHA7MLG9Uxg4WCASYdQBaher/qbpdUbKX8q/LY"
+            , "t8i22eXiOQ8JUfysFu5ibpm3HCptB520NkLQCAgRECYOrwBkUiMwNgsYM4RR5H6DaSwRA7TRoz14WssimYsBJ"
+            , "QdtmRwjRCKvs7oWRCxj3s2Og9QMTAzgY5WQpXDjBlsxNe24c54Ya0FZ1kOHawhdnOzDObCTfIBqGDGcHkUfhl"
+            , "WsrzGuVSTKNxBjnwVxjMPttsJcJU2nniH9739yNzPV6sA4lvErmYDoOLO0ByDsRh0oYPF/sUkOOwBkZLY0A=="
+            ]
+          , "format": "compressed-text"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "icc3vbhzlb7dmz7zkp5cddgyeoy5jt5ykkhg6oy6nall6z2sna6a-pcre2-10.43-r1.apk":
+      { "id": "icc3vbhzlb7dmz7zkp5cddgyeoy5jt5ykkhg6oy6nall6z2sna6a-pcre2-10.43-r1.apk"
+      , "name": "pcre2-10.43-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/pcre2-10.43-r1.apk"
+        , "checksum": "sha256:1d00d2d746d81977271576965242222d1ae6b0d8a48166e1e4692ba95293550f"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "srku7z24wv4w4tgv6eu4fa6qbu5agbdkyenupgctdee7bxpivfaq-patchelf-0.18.0-x86_64.tar.gz":
+      { "id": "srku7z24wv4w4tgv6eu4fa6qbu5agbdkyenupgctdee7bxpivfaq-patchelf-0.18.0-x86_64.tar.gz"
+      , "name": "patchelf-0.18.0-x86_64.tar.gz"
+      , "src": {
+          "url": "https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0-x86_64.tar.gz"
+        , "checksum": "sha256:ce84f2447fb7a8679e58bc54a20dc2b01b37b5802e12c57eece772a6f14bf3f0"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf":
+      { "id": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+      , "name": "patchelf"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "srku7z24wv4w4tgv6eu4fa6qbu5agbdkyenupgctdee7bxpivfaq-patchelf-0.18.0-x86_64.tar.gz"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "share" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xvf \"$src\"\n"
+              , "mv bin/patchelf \"$out\"\n"
+              , "mkdir -p \"$bin\"\n"
+              , "ln -s \"../$(basename \"$out\")\" \"$bin/patchelf\"\n"
+              , "mv share \"$share\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\"\n"
+              , "\"$out\" --version"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "xudnuqj2wdtjjo25vl73uoudhgjawivibx7ooeelxesh2yaotkoa-musl-1.2.5-r12.apk":
+      { "id": "xudnuqj2wdtjjo25vl73uoudhgjawivibx7ooeelxesh2yaotkoa-musl-1.2.5-r12.apk"
+      , "name": "musl-1.2.5-r12.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/musl-1.2.5-r12.apk"
+        , "checksum": "sha256:abfcfe822d37bb6fa621d7d682e26eba95152c642dc5619b768b4e4a9789133e"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "bqqueq4hb5vdjgdpm5xn2bpxiay234jhkblmh6d2yjdmd2ncxb2q-libcrypto3-3.3.7-r2.apk":
+      { "id": "bqqueq4hb5vdjgdpm5xn2bpxiay234jhkblmh6d2yjdmd2ncxb2q-libcrypto3-3.3.7-r2.apk"
+      , "name": "libcrypto3-3.3.7-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/libcrypto3-3.3.7-r2.apk"
+        , "checksum": "sha256:3c6fb1c90a974ef0fc83687868712340ca3df3ef5206cfc79fd81ff16f22596a"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "g5kws3kqcm624hn6iai7emgexyefsmvzne6vkkjepjynecaixwka-libattr-2.5.2-r2.apk":
+      { "id": "g5kws3kqcm624hn6iai7emgexyefsmvzne6vkkjepjynecaixwka-libattr-2.5.2-r2.apk"
+      , "name": "libattr-2.5.2-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/libattr-2.5.2-r2.apk"
+        , "checksum": "sha256:372689c44dcd5dbf824cc3ff3c465a4a0f5cdb4d4428232f53196e1c766daf5e"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so":
+      { "id": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+      , "name": "ld-musl.so"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "xudnuqj2wdtjjo25vl73uoudhgjawivibx7ooeelxesh2yaotkoa-musl-1.2.5-r12.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "musl_interpreter"
+          , "value": "ld-musl-x86_64.so.1"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\n"
+              , "cp -a \"lib/$musl_interpreter\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "vta6yl5kfo7l43xvgauwa32n5mdi7kx7vjxjymz4odjpnhxy2gfa-gzip-1.13-r1.apk":
+      { "id": "vta6yl5kfo7l43xvgauwa32n5mdi7kx7vjxjymz4odjpnhxy2gfa-gzip-1.13-r1.apk"
+      , "name": "gzip-1.13-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/gzip-1.13-r1.apk"
+        , "checksum": "sha256:a976703c33febcedea8e59c1996c5c781ba03e37a12cddac7956dda7a6f195c6"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "c3s55lkr27hhdooe7wnsqioryihjeapnony7fjg3czqtayimmqpa-grep-3.11-r0.apk":
+      { "id": "c3s55lkr27hhdooe7wnsqioryihjeapnony7fjg3czqtayimmqpa-grep-3.11-r0.apk"
+      , "name": "grep-3.11-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/grep-3.11-r0.apk"
+        , "checksum": "sha256:2b90b9ae932d0c586d0dcf64051a4bfc0e6e41de275b6a8352885c014f90c620"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "imjuc3so77aavqsehwiata3ic2jj4aigpbd2phqujrpry5wlmika-gawk-5.3.1-r0.apk":
+      { "id": "imjuc3so77aavqsehwiata3ic2jj4aigpbd2phqujrpry5wlmika-gawk-5.3.1-r0.apk"
+      , "name": "gawk-5.3.1-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/gawk-5.3.1-r0.apk"
+        , "checksum": "sha256:8455dae44950d9dd8688e85d9dffdc6d01802962ab972ba3c4d30e7493f67feb"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "4gvhwzfvxu2ugj4sf2jr5aq4u6pjy5jrywhkzxyimdv437sk6eba-findutils-4.10.0-r0.apk":
+      { "id": "4gvhwzfvxu2ugj4sf2jr5aq4u6pjy5jrywhkzxyimdv437sk6eba-findutils-4.10.0-r0.apk"
+      , "name": "findutils-4.10.0-r0.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/findutils-4.10.0-r0.apk"
+        , "checksum": "sha256:a84f62fa5c6cf7962884d9525f9db049ba27d0936a3c95b2d19f78a820c0df00"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "6togc2j5xih6r5lrdoyn445oyyknfdytk6vcg5hrfsgc2hlgk6pq-coreutils-sha512sum-9.5-r2.apk":
+      { "id": "6togc2j5xih6r5lrdoyn445oyyknfdytk6vcg5hrfsgc2hlgk6pq-coreutils-sha512sum-9.5-r2.apk"
+      , "name": "coreutils-sha512sum-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/coreutils-sha512sum-9.5-r2.apk"
+        , "checksum": "sha256:33897821472e15dc8fdb7859282a55f87aca04772c7315fa2b156589c1b0b057"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "el5x6jtrgmj2ur2yrzw322uhsjmbhn5yrocuvgpacoemkg64pvnq-coreutils-fmt-9.5-r2.apk":
+      { "id": "el5x6jtrgmj2ur2yrzw322uhsjmbhn5yrocuvgpacoemkg64pvnq-coreutils-fmt-9.5-r2.apk"
+      , "name": "coreutils-fmt-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/coreutils-fmt-9.5-r2.apk"
+        , "checksum": "sha256:a913cfbb4b13e948b2bfc84c2bcebb90c135e3c53d7607b11e5887d43a76fde7"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lbqljp2qnjc3lqq3z4cfzjji23m4ifkssgngl2fjn4ko44ymiyoa-coreutils-env-9.5-r2.apk":
+      { "id": "lbqljp2qnjc3lqq3z4cfzjji23m4ifkssgngl2fjn4ko44ymiyoa-coreutils-env-9.5-r2.apk"
+      , "name": "coreutils-env-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/coreutils-env-9.5-r2.apk"
+        , "checksum": "sha256:ec7e1157a303d7c556f8a4c9eb735feb53dea533aa21342ddfc35da401879b47"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "ml6kgq7lqo3ixjammk6mzn4rikciq3cz72gvsczixoig3lafebua-coreutils-9.5-r2.apk":
+      { "id": "ml6kgq7lqo3ixjammk6mzn4rikciq3cz72gvsczixoig3lafebua-coreutils-9.5-r2.apk"
+      , "name": "coreutils-9.5-r2.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/coreutils-9.5-r2.apk"
+        , "checksum": "sha256:e5c4b3445610117b76f54916c280da21a1642da1b9abd8653455ab17ff7a065b"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "4cnw6f44o4vlikwytizm5k5sqix42ok6gelmtn7wuaw7gl2xic6a-bash-linux-x86_64":
+      { "id": "4cnw6f44o4vlikwytizm5k5sqix42ok6gelmtn7wuaw7gl2xic6a-bash-linux-x86_64"
+      , "name": "bash-linux-x86_64"
+      , "src": {
+          "url": "https://github.com/robxu9/bash-static/releases/download/5.2.015-1.2.3-2/bash-linux-x86_64"
+        , "checksum": "sha256:64469a9512a00199c85622ec56f870f97d50457a4e06e0cfa39bae7adf0cc8f2"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash":
+      { "id": "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash"
+      , "name": "bash"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "4cnw6f44o4vlikwytizm5k5sqix42ok6gelmtn7wuaw7gl2xic6a-bash-linux-x86_64"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "version"
+          , "value": "5.2.015"
+          }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$bin\"\n"
+              , "cp \"$src\" \"$bin/bash\"\n"
+              , "chmod +x \"$bin/bash\"\n"
+              , "ln -s bash \"$bin/sh\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\"\n"
+              , "\"$bin/bash\" -euo pipefail -c 'declare -A probe=([key]=value); [[ ${probe[key]} = value ]]'"
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools":
+      { "id": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+      , "name": "musl-install-tools"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "install" }
+        , { "name": "link_commands" }
+        ]
+      , "builder": [
+          { "write": {
+          "output": "install"
+        , "mode": "0755"
+        , "template": "#!{interpreter}\n{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:3a529b9f1e5d3696204d1037fb1d0765f2212546d74217bc72aa043ee2f4d604"
+            , "value": [
+              "KLUv/WRCAI0FACLLIRlwzwM+c1gFYwpouTCdfhetg5qOkRNAVwQLnTULg7nmdn0N/FQpiq1dc7tmG9uUTWjEN"
+            , "UcP7R24TR49Jw0jTPnjBlwzw3I2oV3ze6/eC5QKutCBr4/r79de/2lyG64VWus7knoUH1ru4h268LkJ14rTKR"
+            , "2P16oV+4U0+tManVC6nZar5Y/fqw4AVpGWY9NXc+AdhIJviKEZZoJclmBcTDNEZb7UgaNQ4ADwhIgJBShoxoc"
+            , "="
+            ]
+          , "format": "compressed-text"
+            },
+            "interpreter": {
+            "input": "bash"
+            , "path": "bash"
+            , "output": "bin"
+            }
+          }
+        }
+      }
+        , { "write": {
+          "output": "link_commands"
+        , "mode": "0755"
+        , "template": "#!{interpreter}\n{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:1b9ea05f5b410eeee4ff8f7367961e9582585bfeb19dbbc2f11cea86305112cc"
+            , "value": [
+              "KLUv/STFBQQAssgaF3CtDiyBW0RFpBoMVX3EXZRd3hLorw8jyg8u3URssGlZqgVIxDDspfDXfoXrxyZp//oRM"
+            , "t20h4THXo9T45O1I5Wdesp6yjnIfI20SOylvF6+RVqEWzNlchPVPEfVGF6qrRVjqKHDiIVPlgEGAE9wPMUeAG"
+            , "N4oy4HjmYwU2dY5yPB"
+            ]
+          , "format": "compressed-text"
+            },
+            "interpreter": {
+            "input": "bash"
+            , "path": "bash"
+            , "output": "bin"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "3wwtx5ixdnmczqwlkgbexseadypsbpii62qqhxzwqnl3ldgitcrq-zstd":
+      { "id": "3wwtx5ixdnmczqwlkgbexseadypsbpii62qqhxzwqnl3ldgitcrq-zstd"
+      , "name": "zstd"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "rwpax7e47kogssgt6jr7ggolzpfzhcgrd4l5tdptdbqqdhb5pmba-zstd-libs-1.6.0-r1.apk"
+          , "alias": "zstd_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "mvuhbqscyj5nylasm72jv7unnbqyopxlb4lrdopvuipxlv6tfliq-zstd-1.6.0-r1.apk"
+          , "alias": "zstd_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p zstd-extract zstdlibs-extract\n"
+              , "tar -xzf \"$zstd_apk\" -C zstd-extract\n"
+              , "tar -xzf \"$zstd_libs_apk\" -C zstdlibs-extract\n"
+              , "\n"
+              , "mkdir -p \"$lib\"\n"
+              , "find zstdlibs-extract -name \"libzstd.so*\" -exec cp -a {} \"$lib/\" \\;\n"
+              , "\n"
+              , "\"${musl_tools[install]}\" zstd-extract/usr/bin/zstd \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" zstd zstdcat unzstd zstdmt\n"
+              , "\n"
+              , "# Verify\n"
+              , "assert_needed() {\n"
+              , "  elf=$1\n"
+              , "  shift\n"
+              , "  actual=$(\"$patchelf\" --print-needed \"$elf\" | LC_ALL=C sort)\n"
+              , "  expected=$(printf '%s\\n' \"$@\" | LC_ALL=C sort)\n"
+              , "  test \"$actual\" = \"$expected\"\n"
+              , "}\n"
+              , "\n"
+              , "musl_soname=$(\"$patchelf\" --print-soname \"$ld_musl\")\n"
+              , "case \"$musl_soname\" in\n"
+              , "  libc.musl-*.so.1) ;;\n"
+              , "  *) false ;;\n"
+              , "esac\n"
+              , "\n"
+              , "test \"$(\"$patchelf\" --print-interpreter \"$out\")\" = \"$ld_musl\"\n"
+              , "test \"$(\"$patchelf\" --print-rpath \"$out\")\" = \"$lib\"\n"
+              , "assert_needed \"$out\" libzstd.so.1 \"$musl_soname\"\n"
+              , "\n"
+              , "test -L \"$lib/libzstd.so.1\"\n"
+              , "libzstd_target=$(readlink \"$lib/libzstd.so.1\")\n"
+              , "case \"$libzstd_target\" in\n"
+              , "  \"\"|/*|*/*) false ;;\n"
+              , "esac\n"
+              , "libzstd_real=\"$lib/$libzstd_target\"\n"
+              , "test -f \"$libzstd_real\"\n"
+              , "test ! -L \"$libzstd_real\"\n"
+              , "test \"$(\"$patchelf\" --print-soname \"$libzstd_real\")\" = libzstd.so.1\n"
+              , "assert_needed \"$libzstd_real\" \"$musl_soname\"\n"
+              , "\n"
+              , "printf '%s' 'rubble zstd probe' | \"$out\" --compress --stdout > \"$TMP/probe.zst\"\n"
+              , "actual=\"$(\"$bin/unzstd\" --stdout \"$TMP/probe.zst\")\"\n"
+              , "test \"$actual\" = 'rubble zstd probe'\n"
+              , "rm -f \"$TMP/probe.zst\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "gfk6b4t2ictu5ro45elzhh63qcbjou4lb77cgyztakiundyxugna-xz":
+      { "id": "gfk6b4t2ictu5ro45elzhh63qcbjou4lb77cgyztakiundyxugna-xz"
+      , "name": "xz"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "nws6zlpln3tj2nmcg2rgeg6oz734dmzdwollxgmfencuocanafpq-xz-libs-5.8.4-r0.apk"
+          , "alias": "xz_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "4i46vt6ng6p5fw7a6n2tia2bak57bfbdxoiotymi5opsmw2655vq-xz-5.8.4-r0.apk"
+          , "alias": "xz_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p xz-extract xzlibs-extract\n"
+              , "tar -xzf \"$xz_apk\" -C xz-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$xz_libs_apk\" -C xzlibs-extract 2>/dev/null || true\n"
+              , "\n"
+              , "# Copy liblzma shared libraries\n"
+              , "mkdir -p \"$lib\"\n"
+              , "find xzlibs-extract -name \"liblzma.so*\" -exec cp -a {} \"$lib/\" \\;\n"
+              , "\n"
+              , "# out is the xz binary itself\n"
+              , "\"${musl_tools[install]}\" xz-extract/usr/bin/xz \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" xz unxz xzcat lzma lzcat\n"
+              , "\"${musl_tools[install]}\" xz-extract/usr/bin/lzmadec \"$bin/lzmadec\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\n"
+              , "printf '%s' 'rubble xz probe' | \"$out\" -c > \"$TMP/probe.xz\"\n"
+              , "actual=\"$(\"$bin/unxz\" -c \"$TMP/probe.xz\")\"\n"
+              , "test \"$actual\" = 'rubble xz probe'\n"
+              , "rm -f \"$TMP/probe.xz\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "gciqrtwdzrpzjw7n7mdzs4sbxq27dulxkvmq47me56ixsnwp2xla-unzip":
+      { "id": "gciqrtwdzrpzjw7n7mdzs4sbxq27dulxkvmq47me56ixsnwp2xla-unzip"
+      , "name": "unzip"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "7umiran6fdfmpi7d6wrjpaw2ezhzoksyxq4khdyf3pvexwt7sbba-unzip-6.0-r15.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" usr/bin/unzip \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" unzip\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "vetbflwsfh5beeohyuqjy3lvbv5eydxrlsngocrgc24bnargexla-gzip":
+      { "id": "vetbflwsfh5beeohyuqjy3lvbv5eydxrlsngocrgc24bnargexla-gzip"
+      , "name": "gzip"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "vta6yl5kfo7l43xvgauwa32n5mdi7kx7vjxjymz4odjpnhxy2gfa-gzip-1.13-r1.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" bin/gzip \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" gzip\n"
+              , "for command in gunzip zcat; do\n"
+              , "  mode=--decompress\n"
+              , "  if [ \"$command\" = zcat ]; then mode='--decompress --stdout'; fi\n"
+              , "  printf '#!%s\\nexec \"%s\" %s \"$@\"\\n' \"${bash[bin]}/bash\" \"$out\" \"$mode\" > \"$bin/$command\"\n"
+              , "  chmod +x \"$bin/$command\"\n"
+              , "done\n"
+              , "\n"
+              , "printf '%s' 'rubble gzip probe' | \"$out\" -c > \"$TMP/probe.gz\"\n"
+              , "actual=\"$(\"$bin/gunzip\" -c \"$TMP/probe.gz\")\"\n"
+              , "test \"$actual\" = 'rubble gzip probe'\n"
+              , "actual=\"$(\"$bin/zcat\" \"$TMP/probe.gz\")\"\n"
+              , "test \"$actual\" = 'rubble gzip probe'\n"
+              , "rm -f \"$TMP/probe.gz\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "hc2quun2njl5gnixxxoyv5aeo3f6bn3jbpu3lm6torgbz5kqtawq-gnu-sed":
+      { "id": "hc2quun2njl5gnixxxoyv5aeo3f6bn3jbpu3lm6torgbz5kqtawq-gnu-sed"
+      , "name": "gnu-sed"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "gnsdsnsfgkb2hv2pa3ejhm3rrxa65ls7pz6v7cbyj6uuwncqnqfa-sed-4.9-r2.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" bin/sed \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" sed\n"
+              , "\n"
+              , "printf 'rubble42\\n' > \"$TMP/sed-probe\"\n"
+              , "\"$out\" -E -i 's/[0-9]+/-gnu/' \"$TMP/sed-probe\"\n"
+              , "test \"$(cat \"$TMP/sed-probe\")\" = rubble-gnu\n"
+              , "rm -f \"$TMP/sed-probe\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lvl3nn7fztrnxnpilsafcxddh2xuju3726dpsmtedu5a4tiul4eq-gawk":
+      { "id": "lvl3nn7fztrnxnpilsafcxddh2xuju3726dpsmtedu5a4tiul4eq-gawk"
+      , "name": "gawk"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "imjuc3so77aavqsehwiata3ic2jj4aigpbd2phqujrpry5wlmika-gawk-5.3.1-r0.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\"${musl_tools[install]}\" usr/bin/gawk \"$out\" \"$patchelf\" \"$ld_musl\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" gawk awk\n"
+              , "\n"
+              , "actual=\"$(printf 'rubble42\\n' | \"$out\" '{ print gensub(/[0-9]+/, \"-gnu\", \"g\") }')\"\n"
+              , "test \"$actual\" = rubble-gnu\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "flhvzthcjxmlee462kxxkb26vswbt3dxokomclkyndvzwrsmp2tq-findutils":
+      { "id": "flhvzthcjxmlee462kxxkb26vswbt3dxokomclkyndvzwrsmp2tq-findutils"
+      , "name": "findutils"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "4gvhwzfvxu2ugj4sf2jr5aq4u6pjy5jrywhkzxyimdv437sk6eba-findutils-4.10.0-r0.apk"
+          , "alias": "src"
+          , "transitive": "false"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "bin" }
+        , { "name": "env" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "tar -xzf \"$src\" 2>/dev/null || true\n"
+              , "\n"
+              , "mkdir -p \"$bin\"\n"
+              , "\n"
+              , "# Copy and patch find and xargs binaries\n"
+              , "for cmd in find xargs; do\n"
+              , "  if [ -f \"usr/bin/$cmd\" ]; then\n"
+              , "    \"${musl_tools[install]}\" \"usr/bin/$cmd\" \"$bin/$cmd\" \"$patchelf\" \"$ld_musl\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "mkdir -p \"$TMP/find-probe\"\n"
+              , "touch \"$TMP/find-probe/name with spaces\"\n"
+              , "\"$bin/find\" -- \"$TMP/find-probe\" -type f -print0 > \"$TMP/found\"\n"
+              , "actual=\"$(\"$bin/xargs\" -0 -r printf '%s\\n' < \"$TMP/found\")\"\n"
+              , "test \"$actual\" = \"$TMP/find-probe/name with spaces\"\n"
+              , "rm -rf \"$TMP/find-probe\" \"$TMP/found\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries":
+      { "id": "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries"
+      , "name": "collect-shared-libraries"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "script" }
+        ]
+      , "builder": [
+          { "write": {
+          "output": "script"
+        , "mode": "0755"
+        , "template": "#!{interpreter}\n{body}"
+        , "values": {
+            "body": {
+            "checksum": "sha256:0adaca2583058dfb62964e151a24c125100dab21ae528be3b1422dddac05a662"
+            , "value": [
+              "KLUv/WTsAN0HACbRMh1AUzUG0wFt1jYejWPVxG5VVJjuilKV2yZnDFd1OSsALAApAKvFN1kRSp2FKutBqSOZz"
+            , "7bVoNSJ8k0W34y2vRCDkG0pwcfcPu9ZVnY9Nwr6s4Zem1DSc0lg+MIo6xRXMk84hmtZuDbKnVXpjN1LiKd7ki"
+            , "gJAk4UgdiDBUrfBzPXgIGMCAPAS2FxrRvHgpFRui6Uul9IxsjbWT/JdgLujm9IuqQqaaNs6blPG8H9tBVortE"
+            , "MYSUWLNsKisOJxlrYZGbrBzJkL7v+PzXWECAQZrx8IAXSRwcZtLD8g6hhDjb2ahfEOlVYaJ21MK+8dw3gjmW0"
+            , "ef1rwYMCO35hDw=="
+            ]
+          , "format": "compressed-text"
+            },
+            "interpreter": {
+            "input": "bash"
+            , "path": "bash"
+            , "output": "bin"
+            }
+          }
+        }
+      }
+        ]
+      }
+  , "5aqzr5pukbupaigpcwa5yquqaq2utht5e2tbj3cjwse6udcdceuq-grep":
+      { "id": "5aqzr5pukbupaigpcwa5yquqaq2utht5e2tbj3cjwse6udcdceuq-grep"
+      , "name": "grep"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "icc3vbhzlb7dmz7zkp5cddgyeoy5jt5ykkhg6oy6nall6z2sna6a-pcre2-10.43-r1.apk"
+          , "alias": "pcre2_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "c3s55lkr27hhdooe7wnsqioryihjeapnony7fjg3czqtayimmqpa-grep-3.11-r0.apk"
+          , "alias": "grep_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "t2mw5cfzsktfcv7gje44e4diom4fouzjgzmv6ezzrsxarx4iibra-bash"
+          , "alias": "bash"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        , { "brick": "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p grep-extract pcre2-extract\n"
+              , "tar -xzf \"$grep_apk\" -C grep-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$pcre2_apk\" -C pcre2-extract 2>/dev/null || true\n"
+              , "\n"
+              , "\"$collect_libraries\" \"$lib\" recursive ignore pcre2-extract\n"
+              , "\"${musl_tools[install]}\" grep-extract/bin/grep \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" grep\n"
+              , "for command in egrep fgrep; do\n"
+              , "  sed -e \"1s|^#!/bin/sh$|#!${bash[bin]}/bash|\" \\\n"
+              , "      -e \"s|^exec grep |exec \\\"$out\\\" |\" \\\n"
+              , "      \"grep-extract/bin/$command\" > \"$bin/$command\"\n"
+              , "  chmod +x \"$bin/$command\"\n"
+              , "done\n"
+              , "\n"
+              , "printf 'rubble42\\n' > \"$TMP/grep-text\"\n"
+              , "\"$out\" -Pq '^rubble\\d+$' \"$TMP/grep-text\"\n"
+              , "\"$bin/grep\" -Iq . \"$TMP/grep-text\"\n"
+              , "printf 'rubble\\0binary\\n' > \"$TMP/grep-binary\"\n"
+              , "status=0\n"
+              , "\"$out\" -Iq . \"$TMP/grep-binary\" || status=$?\n"
+              , "test \"$status\" -eq 1\n"
+              , "rm -f \"$TMP/grep-text\" \"$TMP/grep-binary\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "pbjeeclqm4u6qpcwajhwup422gxqlsxugtxchb3ehilwprktypna-acl-libs-2.3.2-r1.apk":
+      { "id": "pbjeeclqm4u6qpcwajhwup422gxqlsxugtxchb3ehilwprktypna-acl-libs-2.3.2-r1.apk"
+      , "name": "acl-libs-2.3.2-r1.apk"
+      , "src": {
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/acl-libs-2.3.2-r1.apk"
+        , "checksum": "sha256:97aa6d629b26a4329757aa82629ce283710e78b0edc4ac26117246bac037591d"
+        }
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "var": [
+          { "name": "__rubble_skip_src_split__"
+          , "value": "true"
+          }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "cp -ar \"$src\" \"$out\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "lu2mnz4lu76ft57c7rfrogjuwqz5cimdbxyjh6t55fs4uafswtza-gnu-tar":
+      { "id": "lu2mnz4lu76ft57c7rfrogjuwqz5cimdbxyjh6t55fs4uafswtza-gnu-tar"
+      , "name": "gnu-tar"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "rtjdny3tqwczthrggwpu26g2ifmdo6v7aleojn6g2qmimnohtx2a-tar-1.35-r2.apk"
+          , "alias": "tar_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "g5kws3kqcm624hn6iai7emgexyefsmvzne6vkkjepjynecaixwka-libattr-2.5.2-r2.apk"
+          , "alias": "libattr_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "6x2hs3torb4ozly2jfkcogm7n2bh5m22xfxfwarn2yoreqaoql3q-musl-install-tools"
+          , "alias": "musl_tools"
+          , "transitive": "false"
+          }
+        , { "brick": "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        , { "brick": "pbjeeclqm4u6qpcwajhwup422gxqlsxugtxchb3ehilwprktypna-acl-libs-2.3.2-r1.apk"
+          , "alias": "acl_libs_apk"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p tar-extract acl-extract attr-extract\n"
+              , "tar -xzf \"$tar_apk\" -C tar-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$acl_libs_apk\" -C acl-extract 2>/dev/null || true\n"
+              , "tar -xzf \"$libattr_apk\" -C attr-extract 2>/dev/null || true\n"
+              , "\n"
+              , "mkdir -p \"$lib\"\n"
+              , "\n"
+              , "# Copy shared libraries (libacl, libattr)\n"
+              , "\"$collect_libraries\" \"$lib\" recursive ignore acl-extract attr-extract\n"
+              , "\n"
+              , "# out is the tar binary itself\n"
+              , "\"${musl_tools[install]}\" tar-extract/bin/tar \"$out\" \"$patchelf\" \"$ld_musl\" \"$lib\"\n"
+              , "\"${musl_tools[link_commands]}\" \"$out\" \"$bin\" tar gtar\n"
+              , "\n"
+              , "mkdir -p \"$TMP/tar-source\" \"$TMP/tar-dest\"\n"
+              , "printf '%s' 'rubble tar probe' > \"$TMP/tar-source/-file with spaces\"\n"
+              , "printf '%s\\0' '-file with spaces' > \"$TMP/tar-members\"\n"
+              , "\"$out\" -c -f \"$TMP/probe.tar\" -C \"$TMP/tar-source\" --null --verbatim-files-from --files-from=\"$TMP/tar-members\"\n"
+              , "\"$bin/gtar\" -x -f \"$TMP/probe.tar\" -C \"$TMP/tar-dest\" --null --verbatim-files-from --files-from=\"$TMP/tar-members\"\n"
+              , "cmp \"$TMP/tar-source/-file with spaces\" \"$TMP/tar-dest/-file with spaces\"\n"
+              , "rm -rf \"$TMP/tar-source\" \"$TMP/tar-dest\" \"$TMP/tar-members\" \"$TMP/probe.tar\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  , "7eur3qzwergd63j3oqwjgqx227qh7s2nxvg3vynqulpeejh4mpfq-coreutils":
+      { "id": "7eur3qzwergd63j3oqwjgqx227qh7s2nxvg3vynqulpeejh4mpfq-coreutils"
+      , "name": "coreutils"
+      , "platform": "x86_64-linux"
+      , "rubble_home": "/var/lib/rubble"
+      , "inputs": [
+          { "brick": "2dmy2py5hdqkwaqkgx42iababq4z232di4ts36pnm5esucm3ywma-utmps-libs-0.1.2.3-r2.apk"
+          , "alias": "utmps_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "lkdcyamlgiacwnr5imp3lw4ieiybrpiqccyf5sxnatnjwd5b3mqa-skalibs-libs-2.14.3.0-r0.apk"
+          , "alias": "skalibs_libs_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "cmdaozrcvaymmdfw3jodg7rrc4qwmaqyx6q3jj6u6nsie32hvdxq-publish-output-directory"
+          , "transitive": "false"
+          , "hooks": {
+              "pre-build": [
+                { "shell": {
+                    "value": [
+                      "source \"$script\""
+                    ]
+                  , "format": "text"
+                  }
+                }
+              ]
+            }
+          }
+        , { "brick": "xfwlu7rgoi5vymwakweginyj6fvqgqj3rncpc57cshwb5x7oj3xa-patchelf"
+          , "alias": "patchelf"
+          , "transitive": "false"
+          }
+        , { "brick": "bqqueq4hb5vdjgdpm5xn2bpxiay234jhkblmh6d2yjdmd2ncxb2q-libcrypto3-3.3.7-r2.apk"
+          , "alias": "libcrypto_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "g5kws3kqcm624hn6iai7emgexyefsmvzne6vkkjepjynecaixwka-libattr-2.5.2-r2.apk"
+          , "alias": "libattr_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "wkmpl2hwgob7qvcfpgzvx56hogur3qhmor7od77tv6hr4gd7eurq-ld-musl.so"
+          , "alias": "ld_musl"
+          , "transitive": "true"
+          }
+        , { "brick": "6togc2j5xih6r5lrdoyn445oyyknfdytk6vcg5hrfsgc2hlgk6pq-coreutils-sha512sum-9.5-r2.apk"
+          , "alias": "coreutils_sha512sum_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "el5x6jtrgmj2ur2yrzw322uhsjmbhn5yrocuvgpacoemkg64pvnq-coreutils-fmt-9.5-r2.apk"
+          , "alias": "coreutils_fmt_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "lbqljp2qnjc3lqq3z4cfzjji23m4ifkssgngl2fjn4ko44ymiyoa-coreutils-env-9.5-r2.apk"
+          , "alias": "coreutils_env_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "ml6kgq7lqo3ixjammk6mzn4rikciq3cz72gvsczixoig3lafebua-coreutils-9.5-r2.apk"
+          , "alias": "coreutils_apk"
+          , "transitive": "false"
+          }
+        , { "brick": "lze443xrzu6fzwa33ke4uarzfgqufrn54fsvkzngx3ghdoitgcaq-collect-shared-libraries"
+          , "alias": "collect_libraries"
+          , "transitive": "false"
+          }
+        , { "brick": "pbjeeclqm4u6qpcwajhwup422gxqlsxugtxchb3ehilwprktypna-acl-libs-2.3.2-r1.apk"
+          , "alias": "acl_libs_apk"
+          , "transitive": "false"
+          }
+        ]
+      , "env": [
+          { "name": "IMPURE_ENV"
+          , "value": "all_proxy http_proxy https_proxy no_proxy" }
+        ]
+      , "outputs": [
+          { "name": "out" }
+        , { "name": "bin" }
+        , { "name": "env" }
+        , { "name": "lib" }
+        ]
+      , "builder": [
+          { "shell": {
+              "value": [
+                "mkdir -p \"$out/bin\" \"$out/lib\" extract\n"
+              , "\n"
+              , "for apk in \"$coreutils_apk\" \"$coreutils_env_apk\" \"$coreutils_fmt_apk\" \\\n"
+              , "           \"$coreutils_sha512sum_apk\" \"$acl_libs_apk\" \"$libattr_apk\" \\\n"
+              , "           \"$utmps_libs_apk\" \"$skalibs_libs_apk\" \"$libcrypto_apk\"; do\n"
+              , "  tar -xzf \"$apk\" -C extract 2>/dev/null || true\n"
+              , "done\n"
+              , "\n"
+              , "# Copy shared libraries (acl, attr, utmps, skalibs, libcrypto)\n"
+              , "\"$collect_libraries\" \"$out/lib\" recursive ignore extract\n"
+              , "\n"
+              , "# Copy the multicall binary\n"
+              , "cp extract/usr/bin/coreutils \"$out/bin/coreutils\"\n"
+              , "chmod +x \"$out/bin/coreutils\"\n"
+              , "\n"
+              , "# Copy sub-package binaries (env, fmt, sha512sum are separate ELF binaries)\n"
+              , "for cmd in env fmt sha512sum; do\n"
+              , "  if [ -f \"extract/usr/bin/$cmd\" ] && [ ! -L \"extract/usr/bin/$cmd\" ]; then\n"
+              , "    cp \"extract/usr/bin/$cmd\" \"$out/bin/${cmd}\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Patch ELF binaries to use musl interpreter from runtime home\n"
+              , "for f in \"$out/bin/\"*; do\n"
+              , "  if [ -f \"$f\" ] && [ ! -L \"$f\" ]; then\n"
+              , "    if \"$patchelf\" --print-interpreter \"$f\" >/dev/null 2>&1; then\n"
+              , "      \"$patchelf\" --set-interpreter \"$ld_musl\" --set-rpath \"$out/lib\" \"$f\"\n"
+              , "    fi\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Create symlinks for all coreutils commands pointing to the multicall binary\n"
+              , "for cmd in \\\n"
+              , "  base64 basename basenc b2sum base32 cat chcon chgrp chmod chown chroot \\\n"
+              , "  cksum comm cp csplit cut date dd df dir dircolors dirname du echo \\\n"
+              , "  expand expr factor false fold head hostid id install join link \\\n"
+              , "  ln logname ls md5sum mkdir mkfifo mknod mktemp mv nice nl nohup \\\n"
+              , "  nproc numfmt od paste pathchk pinky pr printenv printf ptx pwd \\\n"
+              , "  readlink realpath rm rmdir runcon seq sha1sum sha224sum sha256sum \\\n"
+              , "  sha384sum shred shuf sleep sort split stat stdbuf stty sum \\\n"
+              , "  sync tac tail tee test timeout touch tr true truncate tsort tty \\\n"
+              , "  uname unexpand uniq unlink users vdir wc who whoami yes\n"
+              , "do\n"
+              , "  if [ ! -e \"$out/bin/$cmd\" ]; then\n"
+              , "    ln -s coreutils \"$out/bin/$cmd\"\n"
+              , "  fi\n"
+              , "done\n"
+              , "\n"
+              , "# Let stdbuf find its compatible preload module beside the executable.\n"
+              , "ln -s ../lib/libstdbuf.so \"$out/bin/libstdbuf.so\"\n"
+              , "\n"
+              , "printf 'b\\0a\\0' | \"$out/bin/sort\" -z > \"$TMP/sorted\"\n"
+              , "mapfile -d '' -t values < \"$TMP/sorted\"\n"
+              , "test \"${#values[@]}\" -eq 2\n"
+              , "test \"${values[0]}\" = a\n"
+              , "test \"${values[1]}\" = b\n"
+              , "rm -f \"$TMP/sorted\""
+              ]
+            , "format": "text"
+            }
+          }
+        , { "shell": {
+              "value": [
+                "publish_output_directory \"$out/bin\" \"$bin\"\n"
+              , "publish_output_directory \"$out/lib\" \"$lib\"\n"
+              , "printf 'export PATH=%q\"${PATH:+:$PATH}\"\\n' \"$bin\" > \"$env\""
+              ]
+            , "format": "text"
+            }
+          }
+        ]
+      }
+  }
+}

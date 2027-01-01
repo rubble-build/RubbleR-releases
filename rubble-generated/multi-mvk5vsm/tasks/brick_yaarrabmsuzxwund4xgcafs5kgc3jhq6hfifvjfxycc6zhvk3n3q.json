@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_yaarrabmsuzxwund4xgcafs5kgc3jhq6hfifvjfxycc6zhvk3n3q",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "yaarrabmsuzxwund4xgcafs5kgc3jhq6hfifvjfxycc6zhvk3n3q-gcc-glibc"
+  ],
+  "members": [
+    "yaarrabmsuzxwund4xgcafs5kgc3jhq6hfifvjfxycc6zhvk3n3q-gcc-glibc"
+  ],
+  "required_cached": []
+}

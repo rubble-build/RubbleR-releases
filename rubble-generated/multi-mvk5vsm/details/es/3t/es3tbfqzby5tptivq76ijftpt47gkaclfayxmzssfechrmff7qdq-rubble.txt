@@ -1,0 +1,28 @@
+=== Brick Details: es3tbfq-rubble ===
+ID:             es3tbfqzby5tptivq76ijftpt47gkaclfayxmzssfechrmff7qdq-rubble
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (10):
+  - rubble_patchelf -> acziqgd-patchelf
+  - perl -> 5dr6fgf-perl                     [pre-build]
+  - glibc_audit -> k4ozpak-glibc-runtime-audit
+  - bootstrap -> vff6i6v-rubble-runtime-env  [transitive, pre-checkout]
+  - rubble_elf_runtime -> jurjcfp-rubble-elf-runtime  [transitive]
+  - dryzoqt-rust-toolchain                   [after: bootstrap, pre-build]
+  - bun -> xffa4xo-bun-1.4.3                 [transitive]
+  - deps_cache -> uncbxrq-rubble-deps-cache
+  - web_assets -> rbkoxmu-rubble-web-assets
+  - src -> 6d7eljc-RubbleR.git               [post-checkout, install-to: dir->./]
+
+Outputs (7):
+  out, bin, docs, inventory, lib, scripts, web
+
+Env:
+  BUILD_TYPE=release
+  impure-env: RUST_LOG
+
+Actions (2):
+  1. shell (7 lines)
+  2. shell (301 lines)
+=====================================

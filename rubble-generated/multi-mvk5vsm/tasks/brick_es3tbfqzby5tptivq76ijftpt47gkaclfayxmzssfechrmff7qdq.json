@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_es3tbfqzby5tptivq76ijftpt47gkaclfayxmzssfechrmff7qdq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "es3tbfqzby5tptivq76ijftpt47gkaclfayxmzssfechrmff7qdq-rubble"
+  ],
+  "members": [
+    "es3tbfqzby5tptivq76ijftpt47gkaclfayxmzssfechrmff7qdq-rubble"
+  ],
+  "required_cached": []
+}

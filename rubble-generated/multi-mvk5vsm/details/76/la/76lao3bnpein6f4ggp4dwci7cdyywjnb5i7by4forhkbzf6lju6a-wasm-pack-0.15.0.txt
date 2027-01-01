@@ -1,0 +1,14 @@
+=== Brick Details: 76lao3b-wasm-pack-0.15.0 ===
+ID:             76lao3bnpein6f4ggp4dwci7cdyywjnb5i7by4forhkbzf6lju6a-wasm-pack-0.15.0
+Platform:       aarch64-linux
+Flags:          opaque, runtime (/var/lib/rubble)
+
+Inputs (1):
+  - src -> 5f6h42f-wasm-pack-v0.15.0-aarch64-unknown-linux-musl.tar.gz
+
+Outputs (2):
+  bin, env
+
+Actions (1):
+  1. shell (18 lines)
+===============================================

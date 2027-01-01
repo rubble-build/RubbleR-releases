@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_zqh6lunhozithbpfnbwqg5j54lg5ze77yzuwedmjltfo45ghffuq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "zqh6lunhozithbpfnbwqg5j54lg5ze77yzuwedmjltfo45ghffuq-binaryen-version_117-aarch64-linux.tar.gz"
+  ],
+  "members": [
+    "zqh6lunhozithbpfnbwqg5j54lg5ze77yzuwedmjltfo45ghffuq-binaryen-version_117-aarch64-linux.tar.gz"
+  ],
+  "required_cached": []
+}

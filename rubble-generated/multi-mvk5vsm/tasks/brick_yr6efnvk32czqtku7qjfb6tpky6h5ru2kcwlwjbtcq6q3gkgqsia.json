@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_yr6efnvk32czqtku7qjfb6tpky6h5ru2kcwlwjbtcq6q3gkgqsia",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "yr6efnvk32czqtku7qjfb6tpky6h5ru2kcwlwjbtcq6q3gkgqsia-nodejs"
+  ],
+  "members": [
+    "yr6efnvk32czqtku7qjfb6tpky6h5ru2kcwlwjbtcq6q3gkgqsia-nodejs"
+  ],
+  "required_cached": []
+}

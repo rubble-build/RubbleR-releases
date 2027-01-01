@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_i3u6skjaytai5v4sisnbmkd62p3hjgx6zfidadiclqyutyaq324q",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "i3u6skjaytai5v4sisnbmkd62p3hjgx6zfidadiclqyutyaq324q-linux-native-toolchain"
+  ],
+  "members": [
+    "i3u6skjaytai5v4sisnbmkd62p3hjgx6zfidadiclqyutyaq324q-linux-native-toolchain"
+  ],
+  "required_cached": []
+}

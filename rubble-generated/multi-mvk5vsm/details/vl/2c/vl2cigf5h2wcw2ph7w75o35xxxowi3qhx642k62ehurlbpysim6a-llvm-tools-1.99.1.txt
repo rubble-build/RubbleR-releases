@@ -1,0 +1,18 @@
+=== Brick Details: vl2cigf-llvm-tools-1.99.1 ===
+ID:             vl2cigf5h2wcw2ph7w75o35xxxowi3qhx642k62ehurlbpysim6a-llvm-tools-1.99.1
+Platform:       aarch64-linux (build: aarch64-linux, inferred)
+Flags:          runtime (/var/lib/rubble)
+
+Inputs (5):
+  - patchelf -> acziqgd-patchelf
+  - src -> elli4da-llvm-tools-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+  - elf_binutils -> wekjw6j-binutils
+  - glibc_runtime -> jurjcfp-rubble-elf-runtime  [transitive]
+  - rustc -> 3t3wota-rustc-1.99.1  [transitive]
+
+Outputs (1):
+  bin
+
+Actions (1):
+  1. shell (22 lines)
+================================================

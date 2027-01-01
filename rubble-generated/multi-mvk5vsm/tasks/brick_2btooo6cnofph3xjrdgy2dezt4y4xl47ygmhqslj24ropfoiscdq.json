@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_2btooo6cnofph3xjrdgy2dezt4y4xl47ygmhqslj24ropfoiscdq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "2btooo6cnofph3xjrdgy2dezt4y4xl47ygmhqslj24ropfoiscdq-bun-linux-aarch64.zip"
+  ],
+  "members": [
+    "2btooo6cnofph3xjrdgy2dezt4y4xl47ygmhqslj24ropfoiscdq-bun-linux-aarch64.zip"
+  ],
+  "required_cached": []
+}

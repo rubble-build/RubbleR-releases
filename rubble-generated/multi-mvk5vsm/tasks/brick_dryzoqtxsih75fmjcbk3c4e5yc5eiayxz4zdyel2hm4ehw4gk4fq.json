@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_dryzoqtxsih75fmjcbk3c4e5yc5eiayxz4zdyel2hm4ehw4gk4fq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "dryzoqtxsih75fmjcbk3c4e5yc5eiayxz4zdyel2hm4ehw4gk4fq-rust-toolchain"
+  ],
+  "members": [
+    "dryzoqtxsih75fmjcbk3c4e5yc5eiayxz4zdyel2hm4ehw4gk4fq-rust-toolchain"
+  ],
+  "required_cached": []
+}

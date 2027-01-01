@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "job_id": "brick_m65gzvwsh22otv63d7gqvmyr7yuejtut7r2yme5bsldx72dmvpyq",
+  "strategy": "shared",
+  "build_scope": "missing",
+  "traversal": {
+    "depth": 0,
+    "expand_opaque": true
+  },
+  "targets": [
+    "m65gzvwsh22otv63d7gqvmyr7yuejtut7r2yme5bsldx72dmvpyq-zlib-glibc-prebuilt-runtime"
+  ],
+  "members": [
+    "m65gzvwsh22otv63d7gqvmyr7yuejtut7r2yme5bsldx72dmvpyq-zlib-glibc-prebuilt-runtime"
+  ],
+  "required_cached": []
+}
